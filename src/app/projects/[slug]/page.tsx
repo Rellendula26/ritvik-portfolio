@@ -400,6 +400,7 @@ export default async function ProjectDetailPage({
     return (
       <ProjectPage
         content={buildProjectPageContent(project).content}
+        project={project}
         experienceSlug={project.experienceSlug}
       />
     );
@@ -409,28 +410,6 @@ export default async function ProjectDetailPage({
   const { content } = buildProjectPageContent(project, caseStudy);
   const log = (
     <>
-      {project.heroFrames && project.heroFrames.length > 1 ? (
-        <div className="mb-8 grid gap-4 md:grid-cols-2">
-          {project.heroFrames.map((frame) => (
-            <figure
-              key={frame.src}
-              className="overflow-hidden rounded-[2rem] border border-zinc-200 bg-white"
-            >
-              <div className="relative aspect-[4/3] bg-[#f7f1e8]">
-                <ProjectMediaImage
-                  src={frame.src}
-                  alt={frame.alt}
-                  className="object-cover object-center"
-                  sizes="(max-width: 768px) 100vw, 50vw"
-                />
-              </div>
-              <figcaption className="border-t border-zinc-200 px-4 py-3 text-xs text-zinc-700">
-                {frame.label}
-              </figcaption>
-            </figure>
-          ))}
-        </div>
-      ) : null}
       {slug === "ecg-signal-conditioning" ? (
         <EcgSignalConditioningPage project={project} embedded />
       ) : caseStudy ? (
@@ -444,6 +423,7 @@ export default async function ProjectDetailPage({
   return (
     <ProjectPage
       content={content}
+      project={project}
       experienceSlug={project.experienceSlug}
       log={log}
     />
