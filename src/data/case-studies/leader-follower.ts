@@ -3,7 +3,7 @@ import type { EngineeringCaseStudy } from "@/data/engineering-case-study";
 export const LEADER_FOLLOWER_CASE_STUDY: EngineeringCaseStudy = {
   slug: "leader-follower-robotic-arm",
   motivation: {
-    why: "Serpent wants one arm to follow another so an operator can move a leader and have the follower copy it.",
+    why: "One arm follows another, so the operator can stay on the ground and still make the cut.",
     interest: "A still follower can be power, a held serial port, or a packet that never arrived.",
     learning: "I wanted a check that separates a missing packet from a motor with no voltage.",
     narrative:

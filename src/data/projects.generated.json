@@ -8,7 +8,7 @@
     "status": "shipped",
     "oneLine": "A client shoe dispenser: a web command reaches a Pi, and four servos move the shoe.",
     "contribution": "I built that path. Bin 3 over-rotated on one shared motion profile, so that bin got its own PWM duty instead of the same sweep as the others.",
-    "overview": "Vend-A-Shoe exists because the client needed a real unit, not a bench demo. The architecture is browser command -> Supabase queue -> Pi worker -> GPIO/PWM -> physical dispense. I integrated the enclosure, harness, power distribution, and control software so that path stayed reliable with 4 servos, 8 LEDs, and a fan in the same box. Early failures looked like software bugs; many were actually electrical and mechanical issues, including faulty servos and power mistakes. The useful debugging loop was isolating one layer at a time with a known-good actuator, a bench supply, and a meter before touching code.",
+    "overview": "Vend-A-Shoe is a shoe dispenser a client uses. A browser command lands in Supabase, a Pi picks it up, and four servos move the shoe. I put the enclosure, the harness, the power, and the control software in one box: 4 servos, 8 LEDs, and a fan. Dead motors and supply mistakes looked like software until I checked one layer with a known-good actuator, a bench supply, and a meter.",
     "techStack": [
       "Raspberry Pi 4",
       "Python",

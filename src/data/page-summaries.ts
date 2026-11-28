@@ -3,7 +3,7 @@ import type { Project } from "@/data/projects";
 /** Where it stands, from facts already on the page. */
 const STANDS: Record<string, string> = {
   "logic-pcb":
-    "One servo moved at 50 Hz on the V2 logic board after GPIO 6 went low. The grip-test control board still needs a replacement.",
+    "12 V and 6 V checked on V2. Current logging and a long voltage check are still open. The grip-test control board still needs a replacement.",
   "leader-follower-robotic-arm":
     "Teleoperation runs on shop Wi-Fi and two hotspots. The bench pair is not on SR-01, and the motion still jitters.",
   "bionic-arm":
@@ -29,9 +29,9 @@ export function projectSummary(project: Project) {
 export const EXPERIENCE_SUMMARIES: Record<string, { what: string; did: string; stands: string }> = {
   "serpent-robotics": {
     what: "Teleoperated rope-climbing robots for tree work.",
-    did: "I work on the logic and power boards, a BLDC bench bring-up, and the leader-follower bench.",
+    did: "I modified the power and logic boards, and I work on a bench BLDC session and the leader-follower pair.",
     stands:
-      "The servo path moves on the V2 logic board. The bench arms are not on SR-01, and the saw change is unfinished.",
+      "Meter checks on V2 are 12 V and 6 V. The bench arms are not on SR-01, and the saw change is unfinished.",
   },
   "grasp-laboratory": {
     what: "A printer toolhead and a line-sensor imager at GRASP.",

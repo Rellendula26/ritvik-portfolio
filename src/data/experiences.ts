@@ -141,11 +141,11 @@ export const EXPERIENCES: Experience[] = [
     dates: "Sep. 2026 – Present",
     location: "Philadelphia, PA",
     oneLiner:
-      "Teleoperated rope-climbing robots for tree work. I work on the logic and power boards, a BLDC bench bring-up, and the leader-follower bench.",
+      "Rope-climbing robots for tree work. I modified the power and logic boards, and I work on a bench BLDC session and the leader-follower pair.",
     overview:
-      "Serpent builds teleoperated rope-climbing robots for tree work. My pieces are the power and logic boards, including the Teensy servo path, a BLDC bench bring-up, and the leader-follower bench. I have not designed the SR-01 chassis.",
+      "Serpent builds rope-climbing robots for tree work. I modified the power and logic boards. There's also a BLDC session on the bench, and a leader-follower pair. I have not designed the SR-01 chassis.",
     highlights: [
-      "Power and logic boards: I modified them as one set, 5–20 A fusing, DC-DC, and RS-485 and I2C. On the V2 logic board a Teensy 4.1 drives a PCA9685 at 50 Hz, and the servo moved after firmware enabled the active-low output on GPIO 6. A later grip test took out the control board. That replacement is still open.",
+      "Power and logic boards: I modified them as one set, 5–20 A fusing, DC-DC, and RS-485 and I2C. Meter checks on V2 are 12 V and 6 V. A later grip test took out the control board. That replacement is still open.",
       "V1 is the pair on the homework sheet. The boards I tested were V2. I still have not mapped the fuse markings to a branch.",
       "Leader-follower: I moved the existing sender off a fixed IP onto a name lookup, and I traced a still follower to a dead motor pack. The bench pair is a blue leader and a white follower, not mounted on SR-01.",
       "BLDC bring-up on the bench: a RobStride, a Pi printing position and velocity, a supply at 24.00 V, a scope, and a motor in an aluminum frame. The saw change on the robot is still unfinished.",
@@ -169,7 +169,7 @@ export const EXPERIENCES: Experience[] = [
       {
         title: "Logic and power boards",
         body: [
-          "SR-01 has to switch actuator current without taking the control board with it. I modified the two boards as one set: 5–20 A fused paths, DC-DC regulation, and RS-485 and I2C. On the V2 logic board, servo commands go from a Teensy 4.1 through a TCA9548A to a PCA9685 at 50 Hz. The servo moved after firmware drove the active-low output enable on GPIO 6. Meter checks on those boards are 12 V and 6 V. The power board is the XT60, the terminal blocks, and the blade fuses. A grip test broke a printed link, stepper current fed back, and the control board failed. The brushed-to-BLDC saw change is not finished. The write-up is ",
+          "SR-01 has to switch actuator current without taking the control board with it. I modified the two boards as one set: 5–20 A fused paths, DC-DC regulation, and RS-485 and I2C. On the V2 logic board, servo commands go from a Teensy 4.1 through a TCA9548A to a PCA9685 at 50 Hz. Meter checks on those boards are 12 V and 6 V. The power board is the XT60, the terminal blocks, and the blade fuses. A grip test broke a printed link, stepper current fed back, and the control board failed. The brushed-to-BLDC saw change is not finished. The write-up is ",
           { projectSlug: "logic-pcb" },
           ".",
         ],
@@ -352,7 +352,7 @@ export const EXPERIENCES: Experience[] = [
     oneLiner:
       "I built client hardware at BrainChild: the Vend-A-Shoe enclosure and power path, and a tennis-ball launcher with an ESP32, flywheels, and a stepper feed.",
     overview:
-      "At BrainChild I built hardware that clients used. The work sat across the enclosure, the power rails, the embedded control, and the path from a cloud command to an actuator.",
+      "At BrainChild I built hardware clients used. One piece is Vend-A-Shoe. The other is a tennis-ball launcher.",
     highlights: [
       "Vend-A-Shoe: a web command queue, a Raspberry Pi worker, and servo actuation in a packaged client unit.",
       "Built a tennis-ball launcher prototype on ESP32 with dual RS-775 flywheels, NEMA 17 feed, and PWM-switched MOSFET drive.",
@@ -722,9 +722,9 @@ export const EXPERIENCES: Experience[] = [
     overview:
       "Penn SPARK is a student product group. My main piece is Penn Plates, a Next.js and Supabase app for coordinating around campus dining. Auth and row-level security had to be right. We cut scope so there was a working demo instead of a pile of half-finished screens.",
     highlights: [
-      "Software engineer on Penn SPARK product teams.",
+      "Penn Plates is the piece I can point to: student accounts and a dining loop.",
       "Built Penn Plates (Next.js + Supabase) with student auth, profiles, and a dining coordination loop.",
-      "Cut scope to protect one usable flow under the SPARK timeline instead of chasing feature density.",
+      "We cut features so the demo had one loop that worked.",
     ],
     focus: ["Next.js", "Supabase", "Product", "Auth", "Student apps"],
     cover: {

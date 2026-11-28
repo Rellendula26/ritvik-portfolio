@@ -1139,7 +1139,7 @@ const BASE_PROJECTS: Project[] = [
     oneLine:
       "Research outreach helper: scrape lab pages, draft with a local LLM option, and never send until I review.",
     overview:
-      "Cold email prep was eating time, so I automated the boring parts and refused to automate the dangerous one. LabReach finds faculty pages, pulls context, drafts with Ollama when I want text to stay local, and writes a review artifact before Gmail can do anything. JS-heavy department sites break naive scrapers. That is fine. Guessing an email and blasting it is not.",
+      "Cold email was eating time, so I automated the scrape and the draft. LabReach finds faculty pages, pulls context, and can draft with Ollama when I want the text to stay local. Nothing goes to Gmail until I review it. JS-heavy department sites break a naive scraper. A guessed address does not get sent.",
     techStack: ["Python", "Ollama", "BeautifulSoup", "Playwright", "SQLite", "Gmail API"],
     githubUrl: "https://github.com/Rellendula26/labreach-ai",
     thumbnail: "/projects/website-2.png",
@@ -1276,7 +1276,7 @@ const BASE_PROJECTS: Project[] = [
     category: "ml",
     status: "in-progress",
     oneLine:
-      "CV dance coach: compare your form to a reference clip and get cues that actually mean something.",
+      "A dance coach. Upload a clip, compare it to a reference, and get a cue.",
     pageLead:
       "A dance coach that compares a clip to a reference and names a cue I would fix on the next run.",
     overview:
@@ -1321,7 +1321,7 @@ const BASE_PROJECTS: Project[] = [
     category: "fullstack",
     status: "shipped",
     oneLine:
-      "Campus dining social app from Penn SPARK: auth, profiles, and a small student loop that actually shipped.",
+      "Campus dining app from Penn SPARK. Auth, profiles, and one loop, in time for the demo.",
     pageLead:
       "Campus dining app from Penn SPARK. We finished auth, profiles, and a small loop in time to demo it.",
     overview:
@@ -1362,9 +1362,9 @@ const BASE_PROJECTS: Project[] = [
     category: "fullstack",
     status: "iterating",
     oneLine:
-      "Living engineering portfolio that turns projects into structured technical case studies instead of a static screenshot gallery.",
+      "This site. Typed project data, and a write-up for each build.",
     overview:
-      "I built this site so recruiters and engineers can evaluate my work the way I want it evaluated: systems thinking, design decisions, iterations, evidence, and reflection. Hardware, software, research, embedded, ML, CAD, and product work all land in one visual and narrative system. Typed project data drives cards, routes, heroes, and media. Case studies attach by slug. Featured work and supporting builds get different homepage weight so experiments stay archived without competing with flagship projects. Adding a project should feel like publishing into a system, not redesigning a page.",
+      "I built this so someone can see what I actually did. The project data is typed. Cards, routes, and photos hang off that. A write-up attaches by slug.",
     techStack: [
       "Next.js 16",
       "React 19",
@@ -1706,11 +1706,11 @@ const MAJOR_PROJECT_INPUTS: ProjectInput[] = [
     status: "in-progress",
     experienceSlug: "serpent-robotics",
     oneLine:
-      "A small leader stays with the operator; the follower is meant to make the cut from the robot.",
+      "A small leader stays with the operator. The follower is supposed to make the cut from up on the robot.",
     overview:
-      "A small leader stays with the operator. The follower is meant to sit on the climbing robot and make the cut. Two Raspberry Pis carry joint angles from the leader's servo feedback to six STS3215 servos. The sender and receiver were already the LeRobot path. I took that sender off a fixed IP, so it looks up serpentpi-follower.local every 15 seconds, and I separated a dead motor pack from a network fault when the follower sat still. Shop Wi-Fi used 10.177.7.163. An iPhone hotspot moved Pi 2 to 172.20.10.8, and a Razr hotspot moved it to 192.168.118.37. The bench pair is not on SR-01. After the pack was replaced, the board read 12 V. Further motion-quality work is still open.",
+      "The leader stays with the operator. The follower is supposed to make the cut from the robot. Two Pis carry joint angles to six servos. I didn't write that bridge. I took the sender off a fixed IP, so it looks up serpentpi-follower.local every 15 seconds. Shop Wi-Fi used 10.177.7.163. An iPhone hotspot moved Pi 2 to 172.20.10.8, and a Razr hotspot moved it to 192.168.118.37. When the follower sat still, the motor pack was dead. After it was replaced, the board read 12 V. The bench pair is not on SR-01, and the motion still jitters.",
     contribution:
-      "Moved the existing sender off a fixed IP onto a name lookup, and traced a still follower through network addressing, a held serial port, and a dead motor pack.",
+      "I moved the existing sender off a fixed IP onto a name lookup, and traced a still follower through the address, a held serial port, and a dead motor pack.",
     techStack: ["SO-101", "STS3215", "Raspberry Pi", "LeRobot"],
     thumbnail: "/projects/leader-follower-robotic-arm/bench.jpg",
     images: [],
@@ -1814,11 +1814,11 @@ const MAJOR_PROJECT_INPUTS: ProjectInput[] = [
     oneLine:
       "Power and logic boards for a climbing robot, so actuator current stays off the controller.",
     pageLead:
-      "I modified the SR-01 power and logic boards and brought the servo path up on the V2 logic board. A Teensy 4.1 reaches a PCA9685 through a TCA9548A, and the servo moved after firmware drove the active-low output enable on GPIO 6.",
+      "The PWM chip was fine and the servo still didn't move. GPIO 6 had to go low. That's the output enable, and then it moved.",
     overview:
-      "The power board distributes the pack through fused branches and modular DC-DC converters. The logic board is the Teensy, the buses, and the actuator interfaces. Meter checks on V2 are 12 V and 6 V. The grip-test failure is in its own section.",
+      "The power board hands the pack out through fuses and DC-DC modules. The logic board is the Teensy and the buses. On V2 I metered 12 V and 6 V. The grip-test failure has its own section.",
     contribution:
-      "I modified both boards, metered 12 V and 6 V on V2, and got one servo moving after the output-enable pin.",
+      "I modified both boards and metered 12 V and 6 V on V2.",
     techStack: ["Teensy 4.1", "PCA9685", "TCA9548A", "I2C", "Logic PCB", "Power PCB"],
     thumbnail: "/projects/logic-pcb/logic-populated.jpg",
     heroFrames: [
@@ -1837,7 +1837,7 @@ const MAJOR_PROJECT_INPUTS: ProjectInput[] = [
     date: "Sep. 2026 – Present",
     buildStage: "Bench Validated",
     keyHighlights: [
-      "Diagnosed an active-low output-enable fault on the PCA9685. Driving GPIO 6 low let the servo move.",
+      "One servo moved on the V2 logic board. A long run and a current log are still open.",
       "Teensy 4.1, TCA9548A at 0x70, PCA9685 at 0x40. Register writes read back, and the servo frame is set to 50 Hz.",
       "Modified the boards as one set: 5–20 A fused paths, modular DC-DC, and RS-485 and I2C. Meter checks on V2 are 12 V and 6 V.",
     ],
@@ -2162,7 +2162,7 @@ const MAJOR_PROJECT_INPUTS: ProjectInput[] = [
     oneLine:
       "EMG boards for a Penn ADAPT arm. One sensor board is built; eight channels are the plan.",
     pageLead:
-      "I designed a differential EMG front end for a Penn ADAPT arm. One sensor board is built: two electrodes into an ADS1291. Eight channels and closed-loop control are the plan, not the hardware in hand.",
+      "I designed one EMG front end: two electrodes into an ADS1291. Eight channels and gesture classification are still the plan.",
     overview:
       "Surface EMG is a small difference between two electrodes. Noise that lands on both pads would hide that difference if the amplifier measured either pad alone, so each module takes the difference first and an ADS1291 digitizes it. That rejection does not remove noise that differs between the pads. One sensor board is built. The architecture is eight modules on a 20-pin flex, an STM32 main board, two servos, and a linear actuator. Firmware reads raw EMG from one channel and can run a fixed motor test. It does not classify a gesture.",
     contribution:

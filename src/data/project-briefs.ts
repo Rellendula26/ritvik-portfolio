@@ -496,7 +496,7 @@ export const PROJECT_BRIEFS: Record<string, ProjectBrief> = {
     contribution: [
       "I tested the boards already in the system: 12 V and 6 V on a meter, then the Teensy, the TCA9548A, and the PCA9685.",
       "Diagnostic firmware scans the I2C buses and reads a register back after a write.",
-      "Diagnosed the PCA9685 output-enable fault. Driving GPIO 6 low moved one servo.",
+      "The grip-test control board failed. A replacement bring-up is still open.",
     ],
     results: [
       "One servo channel moved at 50 Hz after OE was enabled. That is not an endurance test.",
