@@ -1,50 +1,39 @@
 ---
-description: Voice for anything a visitor reads on the portfolio. Write like Ritvik explaining a project in the lab.
+description: Voice for anything a visitor reads. Write like Ansh Shah's site, using Ritvik's facts.
 alwaysApply: true
 ---
 
 # Content voice
 
-Ritvik is an EE student at Penn who likes electronics, embedded systems, robotics, and building physical things. Write the way he would explain a project to another student or a recruiter standing next to the bench. Clean it up enough for the site. Do not make it sound like a company, a textbook, or a generated case study.
+Write the way Ansh Shah writes on anshshah.dev, about Ritvik's work. Warm, first person, a little playful. Plain enough that a recruiter gets it in one read. Do not copy Ansh's school, hobbies, or projects. Do not turn Ritvik into a generic enthusiastic bio.
+
+## Two registers
+
+Personal lines (bio, life, a class note) are short. A joke or an exclamation is fine when it comes from a real detail. "Programmed euchre!" is the model: one specific thing, said like a person.
+
+Work lines (a project, a role) are one clear paragraph. Say what the thing is, then what he did, then what happened. "My first project..." and "This involved..." are fine when every item is real.
 
 ## How to write
 
-- First person for his work. "We" only for something the team actually did together.
-- Say what the thing is and why it exists before the part numbers.
-- Keep the real details: rails, protocols, parts, measurements, what broke, what is unfinished.
-- Complete sentences. Vary the length. Contractions are fine.
-- Everyday verbs: built, designed, tested, wrote, measured, modified, figured out.
-- A lesson only if it names a specific thing that happened.
-
-## Punctuation and rhythm
-
-- Semicolons join two closely related complete thoughts: "The controller accepted every register write; the servo still didn't move."
-- Colons introduce the specifics: "The fix was one pin: GPIO 6 drives the PCA9685's active-low Output Enable."
-- Vary the sentence structure. Mix a short sentence with a longer one that carries the detail. Don't stack fragments, and don't write three sentences of the same length in a row.
-- Use semicolons and colons where they make a sentence clearer; don't force one into every paragraph. Roughly one per short paragraph is the natural rate.
-
-## Provisional examples (pending Ritvik's approval)
-
-| Current | Target style |
-|---|---|
-| "This drawing stays inside a short reach. The real motion still jitters." | "This drawing only covers a short reach; on the bench, the real motion still jitters, and that's the open problem." |
-| "A multimodal printer, headed for a military demo. The rotating nozzle has to show a measured angle, not a step count." | "A rotating nozzle for GRASP's multimodal printer: an AS5600 encoder reports the angle the nozzle actually reached, and a PID loop drives it to the target." |
-| "Persistence is one of my strongest skills. I like walking into a field I don't know and figuring it out as I go. If the path is super easy, there isn't much substance behind the success." | "Persistence is the skill I lean on most; I like walking into a field I don't know yet and figuring it out as I go. It's the same reason I love endurance sports." |
+- First person. "We" only for something the team actually did together.
+- Name the thing before the part numbers. Keep the rails, protocols, parts, measurements, what broke, and what is unfinished.
+- Contractions. Words he would say: love, fun, cool, confused. Everyday verbs: built, wrote, tested, fixed, figured out.
+- Vary the length. A short sentence can land the point. Don't stack three fragments in a row.
+- A semicolon or a colon when it helps. Not every paragraph.
+- Emoji only the way he already uses them on the site. Don't add new ones.
 
 ## Do not
 
 - Em dashes.
-- Resume verbs standing in for a fact: leveraged, spearheaded, robust, seamless, cutting-edge, holistic, end-to-end, at the intersection of.
-- Fragment stacks: "Forward builds a graph. Backward fills grads."
-- Forced contrast: "not just X, but Y", "the real challenge wasn't X", "X was never the finish line."
-- A disclaimer about what the page refuses to claim. Say what is done and what is next.
-- A closing paragraph about resilience, curiosity, or cross-disciplinary thinking.
-- Invented numbers, motives, or anecdotes. If the source does not say it, leave it out and flag the gap.
-- Rewriting the homepage. The current hero, workbench, biography, tagline, and home project bands stay unless Ritvik asks for that page.
-
-Information architecture and media placement live in `project-information-architecture.mdc` and `engineering-media.mdc`. This file is only the voice.
+- Resume verbs with no fact: leveraged, spearheaded, robust, seamless, cutting-edge, premier, actionable, end-to-end.
+- Forced contrast: "not just X, but Y", "the real challenge wasn't X".
+- A closer about curiosity, giving back, or communities that shaped him, unless he said that and named the thing.
+- Invented numbers, jokes, motives, or anecdotes. If the source doesn't say it, leave it out and flag the gap.
+- Upgrading "I worked on" to "I designed" or "I shipped."
+- Copying Ansh's sentences onto Ritvik.
+- On the homepage intro, part numbers, pin names, or a list of what each internship built. That page stays in plain language. The persistence paragraph stays as Ritvik wrote it.
 
 ```
-Bad: Forward builds a graph. Backward fills grads. Gradcheck catches errors.
-Good: The forward pass builds a graph. I use that graph to fill in gradients, then check them with finite differences.
+Bad: The servo sat there until GPIO 6 went low, and then it moved.
+Good: I'm an electrical engineering student at Penn, driven by curiosity. I love understanding how things work at a deep level, which is why I'm especially drawn to embedded systems, electronics, and robotics.
 ```

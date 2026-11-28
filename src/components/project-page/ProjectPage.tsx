@@ -5,7 +5,8 @@ import ProjectCardVisual from "@/components/visuals/ProjectCardVisual";
 import { BackToProjects, ProjectPageShell } from "@/components/project-page/shared";
 import type { CaseStudyMedia } from "@/data/engineering-case-study";
 import type { ProjectPageContent } from "@/data/project-page-content";
-import { getProjectsForExperience, type ProjectMedia } from "@/data/projects";
+import { getProjectsForExperience, type Project, type ProjectMedia } from "@/data/projects";
+import ProjectBrief from "@/components/project-page/ProjectBrief";
 import { getExperience } from "@/data/experiences";
 import {
   Collapsible,
@@ -75,10 +76,12 @@ function BulletList({ items }: { items: string[] }) {
  */
 export default function ProjectPage({
   content,
+  project,
   experienceSlug,
   log,
 }: {
   content: ProjectPageContent;
+  project?: Project;
   experienceSlug?: string;
   log?: ReactNode;
 }) {
@@ -87,7 +90,9 @@ export default function ProjectPage({
     ? getProjectsForExperience(experienceSlug).filter((item) => item.slug !== content.slug)
     : [];
   const meta = [content.role, content.dates, content.status, content.org].filter(Boolean);
-  const showHero = Boolean(content.hero && (content.hero.kind === "visual" || ("src" in content.hero && content.hero.src)));
+  const showHero =
+    project?.slug !== "logic-pcb" &&
+    Boolean(content.hero && (content.hero.kind === "visual" || ("src" in content.hero && content.hero.src)));
 
   return (
     <ProjectPageShell>
@@ -180,9 +185,80 @@ export default function ProjectPage({
         </div>
       </header>
 
+      {project?.brief ? <ProjectBrief project={project} className="mt-8" /> : null}
+
       {content.stats.length ? (
         <div className="mt-8">
           <StatCallout items={content.stats} />
+        </div>
+      ) : null}
+
+      {project?.slug === "logic-pcb" ? (
+        <div className="mt-8 grid items-start gap-4 lg:grid-cols-3">
+          <figure className="overflow-hidden rounded-[2rem] border border-zinc-200 bg-white">
+            <figcaption className="border-b border-zinc-200 px-4 py-3 text-xs font-semibold uppercase tracking-[0.16em] text-amber-900">
+              Servo on the logic board
+            </figcaption>
+            <div className="flex justify-center bg-[#1c1917]">
+              <video
+                src="/projects/logic-pcb/logic-servo.mp4"
+                poster="/projects/logic-pcb/logic-servo-poster.jpg"
+                aria-label="Hand holding a blue servo wired to the Teensy logic board"
+                className="h-[420px] w-auto max-w-full object-contain"
+                controls
+                playsInline
+                preload="metadata"
+              />
+            </div>
+            <p className="px-4 py-3 text-sm leading-relaxed text-zinc-700">
+              A blue servo in hand, wired back to the Teensy board. The connector board is on the mat behind it. I am not reading a pulse width off this clip.
+            </p>
+          </figure>
+          <figure className="overflow-hidden rounded-[2rem] border border-zinc-200 bg-white">
+            <div className="relative h-[420px] bg-[#f7f1e8]">
+              <ProjectMediaImage
+                src="/projects/logic-pcb/logic-populated.jpg"
+                alt="Logic board on a blue bench mat, with a Teensy 4.1 installed and a DC-DC module at the top"
+                className="object-contain object-center"
+                sizes="(max-width: 1024px) 100vw, 33vw"
+              />
+            </div>
+            <figcaption className="border-t border-zinc-200 px-4 py-3 text-sm leading-relaxed text-zinc-700">
+              V2 logic board during bring-up. This is the revision I tested. The Teensy 4.1 is installed. This photo is the board, not a meter reading.
+            </figcaption>
+          </figure>
+          <figure className="overflow-hidden rounded-[2rem] border border-zinc-200 bg-white">
+            <figcaption className="border-b border-zinc-200 px-4 py-3 text-xs font-semibold uppercase tracking-[0.16em] text-amber-900">
+              Both boards on the mat
+            </figcaption>
+            <div className="relative aspect-[4/3] bg-[#f7f1e8]">
+              <ProjectMediaImage
+                src="/projects/logic-pcb/bench-both-boards.jpg"
+                alt="Two green boards on a blue mat, with a meter reading 0.000 and probes on the bench"
+                className="object-cover object-center"
+                sizes="(max-width: 1024px) 100vw, 33vw"
+              />
+            </div>
+            <figcaption className="border-t border-zinc-200 px-4 py-3 text-sm leading-relaxed text-zinc-700">
+              The connector board and the Teensy board on the blue mat, with a meter and probes. The meter in this frame reads 0.000. That is not a rail check.
+            </figcaption>
+          </figure>
+        </div>
+      ) : project?.heroFrames && project.heroFrames.length > 1 ? (
+        <div className="mt-8 grid items-start gap-4 md:grid-cols-2">
+          {project.heroFrames.map((frame) => (
+            <figure key={frame.src} className="overflow-hidden rounded-[2rem] border border-zinc-200 bg-white">
+              <div className="relative aspect-[4/3] bg-[#f7f1e8]">
+                <ProjectMediaImage
+                  src={frame.src}
+                  alt={frame.alt}
+                  className="object-cover object-center"
+                  sizes="(max-width: 768px) 100vw, 50vw"
+                />
+              </div>
+              <figcaption className="border-t border-zinc-200 px-4 py-3 text-xs text-zinc-700">{frame.label}</figcaption>
+            </figure>
+          ))}
         </div>
       ) : null}
 

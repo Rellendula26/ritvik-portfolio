@@ -34,7 +34,7 @@ const PIECES = [
   {
     id: "logic",
     title: "Logic board",
-    body: "V2 logic board. I traced a still servo to the PCA9685 output enable, then drove GPIO 6 low and the servo moved.",
+    body: "V2 logic board. A Teensy, a multiplexer, and a PWM chip. I modified this board. I didn't lay out the original.",
     href: "/projects/logic-pcb",
     box: { left: "36%", top: "40%", width: "34%", height: "42%" },
     tip: "group/logic absolute rounded-xl bg-amber-400/0 transition-colors hover:bg-amber-400/10",
@@ -54,7 +54,7 @@ const PIECES = [
   {
     id: "emg",
     title: "EMG sensor",
-    body: "Penn ADAPT. I design the EMG boards and the mounts. One sensor board is built.",
+    body: "Penn ADAPT. One EMG sensor board is built. Eight channels are still the plan.",
     href: "/projects/bionic-arm",
     box: { left: "70%", top: "58%", width: "16%", height: "26%" },
     tip: "group/emg absolute rounded-xl bg-amber-400/0 transition-colors hover:bg-amber-400/10",

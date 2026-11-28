@@ -187,7 +187,7 @@ export const LOGIC_PCB_CASE_STUDY: EngineeringCaseStudy = {
       phase: "Bring-up",
       title: "I2C to a servo",
       description:
-        "Diagnosed and cleared an active-low output-enable fault on the PCA9685. Driving GPIO 6 low moved a servo through the V2 logic board at 50 Hz. Endurance, current logging, and a long voltage check are still open.",
+        "The bring-up above is the servo path: GPIO 6 low, 50 Hz, one servo. Endurance, current logging, and a long voltage check are still open.",
     },
   ],
   results: {
