@@ -2261,7 +2261,7 @@ const MAJOR_PROJECT_INPUTS: ProjectInput[] = [
   },
   {
     id: "P25",
-    title: "ECG Signal-Conditioning PCB",
+    title: "ECG Analog Front-End PCB",
     slug: "ecg-signal-conditioning",
     // Directory section marks the card featured. pageFeatured is the hero badge.
     // `featured` stays false so this does not join the homepage band.
@@ -2270,13 +2270,13 @@ const MAJOR_PROJECT_INPUTS: ProjectInput[] = [
     category: "hardware",
     status: "in-progress",
     oneLine:
-      "A three-stage front end that turns a millivolt heart signal into about a volt for an ADC.",
+      "I turned the ESE 2150 ECG reference into a fabricated two-layer PCB. The breadboard measured 60.65 dB. I have not powered the board.",
     pageLead:
-      "An AD623 instrumentation amplifier and two op-amp filter stages, taken from a lab reference schematic to my own fabrication-ready board. It runs from a single 3.3 V rail and feeds a Feather's ADC.",
+      "I turned the ESE 2150 ECG reference into a fabricated two-layer PCB. The breadboard measured 60.65 dB. I have not powered the board.",
     overview:
-      "An AD623 instrumentation amplifier and two op-amp filter stages, taken from a lab reference schematic to my own fabrication-ready board. It runs from a single 3.3 V rail and feeds a Feather's ADC.",
+      "The course supplied the three-stage circuit. I captured it in Altium, autorouted a through-hole board, and had it fabricated at Detkin. The scope and BLE numbers are the breadboard.",
     contribution:
-      "I designed the schematic and laid out the board. It validates clean, and the Gerbers are ready.",
+      "I drew the schematic, built a DIP-8 footprint for the AD623, and autorouted the board. The Lab 9 report, with Alexander Ajouri, has the breadboard measurements.",
     course: "ESE 2150 Lab 9",
     cardTechLimit: 6,
     documentLink: {
@@ -2285,40 +2285,49 @@ const MAJOR_PROJECT_INPUTS: ProjectInput[] = [
       heroLabel: "Project diary (PDF)",
     },
     seo: {
-      title: "ECG Signal-Conditioning PCB · Ritvik Ellendula",
+      title: "ECG Analog Front-End PCB · Ritvik Ellendula",
       description:
-        "A three-stage front end that turns a millivolt heart signal into about a volt for an ADC.",
+        "ESE 2150 ECG front end, laid out in Altium and fabricated. Breadboard passband 60.65 dB. The PCB has not been powered.",
       image: "/projects/ecg-signal-conditioning/pcb-routed.png",
       imageAlt:
         "Two-layer ECG front-end PCB, 54/54 nets routed. Red = top copper, blue = bottom.",
     },
     techStack: [
+      "Altium Designer",
+      "Analog Electronics",
+      "PCB Design",
       "AD623",
       "TLV2462",
-      "Altium Designer",
-      "PCB",
-      "Analog filters",
-      "Feather nRF52840",
+      "Hardware Validation",
     ],
-    disciplines: ["Analog design", "PCB layout"],
+    disciplines: ["Analog design", "PCB layout", "Firmware"],
     thumbnail: "/projects/ecg-signal-conditioning/pcb-routed-card.png",
     images: [],
-    date: "Nov. 2026",
-    buildStage: "Ready for fabrication",
-    keyHighlights: [],
+    date: "Nov–Dec 2026",
+    buildStage: "PCB fabricated",
+    keyHighlights: [
+      "Breadboard passband, about 20 Hz: 60.65 dB, about 1,078 V/V. That number is not from the PCB.",
+      "Autorouted 54/54. Electrical DRC is 0. Six silkscreen violations remain. The board is fabricated and not powered.",
+      "A wire under the Stage 3 high-pass resistor tied both ends to one net. I have not reworked it.",
+    ],
     architecture: [
       "AD623 difference stage, a 160 Hz low-pass with gain, then a high-pass that corrects the integrator.",
       "A buffered 1.65 V reference is the signal zero on the Feather's 3.3 V rail.",
+      "Feather 1 samples A0 at 200 Hz and sends volts,seconds over BLE. Feather 2 forwards that line over USB.",
     ],
     challenges: [
       "One wire had merged +IN, −IN, both gain pins, and ground into a single net.",
       "The vault AD623 and TLV2462 were SOIC. The board is through-hole, so the AD623 needed a DIP-8 footprint.",
+      "Electrical DRC was clean, and a wire under the Stage 3 high-pass resistor still shorted that part.",
+      "A 50% threshold counted a T-wave on the battery file (81.3 BPM). At 65%, that file and the USB file both read about 80 BPM.",
     ],
     lessonsLearned: [
       "A net label is not a source. The 1.65 V port needed the divider and follower that actually drive it.",
+      "Heart rate uses Feather 1's timestamps, so a late packet keeps the time that was sent.",
     ],
     technicalNotes: [
-      "The Bode numbers are calculated from the component values with ideal op-amps. The board is not built yet.",
+      "The Bode curve is calculated from the PCB values with ideal op-amps. The breadboard scope shots are single readouts, not that sweep.",
+      "Mean sample rate on the 24.0 s files is 200.0 Hz. The median gap in the CSV prints as 4.9 ms.",
     ],
     media: [
       {
@@ -2336,14 +2345,12 @@ const MAJOR_PROJECT_INPUTS: ProjectInput[] = [
       },
     ],
     tags: [
+      "Altium Designer",
+      "Analog Electronics",
+      "PCB Design",
       "AD623",
       "TLV2462",
-      "Altium Designer",
-      "Footprint Wizard",
-      "Situs autorouter",
-      "Gerber RS-274X",
-      "single-supply design",
-      "active filters",
+      "Hardware Validation",
     ],
     signal: "ESE 2150",
     writeUp: "published",
@@ -2570,9 +2577,9 @@ export const PROJECT_DIRECTORY: {
       "leader-follower-robotic-arm",
       "logic-pcb",
       "bionic-arm",
+      "ecg-signal-conditioning",
       "multimodal-3d-printer",
       "3d-imaging-uav",
-      "ecg-signal-conditioning",
       "vend-a-shoe",
     ],
   },

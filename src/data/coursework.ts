@@ -82,13 +82,14 @@ const COURSES_ALL: Course[] = [
     code: "ESE 2150",
     title: "Circuits & Systems",
     description:
-      "Fall 2026. I build the circuit, then put a meter on it. A Wheatstone bridge, nodal and mesh checks, an LM324AN comparator that switches from about -5 V to about 3.76 V, a voltage follower that tracks to 3.5 V, and a 3-bit DAC. Labs 2 through 5 have reports. Lab 6, series RLC, is assigned and not written up yet.",
+      "Fall 2026. I build the circuit, then put a meter on it. A Wheatstone bridge, nodal and mesh checks, an LM324AN comparator that switches from about -5 V to about 3.76 V, a voltage follower that tracks to 3.5 V, and a 3-bit DAC. Lab 9 is the ECG front end: the breadboard measured 60.65 dB, and the PCB I laid out has been fabricated and not powered.",
     semester: "Fall 2026",
     tools: ["Keysight E36441A", "Bench multimeters", "Oscilloscope", "LM324AN", "LTspice"],
     highlights: [
       "LM324AN comparator output sat near -4.997 V, then switched to about 3.758 V on ±5 V rails.",
       "The voltage follower tracked the input from 0 V to 3.5 V, then stopped near 3.75 V.",
       "Wheatstone bridge, nodal and mesh checks, and a 3-bit DAC, each with a report.",
+      "Lab 9 ECG front end: breadboard passband 60.65 dB. The PCB is fabricated. I have not powered it.",
     ],
     cover: {
       src: "/coursework/ese-2150/cover.jpg",

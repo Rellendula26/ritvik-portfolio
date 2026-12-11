@@ -640,15 +640,16 @@ export const PROJECT_BRIEFS: Record<string, ProjectBrief> = {
   },
   "ecg-signal-conditioning": {
     context: "ESE 2150",
-    what: "A three-stage front end that turns a millivolt heart signal into about a volt for an ADC.",
+    what: "The ESE 2150 ECG reference, redrawn as a through-hole PCB. The breadboard was measured. The fabricated board has not been powered.",
     contribution: [
-      "I designed and validated a three-stage single-supply ECG front end.",
-      "I laid out and autorouted a hand-solderable through-hole PCB with custom footprints.",
+      "I captured the lab circuit in Altium, built a DIP-8 footprint for the AD623, and autorouted 54 of 54 connections.",
+      "After fabrication I checked pads against nets. A wire under the Stage 3 high-pass resistor put both ends on one net.",
     ],
     results: [
-      "Schematic validates clean. The board is 100% routed with 0 electrical DRC violations, and the Gerbers are ready.",
+      "Breadboard passband, about 20 Hz: 60.65 dB, about 1,078 V/V. That is the Lab 9 report, not the PCB.",
+      "Electrical DRC was 0. Six silkscreen violations remain. The Stage 3 rework is not done.",
     ],
-    tech: ["AD623", "TLV2462", "Altium Designer", "PCB", "Analog filters", "Feather nRF52840"],
+    tech: ["Altium Designer", "Analog Electronics", "PCB Design", "AD623", "TLV2462", "Hardware Validation"],
     visuals: [
       {
         kind: "image",

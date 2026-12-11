@@ -15,7 +15,7 @@ const STANDS: Record<string, string> = {
   "3d-imaging-uav":
     "The readout and the Bluetooth stream are in the source and have not been run on this board.",
   "ecg-signal-conditioning":
-    "The schematic validates and the Gerbers are ready. The board is not built, so the Bode numbers are calculations.",
+    "The PCB is fabricated and not powered. A shorted Stage 3 resistor is still on the board. Breadboard passband was 60.65 dB.",
 };
 
 export function projectSummary(project: Project) {
