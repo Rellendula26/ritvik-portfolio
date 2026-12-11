@@ -34,7 +34,7 @@ export default function Home() {
                 <Link href="/experiences/serpent-robotics" className="font-medium text-amber-800">
                   Serpent Robotics.
                 </Link>{" "}
-                I modified the power and logic boards, brought the Teensy servo path up, and moved the leader-follower sender off a fixed address.
+                The robot climbs a rope and cuts a branch. I modified its power and logic boards, brought a servo path up, and moved the leader-arm sender off a fixed address.
               </li>
               <li>
                 <Link href="/experiences/grasp-laboratory" className="font-medium text-amber-800">
@@ -74,7 +74,7 @@ export default function Home() {
                   Selected projects
                 </h2>
                 <p className="mt-2 max-w-xl text-base text-stone-600">
-                  The hardware and robotics builds I would open first.
+                  A climbing robot, a teleoperated arm, a shoe dispenser, an EMG front end, an ECG board, and a printer nozzle.
                 </p>
               </div>
               <Link

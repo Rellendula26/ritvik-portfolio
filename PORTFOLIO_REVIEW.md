@@ -1,0 +1,84 @@
+# Portfolio review
+
+Local editorial pass on branch `editorial-overhaul`. Not pushed. Not deployed.
+
+## What changed
+
+The homepage now opens with the work: electrical engineering at Penn, boards, firmware, robots, and medical hardware. The five places come next, each as the system and then his part in it. The line about an easy path, and endurance sports, stays after that. It is no longer the opening, and it no longer says persistence is a skill.
+
+The selected-project line and the projects directory name the machines. The experiences index now includes Quantum Opus in the same sentence as the labs. The logic-board card says what the two boards do before the GPIO 6 fault.
+
+The long project pages were already written as case studies: what the system is, what he did, what failed, and what is still open. I read the openings for the logic boards, the leader arm, Vend-A-Shoe, the bionic arm, the printer, and the UAV imager. They already start from the machine. Rewriting them again would mostly have rephrased facts that are already careful. The ECG page was updated in the commit under this branch and was left as its own page.
+
+Life pages were left alone. They already sound like a person, and tying dance or running to engineering would have made them worse.
+
+## References
+
+All three loaded.
+
+- https://build-its.blogspot.com/ Ben Katz. Open on the object, keep the failures, name the collaborators.
+- https://www.clay-p-mcpherson.com/ Clay McPherson. One sentence of what it does, plus a result. A project can be for fun.
+- https://fwachter.github.io/ Felix Wachter. A role-and-platform catalog. Used as the thing not to sound like.
+
+No sentences were copied.
+
+## Files
+
+- `PORTFOLIO_VOICE.md` (new)
+- `PORTFOLIO_REVIEW.md` (new)
+- `src/components/HomeHeroIntro.tsx`
+- `src/app/page.tsx`
+- `src/app/experiences/page.tsx`
+- `src/data/projects.ts` (logic board lead, and the selected-projects subtitle)
+
+The ECG work is the earlier commit on this branch, `1afe6aa`. It is separate from the editorial commit.
+
+## Before and after
+
+Homepage, first sentence.
+
+Before: "I'm an electrical engineering student at Penn, driven by curiosity."
+
+After: "I'm an electrical engineering student at Penn. I build boards, the firmware on them, and the machines they move."
+
+Logic board card.
+
+Before: "The PWM chip was fine and the servo still didn't move."
+
+After: "The power board feeds a climbing robot, and the logic board tells the servos what to do. One servo sat still until GPIO 6 went low."
+
+## Claims that still need you
+
+- The ECG board size, about 79 × 89 mm, is still written as your statement. It is not in the diary or the lab report.
+- The Stage 3 short is your account after fabrication. It is not in the November 24 diary export.
+- Whether Detkin fabricated the export that was missing C5 is still unconfirmed.
+- The schematic isolator is an ISO1540. The Si8600 is a part you looked at, not a part the page calls installed.
+- You modified the Serpent boards. The pages do not say you designed them.
+- One ADAPT sensor board is built. Eight channels are the plan.
+- Class year and the internship line are still blank on purpose.
+
+## Missing
+
+- No photo of the fabricated ECG board.
+- No saved SNSPD waveform from the saturation check.
+- No saved EMG trace.
+- The logic-board fuse map is still unmapped.
+
+## Build and checks
+
+`npm run build` completed. 62 static pages. `./node_modules/.bin/tsc --noEmit` passed. ESLint on the four edited source files passed with no warnings.
+
+Served at http://127.0.0.1:3053. Home, projects, the logic board, the ECG page, experiences, life, and research all returned 200. The new homepage sentences, the logic-board lead, the ECG directory line, and the Quantum Opus sentence are in the rendered HTML.
+
+Desktop width was 1920 with no horizontal overflow. At 375 px the homepage also had no horizontal overflow. The nav wraps to two lines, which it already did. The hero photo sits under the intro.
+
+## How to review or drop this
+
+```
+git log --oneline main..editorial-overhaul
+git diff recruiter-pass...editorial-overhaul
+```
+
+To leave the branch and go back, `git checkout recruiter-pass`. The editorial commits stay on `editorial-overhaul` until you delete that branch. `content/private/` is still untracked and was not committed.
+
+Do not push this branch until you have read the homepage and the logic and ECG pages.

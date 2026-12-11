@@ -9,20 +9,33 @@ type Segment = {
 
 const PARAGRAPHS: Segment[][] = [
   [
-    { text: "I'm an electrical engineering student at Penn, driven by curiosity. I love understanding how things work at a deep level, which is why I'm especially drawn to " },
+    { text: "I'm an electrical engineering student at Penn. I build boards, the firmware on them, and the machines they move: " },
     { text: "embedded systems", accent: true },
     { text: ", " },
-    { text: "electronics", accent: true },
-    { text: ", and " },
+    { text: "analog electronics", accent: true },
+    { text: ", " },
     { text: "robotics", accent: true },
-    { text: ", including " },
-    { text: "medical and surgical robotics", accent: true },
+    { text: ", and hardware for " },
+    { text: "medical devices", accent: true },
     { text: "." },
   ],
   [
-    { text: "Persistence is one of my strongest skills. I like walking into a field I don't know and figuring it out as I go. If the path is super easy, there isn't much substance behind the success. That's why I love endurance sports, and why engineering feels the same. The " },
+    { text: "At " },
+    { text: "Serpent Robotics", href: "/experiences/serpent-robotics" },
+    { text: " the robot climbs a rope and cuts a branch. I modified its power and logic boards, and the leader arm stays with the operator. At " },
+    { text: "BrainChild", href: "/experiences/brainchild-engineering" },
+    { text: " I delivered a shoe dispenser. At " },
+    { text: "Penn ADAPT", href: "/experiences/penn-adapt" },
+    { text: " one EMG sensor board is built. At " },
+    { text: "GRASP", href: "/experiences/grasp-laboratory" },
+    { text: " I work on a printer nozzle and a line sensor. At " },
+    { text: "Quantum Opus", href: "/experiences/quantum-opus" },
+    { text: " a detector that looked broken was seeing too much light." },
+  ],
+  [
+    { text: "If the path is super easy, there isn't much substance behind the success. That's why I love endurance sports, and why engineering feels the same. The " },
     { text: "projects", href: "/projects" },
-    { text: " keep the decisions and the setbacks with the result." },
+    { text: " keep the decisions and the setbacks with the finished version." },
   ],
 ];
 
@@ -31,6 +44,7 @@ const FLAGSHIPS = [
   { href: "/projects/leader-follower-robotic-arm", label: "Leader-follower arm" },
   { href: "/projects/vend-a-shoe", label: "Vend-A-Shoe" },
   { href: "/projects/bionic-arm", label: "Bionic arm" },
+  { href: "/projects/ecg-signal-conditioning", label: "ECG front end" },
 ];
 
 const actionClass =

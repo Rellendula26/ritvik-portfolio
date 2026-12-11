@@ -1814,7 +1814,7 @@ const MAJOR_PROJECT_INPUTS: ProjectInput[] = [
     oneLine:
       "Power and logic boards for a climbing robot, so actuator current stays off the controller.",
     pageLead:
-      "The PWM chip was fine and the servo still didn't move. GPIO 6 had to go low. That's the output enable, and then it moved.",
+      "The power board feeds a climbing robot, and the logic board tells the servos what to do. One servo sat still until GPIO 6 went low.",
     overview:
       "The power board hands the pack out through fuses and DC-DC modules. The logic board is the Teensy and the buses. On V2 I metered 12 V and 6 V. The grip-test failure has its own section.",
     contribution:
@@ -2571,7 +2571,7 @@ export const PROJECT_DIRECTORY: {
   {
     title: "Selected engineering projects",
     subtitle:
-      "The projects I'd point you to first: power and logic boards for a climbing robot, a teleoperated arm, EMG sensing for a bionic arm, and a shoe dispenser I delivered to a client.",
+      "The projects I'd point you to first: boards for a climbing robot, a teleoperated arm, an EMG front end, an ECG board I fabricated, and a shoe dispenser I delivered.",
     featured: true,
     slugs: [
       "leader-follower-robotic-arm",

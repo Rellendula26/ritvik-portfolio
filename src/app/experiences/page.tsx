@@ -20,7 +20,7 @@ export default function ExperiencesPage() {
               Experience
             </h1>
             <p className="mt-4 text-base leading-relaxed text-stone-600">
-              Most of my experience is in robotics labs and small hardware teams. At Serpent Robotics, I work on the electronics for a rope-climbing robot; at GRASP, on a multi-axis 3D printer and an imaging system; at Penn ADAPT, on EMG sensing for a bionic arm. At BrainChild, I built hardware for clients. Each role links to the projects behind it.
+              Most of this is robotics labs and small hardware teams. At Serpent Robotics I work on the electronics for a rope-climbing robot. At GRASP, a printer nozzle and a line-sensor imager. At Penn ADAPT, EMG sensing for a bionic arm. At BrainChild, hardware for clients. At Quantum Opus, the benches that test single-photon detectors. Each role links to the projects behind it.
             </p>
           </div>
         </Reveal>
