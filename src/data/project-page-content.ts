@@ -1,4 +1,4 @@
-import type { CaseStudyMedia, EngineeringCaseStudy } from "@/data/engineering-case-study";
+import type { CaseStudyMedia, EngineeringCaseStudy, FlowNode } from "@/data/engineering-case-study";
 import { getExperience } from "@/data/experiences";
 import { capWords, wordCount } from "@/data/experience-summary";
 import { pickProjectPrimaryMedia, type Project, type ProjectMedia } from "@/data/projects";
@@ -22,6 +22,9 @@ export type ProjectPageContent = {
   diagram?: CaseStudyMedia;
   subsystems: { name: string; role: string }[];
   dataFlow?: string;
+  signalPath: FlowNode[];
+  enablePath: FlowNode[];
+  powerPath: FlowNode[];
   contribution?: string;
   depthNote?: string;
   decisions: string[];
@@ -111,6 +114,20 @@ const STAT_SOURCES: Record<string, { value: string; label: string; source: strin
     { value: "8", label: "Channels in the plan", source: "eight channels" },
     { value: "2000", label: "Samples per second", source: "2000 samples per second" },
   ],
+  "leader-follower-robotic-arm": [
+    { value: "6", label: "STS3215 servos", source: "sts3215" },
+    { value: "15°", label: "Largest step", source: "15°" },
+    { value: "300 ms", label: "Silence holds position", source: "300 ms" },
+    { value: "12 V", label: "After the pack swap", source: "12 v" },
+  ],
+  "multimodal-3d-printer": [
+    { value: "24 V", label: "Motor supply", source: "24 v" },
+    { value: "5:1", label: "Geared NEMA 17", source: "5:1" },
+  ],
+  "3d-imaging-uav": [
+    { value: "128", label: "Pixels in one line", source: "128" },
+    { value: "Not run", label: "On this board", source: "have not been run" },
+  ],
 };
 
 function statsFor(project: Project, caseStudy?: EngineeringCaseStudy) {
@@ -120,6 +137,10 @@ function statsFor(project: Project, caseStudy?: EngineeringCaseStudy) {
     project.finalOutcome,
     ...(project.keyHighlights ?? []),
     caseStudy?.systemOverview.summary,
+    caseStudy?.systemOverview.dataFlow,
+    caseStudy?.systemOverview.controlFlow,
+    ...(caseStudy?.systemOverview.signalPath ?? []).map((step) => `${step.title} ${step.detail}`),
+    ...(caseStudy?.systemOverview.powerPath ?? []).map((step) => `${step.title} ${step.detail}`),
     JSON.stringify(caseStudy?.executiveAssessment ?? {}),
     JSON.stringify(caseStudy?.results ?? {}),
     JSON.stringify(caseStudy?.disciplines ?? []),
@@ -381,6 +402,9 @@ export function buildProjectPageContent(
       diagram: showDiagram ? diagram : undefined,
       subsystems,
       dataFlow,
+      signalPath: (caseStudy?.systemOverview.signalPath ?? []).slice(0, 6),
+      enablePath: (caseStudy?.systemOverview.enablePath ?? []).slice(0, 4),
+      powerPath: (caseStudy?.systemOverview.powerPath ?? []).slice(0, 6),
       contribution,
       depthNote,
       decisions,

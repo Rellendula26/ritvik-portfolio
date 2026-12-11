@@ -396,6 +396,10 @@ export default async function ProjectDetailPage({
   const project = getProjectBySlug(slug);
   if (!project) notFound();
 
+  if (slug === "ecg-signal-conditioning") {
+    return <EcgSignalConditioningPage project={project} />;
+  }
+
   if (project.writeUp === "coming-soon") {
     return (
       <ProjectPage
@@ -410,9 +414,7 @@ export default async function ProjectDetailPage({
   const { content } = buildProjectPageContent(project, caseStudy);
   const log = (
     <>
-      {slug === "ecg-signal-conditioning" ? (
-        <EcgSignalConditioningPage project={project} embedded />
-      ) : caseStudy ? (
+      {caseStudy ? (
         <EngineeringCaseStudyLayout project={project} caseStudy={caseStudy} embedded />
       ) : (
         <LegacyProjectPage project={project} />

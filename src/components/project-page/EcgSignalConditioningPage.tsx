@@ -1,6 +1,9 @@
 import ProjectMediaImage from "@/components/project-page/ProjectMediaImage";
+import EcgBodeChart from "@/components/project-page/EcgBodeChart";
+import EcgMeasuredWork from "@/components/project-page/EcgMeasuredWork";
 import CaseStudyMediaFrame from "@/components/project-page/case-study/CaseStudyMediaFrame";
 import ProjectBrief from "@/components/project-page/ProjectBrief";
+import ProjectNeighbors from "@/components/project-page/ProjectNeighbors";
 import ProjectHero from "@/components/project-page/ProjectHero";
 import PageSummary from "@/components/project-page/PageSummary";
 import { projectSummary } from "@/data/page-summaries";
@@ -21,13 +24,16 @@ function src(file: string) {
 
 const NAV = [
   { id: "overview", label: "Overview" },
-  { id: "how-it-works", label: "How it works" },
+  { id: "specs", label: "Specs" },
+  { id: "how-it-works", label: "Architecture" },
   { id: "decisions", label: "Decisions" },
-  { id: "what-failed", label: "What failed" },
   { id: "layout", label: "Layout" },
-  { id: "performance", label: "Performance" },
+  { id: "drc", label: "DRC miss" },
+  { id: "performance", label: "Calculated" },
+  { id: "bench", label: "Breadboard" },
+  { id: "wireless", label: "Wireless" },
+  { id: "revisions", label: "Next" },
   { id: "diary", label: "Diary" },
-  { id: "status", label: "Status" },
 ];
 
 const DIARY_PAGES = Array.from({ length: 10 }, (_, index) => {
@@ -177,7 +183,7 @@ const DECISIONS = [
   },
   {
     title: "Through-hole everything.",
-    problem: "I'm assembling the board by hand.",
+    problem: "I wanted a board I could solder and probe by hand.",
     choice:
       "DIP and axial/radial parts only, including a custom DIP-8 footprint for the AD623.",
     tradeoff: "A bigger board, but every joint can be soldered and probed.",
@@ -274,20 +280,68 @@ const LAYOUT_CHIPS = [
   "Outputs: RS-274X + NC drill",
 ];
 
-const STATUS = [
-  {
-    label: "Done",
-    body: "Clean schematic, custom DIP-8 footprint, routed two-layer board, Gerbers exported.",
-  },
-  {
-    label: "Open",
-    body: "Add C5 (U2 decoupling) to the PCB, tidy four auto-generated designators and the BOM part numbers, then re-export.",
-  },
-  {
-    label: "Next",
-    body: "Fabricate and assemble, confirm 1.65 V, run the lab's stage-by-stage tests and Bode sweeps, then capture a live ECG on the Feather.",
-  },
+const SPECS: Array<[string, string, string]> = [
+  ["Supply", "3.3 V", "Feather rail. Design, not a meter reading on this PCB."],
+  ["Virtual ground", "1.65 V", "R9/R12 divider, buffered by U2B. Designed."],
+  ["Layers", "2", "Top and bottom copper."],
+  ["Size", "about 79 × 89 mm", "Outline of the fabricated board."],
+  ["Peak gain", "60.7 dB", "Calculated from the PCB values. Ideal op-amps."],
+  ["Passband", "about 0.5–160 Hz", "Design target. Calculated −3 dB at 0.53 Hz and 160 Hz."],
+  ["Routes", "54/54", "Situs autorouter. Not hand-routed."],
+  ["Electrical DRC", "0", "Clearance, short, width, unrouted. Silkscreen still has 6."],
+  ["In-amp", "AD623", "AD623ANZ, custom DIP-8. The vault part was SOIC."],
+  ["Op-amps", "TLV2462", "TLV2462IP. Two packages, four amplifiers."],
+  ["Assembly", "Through-hole", "Fabricated. I have not soldered it or powered it."],
 ];
+
+const REVISIONS = [
+  "Cut the short under the Stage 3 high-pass resistor and rebuild that network. I have not done this.",
+  "Check the netlist against the pads before the next fabrication, not only the electrical DRC.",
+  "Add a test point on each stage output.",
+  "Put C5, the missing U2 decoupling cap, on the board and re-check the other supply pins.",
+  "Fix the BOM. The diary's 10 kΩ, 0.1 μF, and 2.2 kΩ lines point at 100 kΩ, 3.3 μF, and 10 kΩ part numbers.",
+  "Surface-mount parts would shrink the board. This one stayed through-hole so I could solder it.",
+];
+
+function Stage3Sketch({
+  title,
+  caption,
+  fault,
+}: {
+  title: string;
+  caption: string;
+  fault: boolean;
+}) {
+  const wire = fault ? "#b91c1c" : "#1d6b5a";
+  return (
+    <figure className="overflow-hidden rounded-[1.5rem] border border-zinc-200 bg-white">
+      <figcaption className="border-b border-zinc-200 px-4 py-3 text-sm font-semibold text-zinc-950">
+        {title}
+      </figcaption>
+      <svg viewBox="0 0 360 200" role="img" aria-label={caption} className="h-auto w-full bg-[#faf8f5]">
+        <text x="24" y="36" fontSize="12" fill="#44403c">from Stage 2</text>
+        <line x1="24" y1="52" x2="90" y2="52" stroke="#44403c" strokeWidth="2" />
+        <text x="108" y="40" fontSize="12" fill="#44403c">C</text>
+        <line x1="96" y1="44" x2="132" y2="44" stroke="#44403c" strokeWidth="2" />
+        <line x1="96" y1="60" x2="132" y2="60" stroke="#44403c" strokeWidth="2" />
+        <line x1="132" y1="52" x2="168" y2="52" stroke={wire} strokeWidth="2" />
+        <polygon points="176,28 220,52 176,76" fill="#eef1ef" stroke="#1f2b2b" strokeWidth="1.5" />
+        <text x="186" y="56" fontSize="11" fill="#1f2b2b">U2A</text>
+        <text x="168" y="100" fontSize="12" fill="#44403c">+</text>
+        <line x1="168" y1="52" x2="168" y2="128" stroke={wire} strokeWidth="2" />
+        <line x1="168" y1="128" x2="250" y2="128" stroke={wire} strokeWidth="2" />
+        <rect x="188" y="116" width="46" height="24" fill="#fff" stroke={wire} strokeWidth="1.5" />
+        <text x="198" y="132" fontSize="11" fill="#44403c">R8</text>
+        {fault ? <line x1="188" y1="128" x2="234" y2="128" stroke="#b91c1c" strokeWidth="3" /> : null}
+        <line x1="250" y1="128" x2="300" y2="128" stroke={wire} strokeWidth="2" />
+        <text x="304" y="132" fontSize="12" fill="#44403c">1.65 V</text>
+        <text x="228" y="48" fontSize="12" fill="#44403c">out</text>
+        <line x1="220" y1="52" x2="300" y2="52" stroke="#44403c" strokeWidth="2" />
+      </svg>
+      <p className="border-t border-zinc-200 px-4 py-3 text-sm leading-relaxed text-zinc-700">{caption}</p>
+    </figure>
+  );
+}
 
 function Field({ label, children }: { label: string; children: React.ReactNode }) {
   return (
@@ -309,6 +363,7 @@ export default function EcgSignalConditioningPage({
   embedded?: boolean;
 }) {
   const pdf = project.documentLink?.href ?? `${MEDIA}/ecg-project-diary.pdf`;
+  const labReport = `${MEDIA}/ese2150-lab9-report.pdf`;
 
   const body = (
     <>
@@ -322,13 +377,16 @@ export default function EcgSignalConditioningPage({
       <AnchorNav items={NAV} />
 
       <div className="mt-10 space-y-12 md:space-y-14">
-        <Section id="overview" label="Overview" title="What it does">
+        <Section id="overview" label="Overview" title="The lab circuit, on a board I laid out">
           <Prose>
             <p>
-              An ECG at the skin is about 1 mV. It rides on electrode offsets hundreds of times larger and shares the wires with 60 Hz mains noise. One high-gain amplifier would saturate immediately, so the job is split across three stages. The instrumentation amplifier takes the <em>difference</em> between two electrodes. An integrator loop strips out the DC. Two filter stages then shape the band to about 0.5–160 Hz, where the PQRST waveform lives, and add the rest of the gain.
+              This was the final project for ESE 2150, Circuits and Systems. The course asked for an ECG signal-conditioning circuit, and the usual build is a breadboard. I kept that reference circuit and redrew it in Altium so I could take a schematic through footprints, layout, and fabrication.
             </p>
             <p>
-              Everything runs from the Feather&apos;s 3.3 V rail, so &apos;zero&apos; for the signal is 1.65 V, the middle of the supply, not 0 V. That gives the op-amps the most room to swing both ways.
+              The architecture is the lab&apos;s: an AD623, then two TLV2462 stages, a DC-restoring loop on REF, and a buffered 1.65 V virtual ground, all from the Feather&apos;s 3.3 V rail. What I did was the PCB. −IN goes to its own header pin instead of ground, and a few RC values are parts I had, not the lab&apos;s 330 kΩ and 0.47 μF.
+            </p>
+            <p>
+              An ECG at the skin is about 1 mV, on top of electrode offset and 60 Hz pickup. One amplifier at the full gain would saturate, so the gain is split. The board has been fabricated. I have not soldered it or put a signal on it. Every scope number below is the breadboard.
             </p>
           </Prose>
           <div className="mt-6 space-y-5">
@@ -358,7 +416,25 @@ export default function EcgSignalConditioningPage({
           </div>
         </Section>
 
-        <Section id="how-it-works" label="How it works" title="Four blocks, one reference">
+        <Section id="specs" label="Specs" title="What the board was designed to be">
+          <p className="max-w-2xl text-base leading-relaxed text-zinc-800">
+            These are schematic and layout numbers. The 60.7 dB peak is the calculation. The breadboard&apos;s 60.65 dB is a different build, further down.
+          </p>
+          <dl className="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-3">
+            {SPECS.map(([label, value, note]) => (
+              <div key={label} className="rounded-2xl border border-zinc-200 bg-white px-4 py-3">
+                <dt className="text-xs font-semibold uppercase tracking-[0.14em] text-zinc-500">{label}</dt>
+                <dd className="mt-1 text-lg font-semibold tracking-tight text-zinc-950">{value}</dd>
+                <dd className="mt-1 text-sm leading-relaxed text-zinc-600">{note}</dd>
+              </div>
+            ))}
+          </dl>
+          <p className="mt-4 max-w-2xl text-sm leading-relaxed text-zinc-700">
+            The Lab 9 report&apos;s design table uses the course values for Stage 3, 330 kΩ and 1 μF. The PCB schematic uses 270 kΩ and 3.3 μF. The integrator is 100 kΩ and 3.3 μF on my schematic, and 330 kΩ and 0.47 μF in the lab reference. I am not treating those as the same circuit.
+          </p>
+        </Section>
+
+        <Section id="how-it-works" label="Architecture" title="Four blocks, one reference">
           <div className="space-y-5">
             {STAGES.map((stage, index) => (
               <article
@@ -462,8 +538,16 @@ export default function EcgSignalConditioningPage({
         <Section id="layout" label="Layout" title="From ratsnest to Gerbers">
           <Prose>
             <p>
-              Parts are grouped by chip in signal order (AD623 → U1 → U2), with the input header away from the output. Rules were set for hand fabrication: 15–30 mil traces and 14 mil clearance. The Situs autorouter completed 54 of 54 connections on two layers.
+              Parts are grouped by chip in signal order (AD623, then U1, then U2), with the input header away from the output. Rules were set for hand fabrication: 15–30 mil traces and 14 mil clearance. The Situs autorouter completed 54 of 54 connections on two layers. I did not route this board by hand.
             </p>
+            <ol className="list-decimal space-y-1 pl-5">
+              <li>Schematic capture in Altium.</li>
+              <li>Library check. The vault AD623 and TLV2462 were SOIC, so I switched to AD623ANZ and TLV2462IP.</li>
+              <li>A DIP-8 footprint for the AD623: 60 by 100 mil pads, 35 mil holes, 100 mil pitch.</li>
+              <li>Placement, then the autorouter, then electrical DRC.</li>
+              <li>Gerbers and the NC drill file. Detkin fabricated the board.</li>
+              <li>After it came back, I read pads against nets. That check is the next section.</li>
+            </ol>
           </Prose>
           <div className="mt-6 grid gap-5 md:grid-cols-2">
             <Figure
@@ -515,9 +599,35 @@ export default function EcgSignalConditioningPage({
           </ul>
         </Section>
 
-        <Section id="performance" label="Performance" title="Predicted response">
+        <Section id="drc" label="Debugging" title="When passing DRC isn't enough">
+          <Prose>
+            <p>
+              Electrical DRC came back clean: 0 clearance, short-circuit, width, and unrouted violations. Six silkscreen overlaps were left as cosmetic. After the board came back, I checked pads against nets by hand. A wire was still sitting under the Stage 3 high-pass resistor, so both of its terminals were on the same net.
+            </p>
+            <p>
+              That resistor is the one from the op-amp&apos;s non-inverting input to the 1.65 V reference. With the wire across it, the pin is tied to 1.65 V and the series capacitor no longer sets the high-pass. The schematic validator and the electrical DRC did not flag it. A shorted resistor is still a legal connection.
+            </p>
+            <p>
+              The rework I have in mind is to lift that input pin and rebuild the high-pass network above the board. I have not done it, and I have not powered the board to see the fault.
+            </p>
+          </Prose>
+          <div className="mt-6 grid gap-4 md:grid-cols-2">
+            <Stage3Sketch
+              title="Intended"
+              caption="Series capacitor into U2A +, with R8 to 1.65 V. That node is the high-pass."
+              fault={false}
+            />
+            <Stage3Sketch
+              title="On the fabricated board"
+              caption="A wire under R8 puts both ends on 1.65 V, so U2A + sits on the reference."
+              fault
+            />
+          </div>
+        </Section>
+
+        <Section id="performance" label="Calculated" title="Predicted response">
           <p className="max-w-2xl rounded-2xl border border-amber-200/80 bg-amber-50/70 px-4 py-3 text-sm font-medium leading-relaxed text-amber-950">
-            Calculated from component values with ideal op-amps, not yet measured on hardware.
+            Ideal op-amps and the PCB&apos;s component values. This curve is the calculation. Bench has the breadboard scope readouts.
           </p>
           <div className="mt-6 space-y-5">
             <Figure
@@ -572,9 +682,28 @@ export default function EcgSignalConditioningPage({
             </table>
           </div>
           <p className="mt-4 max-w-2xl text-base leading-relaxed text-zinc-800">
-            A 2 mVpp, 100 Hz test signal should come out at about 1.85 Vpp centred on 1.65 V, inside the 3.3 V rails.
+            A 2 mVpp, 100 Hz test signal through this model should come out at about 1.85 Vpp, centred on 1.65 V. That 1.85 V is the calculation. The breadboard, at about 100 Hz, measured 2.0063 Vpp from a 2.1255 mVpp input.
           </p>
+          <div className="mt-6">
+            <EcgBodeChart />
+          </div>
         </Section>
+
+        <Section id="measured-report" label="Breadboard" title="What the lab report measured">
+          <Prose>
+            <p>
+              These numbers are from the Lab 9 report, written with Alexander Ajouri. The circuit on the bench was the breadboard. None of them are from the fabricated PCB.
+            </p>
+            <p>
+              The passband reference, about 20 Hz, was 2.1505 mVpp in and 2.3180 Vpp out: 1,078 V/V, 60.65 dB. At about 100 Hz the same full circuit read 2.1255 mVpp in and 2.0063 Vpp out, 59.50 dB. About 0.5 Hz was 58.13 dB, and about 160 Hz was 57.59 dB, so the report puts the band near 0.5–160 Hz.
+            </p>
+            <p>
+              The ECG simulator was checked at 120 BPM and 80 BPM. The output gains were 60.38 dB and 60.12 dB. For the wireless extra credit, the peripheral Feather took 12-bit readings on a 3.6 V range and sent them at 200 samples per second. A 24.0 s battery capture held 4,801 samples and read 79.964 BPM against the 80 BPM simulator.
+            </p>
+          </Prose>
+        </Section>
+
+        <EcgMeasuredWork />
 
         <Section id="diary" label="Diary" title="Project diary">
           <Prose>
@@ -608,36 +737,32 @@ export default function EcgSignalConditioningPage({
           >
             Read the full diary (PDF)
           </a>
-          <div className="mt-6 hidden overflow-hidden rounded-[1.75rem] border border-zinc-200 bg-white shadow-[0_12px_32px_rgba(0,0,0,0.06)] lg:block">
-            <p className="border-b border-zinc-200 bg-gradient-to-r from-orange-50 via-white to-amber-50 px-4 py-3 text-xs font-medium text-zinc-500">
-              ECG project diary (PDF, 10 pages).
-            </p>
-            <iframe
-              src={pdf}
-              title="ECG project diary (PDF, 10 pages)."
-              className="h-[900px] w-full"
-              loading="lazy"
-            />
-          </div>
+          <a
+            href={labReport}
+            target="_blank"
+            rel="noreferrer"
+            className="btn-lift ml-3 mt-6 inline-flex items-center rounded-full border border-orange-300 bg-white px-4 py-2 text-xs font-semibold tracking-wide text-zinc-900 shadow-sm hover:bg-orange-50"
+          >
+            Lab 9 report (PDF)
+          </a>
         </Section>
 
-        <Section id="status" label="Status" title="Where it stands">
-          <div className="grid gap-4 md:grid-cols-3">
-            {STATUS.map((item) => (
-              <div
-                key={item.label}
-                className="rounded-[1.5rem] border border-zinc-200 bg-white p-5 shadow-[0_14px_40px_rgba(0,0,0,0.06)]"
-              >
-                <p className="text-xs font-semibold uppercase tracking-[0.18em] text-orange-800">
-                  {item.label}
-                </p>
-                <p className="mt-3 text-base leading-relaxed text-zinc-700">{item.body}</p>
-              </div>
+        <Section id="revisions" label="Next" title="What I would change">
+          <ul className="max-w-2xl space-y-3 text-base leading-relaxed text-zinc-800">
+            {REVISIONS.map((item) => (
+              <li key={item} className="flex gap-3">
+                <span className="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full bg-orange-500" />
+                <span>{item}</span>
+              </li>
             ))}
-          </div>
+          </ul>
+          <p className="mt-4 max-w-2xl text-base leading-relaxed text-zinc-800">
+            The Nov 24 export was also missing C5, the decoupling cap on U2, and four designators were still the part values. I have not confirmed whether that export is the one Detkin fabricated.
+          </p>
         </Section>
 
-        {embedded ? null : <ProjectBrief project={project} className="mt-2" />}
+        {embedded ? null : <ProjectBrief project={project} showTitle={false} className="mt-2" />}
+        {embedded ? null : <ProjectNeighbors slug={project.slug} />}
       </div>
     </>
   );

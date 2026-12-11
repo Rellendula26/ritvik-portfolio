@@ -9,20 +9,28 @@ type Segment = {
 
 const PARAGRAPHS: Segment[][] = [
   [
-    { text: "I'm an electrical engineering student at Penn, driven by curiosity. I love understanding how things work at a deep level, which is why I'm especially drawn to " },
-    { text: "embedded systems", accent: true },
-    { text: ", " },
-    { text: "electronics", accent: true },
-    { text: ", and " },
+    { text: "I'm an Electrical and Systems Engineering student at Penn interested in " },
     { text: "robotics", accent: true },
-    { text: ", including " },
-    { text: "medical and surgical robotics", accent: true },
-    { text: "." },
+    { text: " and " },
+    { text: "medical technology", accent: true },
+    { text: ". I build boards, the firmware on them, and the machines they move." },
   ],
   [
-    { text: "Persistence is one of my strongest skills. I like walking into a field I don't know and figuring it out as I go. If the path is super easy, there isn't much substance behind the success. That's why I love endurance sports, and why engineering feels the same. The " },
-    { text: "projects", href: "/projects" },
-    { text: " keep the decisions and the setbacks with the result." },
+    { text: "I'm particularly fascinated by how electronics interact with the physical world, from using electrical signals to control a " },
+    { text: "bionic arm", href: "/projects/bionic-arm" },
+    { text: " to getting a robot to " },
+    { text: "climb a tree", href: "/experiences/serpent-robotics" },
+    { text: ". I love throwing myself into unfamiliar technical problems, getting my hands dirty, and figuring things out along the way." },
+  ],
+  [
+    { text: "Outside of engineering, you'll usually find me " },
+    { text: "dancing", href: "/life/dance" },
+    { text: ", " },
+    { text: "running", href: "/life/endurance" },
+    { text: ", or looking for my next endurance challenge." },
+  ],
+  [
+    { text: "If the path is super easy, there isn't much substance behind the success. That's why I love endurance sports, and why engineering feels the same." },
   ],
 ];
 
@@ -31,6 +39,7 @@ const FLAGSHIPS = [
   { href: "/projects/leader-follower-robotic-arm", label: "Leader-follower arm" },
   { href: "/projects/vend-a-shoe", label: "Vend-A-Shoe" },
   { href: "/projects/bionic-arm", label: "Bionic arm" },
+  { href: "/projects/ecg-signal-conditioning", label: "ECG front end" },
 ];
 
 const actionClass =

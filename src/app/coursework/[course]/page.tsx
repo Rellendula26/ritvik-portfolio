@@ -65,6 +65,17 @@ export default async function CoursePage({
         <p className="mt-4 text-lg leading-relaxed text-stone-700">
           {course.description}
         </p>
+        {course.slug === "ese-2150" ? (
+          <p className="mt-3 text-base leading-relaxed text-stone-800">
+            <Link
+              href="/projects/ecg-signal-conditioning"
+              className="font-medium text-amber-800 underline decoration-amber-300/80 underline-offset-4"
+            >
+              ECG Analog Front-End PCB
+            </Link>
+            . The Lab 9 report and the project diary are on that page.
+          </p>
+        ) : null}
         {course.highlights?.length ? (
           <ul className="mt-5 space-y-2 text-base leading-relaxed text-stone-800">
             {course.highlights.map((item) => (
