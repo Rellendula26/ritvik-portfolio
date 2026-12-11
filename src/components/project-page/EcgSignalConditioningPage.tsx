@@ -3,6 +3,7 @@ import EcgBodeChart from "@/components/project-page/EcgBodeChart";
 import EcgMeasuredWork from "@/components/project-page/EcgMeasuredWork";
 import CaseStudyMediaFrame from "@/components/project-page/case-study/CaseStudyMediaFrame";
 import ProjectBrief from "@/components/project-page/ProjectBrief";
+import ProjectNeighbors from "@/components/project-page/ProjectNeighbors";
 import ProjectHero from "@/components/project-page/ProjectHero";
 import PageSummary from "@/components/project-page/PageSummary";
 import { projectSummary } from "@/data/page-summaries";
@@ -744,17 +745,6 @@ export default function EcgSignalConditioningPage({
           >
             Lab 9 report (PDF)
           </a>
-          <div className="mt-6 hidden overflow-hidden rounded-[1.75rem] border border-zinc-200 bg-white shadow-[0_12px_32px_rgba(0,0,0,0.06)] lg:block">
-            <p className="border-b border-zinc-200 bg-gradient-to-r from-orange-50 via-white to-amber-50 px-4 py-3 text-xs font-medium text-zinc-500">
-              ECG project diary (PDF, 10 pages).
-            </p>
-            <iframe
-              src={pdf}
-              title="ECG project diary (PDF, 10 pages)."
-              className="h-[900px] w-full"
-              loading="lazy"
-            />
-          </div>
         </Section>
 
         <Section id="revisions" label="Next" title="What I would change">
@@ -771,7 +761,8 @@ export default function EcgSignalConditioningPage({
           </p>
         </Section>
 
-        {embedded ? null : <ProjectBrief project={project} className="mt-2" />}
+        {embedded ? null : <ProjectBrief project={project} showTitle={false} className="mt-2" />}
+        {embedded ? null : <ProjectNeighbors slug={project.slug} />}
       </div>
     </>
   );

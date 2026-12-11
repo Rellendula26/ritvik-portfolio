@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import type { ProjectBriefSlide, ProjectBriefVisual } from "@/data/project-brief";
+import type { ProjectBriefVisual } from "@/data/project-brief";
 import type { Project } from "@/data/projects";
 
 type Slide = {
@@ -109,9 +109,11 @@ function BulletList({ items }: { items: string[] }) {
 export default function ProjectBrief({
   project,
   className = "mt-14",
+  showTitle = true,
 }: {
   project: Project;
   className?: string;
+  showTitle?: boolean;
 }) {
   const brief = project.brief;
   const [index, setIndex] = useState(0);
@@ -179,7 +181,7 @@ export default function ProjectBrief({
         Project at a glance
       </p>
 
-      <article className="mt-4 min-w-0 overflow-hidden rounded-[2rem] border border-zinc-200 bg-white p-5 shadow-[0_14px_40px_rgba(0,0,0,0.06)] sm:p-7">
+      <article className="mt-4 min-w-0 overflow-hidden rounded-2xl border border-zinc-200 bg-white p-5 sm:p-7">
         <div
           className={
             hasVisuals
@@ -188,10 +190,14 @@ export default function ProjectBrief({
           }
         >
           <div className="min-w-0">
-            <h2 className="text-balance text-2xl font-semibold tracking-tight text-zinc-900 sm:text-3xl">
-              {project.title}
-            </h2>
-            <p className="mt-2 text-sm text-stone-500">
+            {showTitle ? (
+              <h2 className="text-balance text-2xl font-semibold tracking-tight text-zinc-900 sm:text-3xl">
+                {project.title}
+              </h2>
+            ) : (
+              <h2 className="sr-only">{project.title}</h2>
+            )}
+            <p className={showTitle ? "mt-2 text-sm text-stone-500" : "text-sm text-stone-500"}>
               {[brief.context, project.date, project.buildStage].filter(Boolean).join(" · ")}
             </p>
             <p className="mt-4 text-[15px] leading-relaxed text-zinc-800 sm:text-base">

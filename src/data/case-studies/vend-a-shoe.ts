@@ -53,6 +53,12 @@ export const VEND_A_SHOE_CASE_STUDY: EngineeringCaseStudy = {
         role: "Existing frontend kept in place; the new backend had to meet its API shape and show queue state clearly.",
       },
     ],
+    signalPath: [
+      { title: "Dashboard", detail: "The Next.js page writes a dispense command. It never drives a pin." },
+      { title: "Supabase", detail: "The row sits in the queue until a worker claims it." },
+      { title: "Raspberry Pi", detail: "One worker owns the GPIO. A second poll should not fire the same row." },
+      { title: "Protoboard", detail: "Four MG996R servos, eight LEDs, and a fan, on one soldered board." },
+    ],
     dataFlow:
       "UI insert; Supabase queue; Pi claim; GPIO and PWM; servos plus eight LEDs plus fan; status write-back.",
     controlFlow:

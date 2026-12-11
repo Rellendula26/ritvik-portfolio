@@ -29,37 +29,57 @@ export default function Home() {
             <h2 className="text-display text-3xl text-stone-950 md:text-4xl">
               Current work
             </h2>
-            <ul className="mt-6 max-w-2xl space-y-3 text-base leading-relaxed text-stone-700">
-              <li>
-                <Link href="/experiences/serpent-robotics" className="font-medium text-amber-800">
-                  Serpent Robotics.
-                </Link>{" "}
-                The robot climbs a rope and cuts a branch. I modified its power and logic boards, brought a servo path up, and moved the leader-arm sender off a fixed address.
-              </li>
-              <li>
-                <Link href="/experiences/grasp-laboratory" className="font-medium text-amber-800">
-                  GRASP Lab.
-                </Link>{" "}
-                I am integrating a 128-pixel line sensor, and working on the printer toolhead so the display can show shaft angle.
-              </li>
-              <li>
-                <Link href="/experiences/penn-adapt" className="font-medium text-amber-800">
-                  Penn ADAPT.
-                </Link>{" "}
-                I design the EMG boards and the mounts. One sensor board is built.
-              </li>
-              <li>
-                <Link href="/experiences/brainchild-engineering" className="font-medium text-amber-800">
-                  BrainChild.
-                </Link>{" "}
-                I delivered Vend-A-Shoe, a wall-powered dispenser with a Pi, servos, and a harness.
-              </li>
-              <li>
-                <Link href="/experiences/quantum-opus" className="font-medium text-amber-800">
-                  Quantum Opus.
-                </Link>{" "}
-                I set up SNSPD benches and separated a saturating detector from a bad one by attenuating the fiber path.
-              </li>
+            <ul className="mt-8 divide-y divide-stone-200/80 border-y border-stone-200/80">
+              {[
+                {
+                  href: "/experiences/serpent-robotics",
+                  name: "Serpent Robotics",
+                  src: "/projects/logic-pcb/logic-populated.jpg",
+                  alt: "V2 logic board on a blue mat, with a Teensy 4.1 installed",
+                  text: "The robot climbs a rope and cuts a branch. I modified its power and logic boards, brought a servo path up, and moved the leader-arm sender off a fixed address.",
+                },
+                {
+                  href: "/experiences/grasp-laboratory",
+                  name: "GRASP Lab",
+                  src: "/projects/multimodal-3d-printer/toolhead.jpg",
+                  alt: "Rotating toolhead on the GRASP multimodal printer",
+                  text: "I am integrating a 128-pixel line sensor, and working on the printer toolhead so the display can show shaft angle.",
+                },
+                {
+                  href: "/experiences/penn-adapt",
+                  name: "Penn ADAPT",
+                  src: "/projects/bionic-arm/main-board.jpg",
+                  alt: "ADAPT main board for the bionic arm",
+                  text: "I design the EMG boards and the mounts. One sensor board is built.",
+                },
+                {
+                  href: "/experiences/brainchild-engineering",
+                  name: "BrainChild",
+                  src: "/projects/vend-a-shoe/demo1.jpg",
+                  alt: "Assembled Vend-A-Shoe dispenser",
+                  text: "I delivered Vend-A-Shoe, a wall-powered dispenser with a Pi, servos, and a harness.",
+                },
+                {
+                  href: "/experiences/quantum-opus",
+                  name: "Quantum Opus",
+                  src: "/experiences/quantum-opus/IMG_5990.jpg",
+                  alt: "Three Tektronix OA 5002 optical attenuators in a TM 5003 frame, with fiber connected",
+                  text: "I set up SNSPD benches and separated a saturating detector from a bad one by attenuating the fiber path. The photo is those attenuators, not the waveform. I don't have a saved trace.",
+                },
+              ].map((item) => (
+                <li key={item.href} className="grid gap-4 py-5 sm:grid-cols-[10rem_minmax(0,1fr)] sm:items-center">
+                  <Link href={item.href} className="block overflow-hidden rounded-lg bg-[#f6f1ea]">
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img src={item.src} alt={item.alt} className="aspect-[4/3] w-full object-contain" />
+                  </Link>
+                  <p className="text-base leading-relaxed text-stone-700">
+                    <Link href={item.href} className="font-medium text-amber-800">
+                      {item.name}.
+                    </Link>{" "}
+                    {item.text}
+                  </p>
+                </li>
+              ))}
             </ul>
           </Reveal>
         </div>

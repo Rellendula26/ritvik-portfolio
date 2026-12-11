@@ -8,6 +8,8 @@ import type { ProjectPageContent } from "@/data/project-page-content";
 import { getProjectsForExperience, type Project, type ProjectMedia } from "@/data/projects";
 import ProjectBrief from "@/components/project-page/ProjectBrief";
 import { getExperience } from "@/data/experiences";
+import FlowDiagram from "@/components/project-page/case-study/FlowDiagram";
+import ProjectNeighbors from "@/components/project-page/ProjectNeighbors";
 import {
   Collapsible,
   DecisionTable,
@@ -48,9 +50,9 @@ function MediaFrame({ media, priority = false }: { media: ProjectMedia | CaseStu
   );
 }
 
-function Section({ title, children }: { title: string; children: ReactNode }) {
+function Section({ id, title, children }: { id: string; title: string; children: ReactNode }) {
   return (
-    <section className="mt-10 border-t border-stone-200/80 pt-8">
+    <section id={id} className="mt-10 scroll-mt-24 border-t border-stone-200/80 pt-8">
       <h2 className="text-display text-2xl text-stone-950">{title}</h2>
       <div className="mt-4">{children}</div>
     </section>
@@ -97,7 +99,21 @@ export default function ProjectPage({
   return (
     <ProjectPageShell>
       <BackToProjects />
-      <header className="overflow-hidden rounded-[2rem] border border-zinc-200 bg-white shadow-[0_20px_50px_rgba(0,0,0,0.07)]">
+      <nav aria-label="On this page" className="mb-6 flex flex-wrap gap-x-4 gap-y-2 text-sm font-medium text-amber-800">
+        {project?.brief ? <a href="#at-a-glance" className="underline decoration-amber-300/80 underline-offset-4">Glance</a> : null}
+        {content.overview ? <a href="#overview" className="underline decoration-amber-300/80 underline-offset-4">Overview</a> : null}
+        {content.subsystems.length || content.diagram || content.dataFlow || content.signalPath.length ? (
+          <a href="#architecture" className="underline decoration-amber-300/80 underline-offset-4">Architecture</a>
+        ) : null}
+        {content.decisionRows.length ? <a href="#decisions" className="underline decoration-amber-300/80 underline-offset-4">Decisions</a> : null}
+        {content.failures.length || content.broke.length ? (
+          <a href="#debugging" className="underline decoration-amber-300/80 underline-offset-4">Debugging</a>
+        ) : null}
+        {content.results || content.nextSteps.length ? (
+          <a href="#results" className="underline decoration-amber-300/80 underline-offset-4">Results</a>
+        ) : null}
+      </nav>
+      <header className="overflow-hidden rounded-2xl border border-zinc-200 bg-white">
         <div
           className={[
             "grid gap-8 px-6 py-8 md:px-8 md:py-10",
@@ -141,7 +157,7 @@ export default function ProjectPage({
                 ))}
               </ul>
             ) : null}
-            {content.bullets.length ? (
+            {content.bullets.length && !project?.brief ? (
               <div className="mt-5">
                 <h2 className="text-xs font-semibold uppercase tracking-[0.16em] text-amber-900">Key outcomes</h2>
                 <BulletList items={content.bullets} />
@@ -185,7 +201,7 @@ export default function ProjectPage({
         </div>
       </header>
 
-      {project?.brief ? <ProjectBrief project={project} className="mt-8" /> : null}
+      {project?.brief ? <ProjectBrief project={project} showTitle={false} className="mt-8" /> : null}
 
       {content.stats.length ? (
         <div className="mt-8">
@@ -263,15 +279,15 @@ export default function ProjectPage({
       ) : null}
 
       {content.overview ? (
-        <Section title="Project overview">
+        <Section id="overview" title="Project overview">
           <SplitRow media={content.figures[0]}>
             <Prose text={content.overview} />
           </SplitRow>
         </Section>
       ) : null}
 
-      {content.subsystems.length || content.diagram || content.dataFlow ? (
-        <Section title="System architecture">
+      {content.subsystems.length || content.diagram || content.dataFlow || content.signalPath.length || content.powerPath.length ? (
+        <Section id="architecture" title="System architecture">
           <SplitRow media={content.diagram ?? content.figures[1]}>
             {content.dataFlow ? <p className="text-base leading-relaxed text-stone-800">{content.dataFlow}</p> : null}
             {content.subsystems.length ? (
@@ -285,17 +301,36 @@ export default function ProjectPage({
               </dl>
             ) : null}
           </SplitRow>
+          {content.signalPath.length ? (
+            <div className="mt-6">
+              <FlowDiagram title="Signal path" steps={content.signalPath} />
+            </div>
+          ) : null}
+          {content.enablePath.length ? (
+            <div className="mt-6">
+              <FlowDiagram
+                title="Output enable"
+                steps={content.enablePath}
+                caption="This enable is its own pin. It is not another hop on the bus above."
+              />
+            </div>
+          ) : null}
+          {content.powerPath.length ? (
+            <div className="mt-6">
+              <FlowDiagram title="Power path" steps={content.powerPath} />
+            </div>
+          ) : null}
         </Section>
       ) : null}
 
       {content.decisionRows.length ? (
-        <Section title="Engineering decisions">
+        <Section id="decisions" title="Engineering decisions">
           <DecisionTable rows={content.decisionRows} />
         </Section>
       ) : null}
 
       {content.contribution || content.depthNote ? (
-        <Section title="Implementation">
+        <Section id="implementation" title="Implementation">
           <SplitRow media={content.figures[content.diagram ? 1 : 2]} flip>
             {content.contribution ? <Prose text={content.contribution} /> : null}
             {content.depthNote ? (
@@ -306,7 +341,7 @@ export default function ProjectPage({
       ) : null}
 
       {content.failures.length ? (
-        <Section title="Debugging and validation">
+        <Section id="debugging" title="Debugging and validation">
           <div className="space-y-5">
             {content.failures.map((item) => (
               <FailureCard key={item.title} {...item} />
@@ -314,13 +349,13 @@ export default function ProjectPage({
           </div>
         </Section>
       ) : content.broke.length ? (
-        <Section title="Debugging and validation">
+        <Section id="debugging" title="Debugging and validation">
           <BulletList items={content.broke} />
         </Section>
       ) : null}
 
       {content.results || content.nextSteps.length ? (
-        <Section title="Results and future work">
+        <Section id="results" title="Results and future work">
           <SplitRow media={content.resultsMedia} flip>
             {content.results ? <Prose text={content.results} /> : null}
             {content.limitations ? (
@@ -335,7 +370,7 @@ export default function ProjectPage({
       ) : null}
 
       {related.length ? (
-        <Section title="Related work">
+        <Section id="related" title="Related work">
           <ul className="flex flex-wrap gap-2">
             {related.map((item) => (
               <li key={item.slug}>
@@ -352,6 +387,7 @@ export default function ProjectPage({
       ) : null}
 
       {log ? <Collapsible title="Full engineering log">{log}</Collapsible> : null}
+      <ProjectNeighbors slug={content.slug} />
     </ProjectPageShell>
   );
 }

@@ -2635,6 +2635,17 @@ export function getProjectBySlug(slug: string): Project | undefined {
   return PROJECTS.find((project) => project.slug === slug);
 }
 
+/** Directory order, so previous and next follow the same reading path as the index. */
+export function getProjectNeighbors(slug: string) {
+  const order = PROJECT_DIRECTORY.flatMap((group) => projectsInDirectory(group.slugs));
+  const index = order.findIndex((project) => project.slug === slug);
+  if (index === -1) return { prev: undefined, next: undefined };
+  return {
+    prev: index > 0 ? order[index - 1] : undefined,
+    next: index < order.length - 1 ? order[index + 1] : undefined,
+  };
+}
+
 export const CATEGORY_LABELS: Record<ProjectCategory, string> = {
   systems: "Systems",
   ml: "Machine Learning",

@@ -64,6 +64,18 @@ After: "The power board feeds a climbing robot, and the logic board tells the se
 - No saved EMG trace.
 - The logic-board fuse map is still unmapped.
 
+## This optimization pass
+
+`OPTIMIZATION_LOG.md` is the running record. `REFERENCE_MATRIX.md` is the sites. `MEDIA_INVENTORY.md` is the public files.
+
+The short project pages now show the signal path, the enable path, and the power path that used to live only in the collapsed log. The homepage current-work section pairs each lab with a photograph that was already public. Project pages have on-page links and previous/next in directory order. The glance no longer repeats the page title.
+
+## This optimization pass
+
+`OPTIMIZATION_LOG.md` is the running record. `REFERENCE_MATRIX.md` is the sites. `MEDIA_INVENTORY.md` is the public files.
+
+The short project pages now show the signal path, the enable path, and the power path that used to live only in the collapsed log. The homepage current-work section pairs each lab with a photograph that was already public. Project pages have on-page links and previous/next in directory order. The glance no longer repeats the page title.
+
 ## Build and checks
 
 `npm run build` completed. 62 static pages. `./node_modules/.bin/tsc --noEmit` passed. ESLint on the four edited source files passed with no warnings.
