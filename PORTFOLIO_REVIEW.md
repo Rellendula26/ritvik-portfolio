@@ -1,5 +1,33 @@
 # Portfolio review
 
+## Benchmark pass, December 12
+
+Rollback is `701e762`. References fetched that day are written in `PORTFOLIO_BENCHMARK.md`. Kaitlin Calimbahin's homepage fetch returned only a Projects heading, so nothing was adapted from her pages.
+
+The logic page now puts the servo bring-up in four steps under the photos: the servo sat still, a register write read back, GPIO 6 is the enable, one channel moved at 50 Hz. Those addresses and that pin were already in the write-up. Homepage selected projects now open with the logic boards, the ECG measurements, and the delivered dispenser.
+
+Pixel arrows on the boards were not added. A callout that misses the silkscreen is worse than a sentence.
+
+### Rubric, presentation only
+
+Technical clarity 7/10. A recruiter can read what the servo path did without opening the log. The ECG numbers are still the clearest measured result on the site.
+
+Evidence 7/10. No new measurement was added. The 79 × 89 mm outline and the Stage 3 short remain unverified.
+
+Storytelling 7/10. The enable pin is a story with a result. Several pages still repeat that story in the glance and the log.
+
+Diagrams 6/10. Paths are drawn. Photographs are captioned, not annotated.
+
+Visual design 7/10. The paper look is intact. Flagship pages are still long.
+
+Recruiter read 7/10. The first screen of the logic page is the board, the video, and the four steps.
+
+Concision 6/10. The new block is short. The pages below it were not cut.
+
+Voice 7/10. The homepage introduction was not rewritten.
+
+Weighted, about 6.8/10. The earlier 6.2 was written before the purpose-first openings. This score is still a presentation score.
+
 ## Storytelling pass
 
 The homepage introduction was left as he wrote it.
