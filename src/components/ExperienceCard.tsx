@@ -75,7 +75,7 @@ export default function ExperienceCard({
               className="focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-700"
             >
               {experience.role}
-              <span className="text-stone-400"> — </span>
+              <span className="text-stone-400"> · </span>
               {experience.org}
             </Link>
           </h3>

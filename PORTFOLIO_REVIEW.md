@@ -1,5 +1,21 @@
 # Portfolio review
 
+## Homepage pass, December 11
+
+The introduction was a tour of every lab, then a second tour in Current work, then the same machines again under Selected projects. Coursework pasted lab numbers onto the homepage. The closing band repeated the endurance point as a slogan and a row of skill chips.
+
+The intro is Ritvik's wording: Electrical and Systems Engineering at Penn, robotics and medical technology, then the rope-climbing robot, the bionic arm, and the ECG PCB. The easy-path sentence stays. BrainChild and Quantum Opus are not in the introduction. They remain on the experience pages. Vend-A-Shoe and the detector work are finished summers, so they are not under "What I'm building."
+
+What I'm building is one large Serpent card and two smaller cards, GRASP and ADAPT. Each card is one link. The Quantum Opus attenuator disclaimer is off the homepage. The fuse map, the missing SNSPD trace, and the unpowered ECG board stay on their own pages.
+
+Coursework cards no longer list the comparator voltages. Those numbers are still on the course pages. The dark chip panel is now Outside engineering: dance, the two half marathons, and gifts.
+
+Card leads that were fragments now say what he is doing. The leader arm follows a physical leader. The logic boards are boards he modified and brought up. The bionic arm line says he is designing the EMG hardware and has built the first sensor board. Eight channels remain the plan, in the next sentence on that project page.
+
+Not pushed.
+
+## Earlier editorial pass
+
 Local editorial pass on branch `editorial-overhaul`. Not pushed. Not deployed.
 
 ## What changed

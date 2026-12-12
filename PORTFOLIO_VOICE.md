@@ -34,9 +34,24 @@ Calculated, simulated, measured, and planned numbers stay in different sentences
 
 It shows up in the choice of project and in the specific aside, not in a paragraph about character. Endurance sports, dance, and gifts can sit on the life pages as themselves. Do not convert a hobby into a lesson about leadership.
 
+## Homepage
+
+The introduction is a person, not a résumé. About 100 to 140 words. Name two or three pieces of work inside a sentence. Do not list Serpent, BrainChild, GRASP, ADAPT, and Quantum Opus in a row.
+
+Lines that already sound like him, and should stay close to this:
+
+- "Building stuff I find cool."
+- "I build boards, the firmware on them, and the machines they move."
+- "If the path is super easy, there isn't much substance behind the success. That's why I love endurance sports, and why engineering feels the same."
+
+Say what he contributed, in a sentence a person would actually say. "I'm designing EMG sensing hardware for a bionic arm, and I've built the first sensor board." "I'm working on a robotic arm that follows a physical leader arm." A fragment like "One sensor board is built" is too clipped for the homepage.
+
+Limits stay on the project page, next to the result. The homepage does not need "I don't have a saved trace" or "I have not powered the board."
+
 ## Do not
 
 - Open with "driven by curiosity," "passionate about," or "the intersection of."
+- Write "leveraging technology," "relentless pursuit," "bridging the gap," or "pushing the boundaries."
 - Use leveraged, spearheaded, robust, seamless, cutting-edge, groundbreaking, revolutionary, innovative, or end-to-end.
 - Use "not just X, but Y."
 - Stack disclaimers. One honest limit, next to the result, is enough.

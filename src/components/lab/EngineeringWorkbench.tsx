@@ -14,7 +14,7 @@ const PIECES = [
   {
     id: "scope",
     title: "Oscilloscope",
-    body: "At Quantum Opus I set the attenuation and captured the detector pulse on a scope. Switch the shape here to see the kinds of signals I work with.",
+    body: "I looked at detector pulses on a scope. Switch the shape here to see the kinds of signals I work with.",
     href: "/experiences/quantum-opus",
     box: { left: "4%", top: "8%", width: "27%", height: "38%" },
     tip: "group/scope absolute rounded-xl bg-amber-400/0 transition-colors hover:bg-amber-400/10",
