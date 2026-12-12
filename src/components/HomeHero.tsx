@@ -99,7 +99,7 @@ export default function HomeHero() {
         ) : null}
         <EngineeringWorkbench />
         <p className="mt-3 px-1 text-center text-xs leading-relaxed text-stone-500">
-          SR-01 on the bench. The boards are the ones I brought up, and the arm is the one I drive from the ground.
+          SR-01 on the bench. These are the boards I brought up, and the leader arm that stays with the operator.
         </p>
       </div>
     </section>

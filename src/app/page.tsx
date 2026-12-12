@@ -5,7 +5,6 @@ import ExperienceCard from "@/components/ExperienceCard";
 import HomeHero from "@/components/HomeHero";
 import ProjectCard from "@/components/ProjectCard";
 import { Reveal } from "@/components/motion/Reveal";
-import TechChip from "@/components/motion/TechChip";
 import { COURSES, courseHref } from "@/data/coursework";
 import { FEATURED_EXPERIENCES } from "@/data/experiences";
 import {
@@ -27,60 +26,75 @@ export default function Home() {
         <div className="mx-auto max-w-6xl px-6 py-16 md:px-8">
           <Reveal>
             <h2 className="text-display text-3xl text-stone-950 md:text-4xl">
-              Current work
+              What I&apos;m building
             </h2>
-            <ul className="mt-8 divide-y divide-stone-200/80 border-y border-stone-200/80">
-              {[
-                {
-                  href: "/experiences/serpent-robotics",
-                  name: "Serpent Robotics",
-                  src: "/projects/logic-pcb/logic-populated.jpg",
-                  alt: "V2 logic board on a blue mat, with a Teensy 4.1 installed",
-                  text: "The robot climbs a rope and cuts a branch. I modified its power and logic boards, brought a servo path up, and moved the leader-arm sender off a fixed address.",
-                },
-                {
-                  href: "/experiences/grasp-laboratory",
-                  name: "GRASP Lab",
-                  src: "/projects/multimodal-3d-printer/toolhead.jpg",
-                  alt: "Rotating toolhead on the GRASP multimodal printer",
-                  text: "I am integrating a 128-pixel line sensor, and working on the printer toolhead so the display can show shaft angle.",
-                },
-                {
-                  href: "/experiences/penn-adapt",
-                  name: "Penn ADAPT",
-                  src: "/projects/bionic-arm/main-board.jpg",
-                  alt: "ADAPT main board for the bionic arm",
-                  text: "I design the EMG boards and the mounts. One sensor board is built.",
-                },
-                {
-                  href: "/experiences/brainchild-engineering",
-                  name: "BrainChild",
-                  src: "/projects/vend-a-shoe/demo1.jpg",
-                  alt: "Assembled Vend-A-Shoe dispenser",
-                  text: "I delivered Vend-A-Shoe, a wall-powered dispenser with a Pi, servos, and a harness.",
-                },
-                {
-                  href: "/experiences/quantum-opus",
-                  name: "Quantum Opus",
-                  src: "/experiences/quantum-opus/IMG_5990.jpg",
-                  alt: "Three Tektronix OA 5002 optical attenuators in a TM 5003 frame, with fiber connected",
-                  text: "I set up SNSPD benches and separated a saturating detector from a bad one by attenuating the fiber path. The photo is those attenuators, not the waveform. I don't have a saved trace.",
-                },
-              ].map((item) => (
-                <li key={item.href} className="grid gap-4 py-5 sm:grid-cols-[10rem_minmax(0,1fr)] sm:items-center">
-                  <Link href={item.href} className="block overflow-hidden rounded-lg bg-[#f6f1ea]">
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img src={item.src} alt={item.alt} className="aspect-[4/3] w-full object-contain" />
-                  </Link>
-                  <p className="text-base leading-relaxed text-stone-700">
-                    <Link href={item.href} className="font-medium text-amber-800">
-                      {item.name}.
-                    </Link>{" "}
-                    {item.text}
+            <p className="mt-2 max-w-xl text-base text-stone-600">
+              The work that is still on the bench.
+            </p>
+            <div className="mt-8 grid gap-4 lg:grid-cols-5">
+              <Link
+                href="/projects/logic-pcb"
+                className="group grid overflow-hidden rounded-2xl border border-stone-200/80 bg-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-700 lg:col-span-3 lg:grid-cols-[1.15fr_0.85fr]"
+              >
+                <div className="bg-[#f6f1ea]">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src="/projects/logic-pcb/logic-populated.jpg"
+                    alt="V2 logic board on a blue mat, with a Teensy 4.1 installed"
+                    className="aspect-[4/3] h-full w-full object-contain transition duration-500 group-hover:scale-[1.02]"
+                  />
+                </div>
+                <div className="flex flex-col justify-center p-6">
+                  <p className="text-xs font-semibold uppercase tracking-[0.16em] text-amber-800">Serpent Robotics</p>
+                  <h3 className="text-display mt-2 text-2xl text-stone-950">Power and logic boards</h3>
+                  <p className="mt-3 text-base leading-relaxed text-stone-700">
+                    I modified the boards for a rope-climbing robot and brought a servo path up on the bench.
                   </p>
-                </li>
-              ))}
-            </ul>
+                </div>
+              </Link>
+              <div className="grid gap-4 lg:col-span-2">
+                <Link
+                  href="/experiences/grasp-laboratory"
+                  className="group grid grid-cols-[7.5rem_minmax(0,1fr)] overflow-hidden rounded-2xl border border-stone-200/80 bg-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-700 sm:grid-cols-[9rem_minmax(0,1fr)]"
+                >
+                  <div className="bg-[#f6f1ea]">
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img
+                      src="/projects/multimodal-3d-printer/toolhead.jpg"
+                      alt="Rotating toolhead on the GRASP multimodal printer"
+                      className="h-full w-full object-cover"
+                    />
+                  </div>
+                  <div className="p-4">
+                    <p className="text-xs font-semibold uppercase tracking-[0.16em] text-amber-800">GRASP</p>
+                    <h3 className="text-display mt-1 text-xl text-stone-950">Printer nozzle and line sensor</h3>
+                    <p className="mt-2 text-sm leading-relaxed text-stone-700">
+                      I&apos;m working on the printer nozzle so the screen can show shaft angle, and on a 128-pixel line sensor.
+                    </p>
+                  </div>
+                </Link>
+                <Link
+                  href="/projects/bionic-arm"
+                  className="group grid grid-cols-[7.5rem_minmax(0,1fr)] overflow-hidden rounded-2xl border border-stone-200/80 bg-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-700 sm:grid-cols-[9rem_minmax(0,1fr)]"
+                >
+                  <div className="bg-[#f6f1ea]">
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img
+                      src="/projects/bionic-arm/sensor-normal.jpg"
+                      alt="ADAPT sensor board for one EMG channel"
+                      className="h-full w-full object-contain"
+                    />
+                  </div>
+                  <div className="p-4">
+                    <p className="text-xs font-semibold uppercase tracking-[0.16em] text-amber-800">Penn ADAPT</p>
+                    <h3 className="text-display mt-1 text-xl text-stone-950">EMG sensor board</h3>
+                    <p className="mt-2 text-sm leading-relaxed text-stone-700">
+                      I&apos;m designing the sensing hardware for a bionic arm. The first sensor board is built.
+                    </p>
+                  </div>
+                </Link>
+              </div>
+            </div>
           </Reveal>
         </div>
       </section>
@@ -94,7 +108,7 @@ export default function Home() {
                   Selected projects
                 </h2>
                 <p className="mt-2 max-w-xl text-base text-stone-600">
-                  A climbing robot, a teleoperated arm, a shoe dispenser, an EMG front end, an ECG board, and a printer nozzle.
+                  The hardware I&apos;d open first.
                 </p>
               </div>
               <Link
@@ -125,7 +139,7 @@ export default function Home() {
                   Experience
                 </h2>
                 <p className="mt-2 max-w-xl text-base text-stone-600">
-                  The labs and the internship, with the projects that came out of each one.
+                  Where those projects come from.
                 </p>
               </div>
               <Link
@@ -160,7 +174,7 @@ export default function Home() {
                   Coursework
                 </h2>
                 <p className="mt-2 max-w-2xl text-base leading-relaxed text-stone-600">
-                  Measured devices and the circuits around them. The numbers below are the ones in the lab reports.
+                  Two ESE labs this fall. The measurements stay on the course pages.
                 </p>
               </div>
               <Link
@@ -190,13 +204,6 @@ export default function Home() {
                   {course.semester ? ` · ${course.semester}` : ""}
                 </p>
                 <h3 className="text-display mt-1 text-2xl text-stone-950">{course.title}</h3>
-                {course.highlights?.length ? (
-                  <ul className="mt-4 space-y-2 text-base leading-relaxed text-stone-700">
-                    {course.highlights.map((item) => (
-                      <li key={item}>{item}</li>
-                    ))}
-                  </ul>
-                ) : null}
                 </div>
               </Link>
             ))}
@@ -206,28 +213,39 @@ export default function Home() {
 
       {/* Lightest band */}
       <section className="border-t border-stone-200/30 bg-[#fdfbf7]">
-        <div className="mx-auto max-w-6xl px-6 py-20 pb-24 md:px-8">
+        <div className="mx-auto max-w-6xl px-6 py-16 pb-24 md:px-8">
           <Reveal>
-            <div className="rounded-3xl border border-stone-200/80 bg-stone-900 px-8 py-12 text-stone-300 md:px-12">
-              <h2 className="text-sm font-medium text-amber-400/90">
-                What I&apos;m usually thinking about
-              </h2>
-              <p className="text-display mt-4 max-w-3xl text-2xl leading-snug text-white md:text-3xl">
-                A lot of what I work on is the same shape. A command or a sensor has to move something, and the supply has to stay up while it does.
-              </p>
-              <div className="mt-8 flex flex-wrap gap-2">
-                {[
-                  "Electrical Engineering @ Penn",
-                  "Robotics",
-                  "Embedded systems",
-                  "Electronics and power",
-                  "Compilers and systems",
-                ].map((t) => (
-                  <TechChip key={t} variant="soft" className="rounded-full px-4 py-1.5 text-sm">
-                    {t}
-                  </TechChip>
-                ))}
-              </div>
+            <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+              <h2 className="text-display text-3xl text-stone-950 md:text-4xl">Outside engineering</h2>
+              <Link
+                href="/life"
+                className="btn-lift inline-flex items-center gap-1 text-sm font-medium text-amber-800 hover:text-amber-900"
+              >
+                Life
+                <ArrowRight className="btn-arrow h-4 w-4" />
+              </Link>
+            </div>
+            <div className="mt-8 grid gap-4 md:grid-cols-3">
+              <Link href="/life/dance" className="group overflow-hidden rounded-2xl border border-stone-200/80 bg-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-700">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src="/life/atl.jpg" alt="Penn Dhamaka" className="aspect-[16/10] w-full object-cover" />
+                <div className="p-4">
+                  <h3 className="text-display text-xl text-stone-950">Dance</h3>
+                  <p className="mt-1 text-sm leading-relaxed text-stone-700">Penn Dhamaka during the year, and Furteelay / D2G in the summer.</p>
+                </div>
+              </Link>
+              <Link href="/life/endurance" className="flex flex-col justify-end rounded-2xl border border-stone-200/80 bg-white p-5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-700">
+                <h3 className="text-display text-xl text-stone-950">Endurance</h3>
+                <p className="mt-2 text-sm leading-relaxed text-stone-700">Two half marathons, one of them 2nd at Trenton in 1:19:59, and a 2-mile open-water swim.</p>
+              </Link>
+              <Link href="/life/gift-giving" className="group overflow-hidden rounded-2xl border border-stone-200/80 bg-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-700">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src="/life/gift-giving.jpg" alt="A CAD gift" className="aspect-[16/10] w-full object-cover" />
+                <div className="p-4">
+                  <h3 className="text-display text-xl text-stone-950">Gifts</h3>
+                  <p className="mt-1 text-sm leading-relaxed text-stone-700">I like making something for a specific person. Penn has free 3D printing, so I learned enough CAD to do that.</p>
+                </div>
+              </Link>
             </div>
           </Reveal>
         </div>

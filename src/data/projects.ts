@@ -1706,7 +1706,7 @@ const MAJOR_PROJECT_INPUTS: ProjectInput[] = [
     status: "in-progress",
     experienceSlug: "serpent-robotics",
     oneLine:
-      "A small leader stays with the operator. The follower is supposed to make the cut from up on the robot.",
+      "I'm working on a robotic arm that follows a physical leader arm from the ground.",
     overview:
       "The leader stays with the operator. The follower is supposed to make the cut from the robot. Two Pis carry joint angles to six servos. I didn't write that bridge. I took the sender off a fixed IP, so it looks up serpentpi-follower.local every 15 seconds. Shop Wi-Fi used 10.177.7.163. An iPhone hotspot moved Pi 2 to 172.20.10.8, and a Razr hotspot moved it to 192.168.118.37. When the follower sat still, the motor pack was dead. After it was replaced, the board read 12 V. The bench pair is not on SR-01, and the motion still jitters.",
     contribution:
@@ -1814,7 +1814,7 @@ const MAJOR_PROJECT_INPUTS: ProjectInput[] = [
     oneLine:
       "Power and logic boards for a climbing robot, so actuator current stays off the controller.",
     pageLead:
-      "The power board feeds a climbing robot, and the logic board tells the servos what to do. One servo sat still until GPIO 6 went low.",
+      "I modified the power and logic boards for a rope-climbing robot, and brought the servo path up. One servo sat still until GPIO 6 went low.",
     overview:
       "The power board hands the pack out through fuses and DC-DC modules. The logic board is the Teensy and the buses. On V2 I metered 12 V and 6 V. The grip-test failure has its own section.",
     contribution:
@@ -2162,7 +2162,7 @@ const MAJOR_PROJECT_INPUTS: ProjectInput[] = [
     oneLine:
       "EMG boards for a Penn ADAPT arm. One sensor board is built; eight channels are the plan.",
     pageLead:
-      "I designed one EMG front end: two electrodes into an ADS1291. Eight channels and gesture classification are still the plan.",
+      "I'm designing EMG sensing hardware for a bionic arm, and I've built the first sensor board. Eight channels and gesture classification are still the plan.",
     overview:
       "Surface EMG is a small difference between two electrodes. Noise that lands on both pads would hide that difference if the amplifier measured either pad alone, so each module takes the difference first and an ADS1291 digitizes it. That rejection does not remove noise that differs between the pads. One sensor board is built. The architecture is eight modules on a 20-pin flex, an STM32 main board, two servos, and a linear actuator. Firmware reads raw EMG from one channel and can run a fixed motor test. It does not classify a gesture.",
     contribution:
@@ -2571,7 +2571,7 @@ export const PROJECT_DIRECTORY: {
   {
     title: "Selected engineering projects",
     subtitle:
-      "The projects I'd point you to first: boards for a climbing robot, a teleoperated arm, an EMG front end, an ECG board I fabricated, and a shoe dispenser I delivered.",
+      "The hardware I'd open first.",
     featured: true,
     slugs: [
       "leader-follower-robotic-arm",
