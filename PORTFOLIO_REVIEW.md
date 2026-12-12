@@ -1,5 +1,11 @@
 # Portfolio review
 
+## Card pass, December 12
+
+Flagship cards now lead with one verified outcome. The logic card is the 50 Hz move after the enable pin. The ECG card is 60.65 dB on the breadboard, then 200 Hz over BLE. Vend-A-Shoe says the unit was delivered. The directory order matches the homepage.
+
+Recruiter scanability moves from 7 to 7.5 because the number is on the card and the sentence still says breadboard. The weighted presentation score stays about 6.9. Photographs are still not annotated, and no new measurement was added.
+
 ## Benchmark pass, December 12
 
 Rollback is `701e762`. References fetched that day are written in `PORTFOLIO_BENCHMARK.md`. Kaitlin Calimbahin's homepage fetch returned only a Projects heading, so nothing was adapted from her pages.

@@ -138,6 +138,30 @@ Medical device engineer. EMG is explained as a small skin voltage before the con
 
 Research engineer. Quantum Opus is a hypothesis test with attenuation. GRASP is a nozzle angle and a 128-pixel line. Neither is dressed up as a paper.
 
+### Niko Weaver — https://nikoweaver.github.io/
+
+Homepage and the project list. Individual project pages were not opened.
+
+1. A revision has a number: predicted thrust goes from 1.3 kg to 2.5 kg, and a rocket flight is described as a rapid unscheduled disassembly after half the engines lit.
+2. The card is the result. Ritvik's cards were still the setup.
+3. Ritvik does not put a phone number on the homepage, and he does not treat a simulation as a flight.
+4. A measured before-and-after belongs on a card when both numbers exist.
+5. Do not publish a personal phone number. Do not turn a simulated drag cut into a flight result.
+6. Flagship cards now lead with a verified outcome: 50 Hz servo motion, 60.65 dB breadboard gain, a delivered dispenser.
+7. A V1 versus V2 electrical measurement is still missing, so there is no thrust-style comparison to print.
+
+### Dhruv Bhilare — https://dhruvbhilare.github.io/
+
+Homepage project list. The hero image in the page metadata is an Unsplash URL, not a photo of his hardware.
+
+1. Each project names what he built. AirMo says he designed the PCB.
+2. Little. The descriptions read like product copy.
+3. Ritvik's pages already separate measured, fabricated, and planned, and they use his own photographs.
+4. Nothing from the wording.
+5. Do not use stock photos, "patent-pending" as a credential, or phrases like "redefines" and "push the boundaries."
+6. No copy.
+7. None.
+
 ## This pass
 
 - Servo bring-up is a four-step block under the photos on the logic page.

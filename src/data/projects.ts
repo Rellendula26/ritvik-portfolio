@@ -1706,7 +1706,7 @@ const MAJOR_PROJECT_INPUTS: ProjectInput[] = [
     status: "in-progress",
     experienceSlug: "serpent-robotics",
     oneLine:
-      "I'm working on a robotic arm that follows a physical leader arm from the ground.",
+      "A follower repeats a leader that stays on the ground, and a dead pack had left it still.",
     overview:
       "The leader stays with the operator. The follower is supposed to make the cut from the robot. Two Pis carry joint angles to six servos. I didn't write that bridge. I took the sender off a fixed IP, so it looks up serpentpi-follower.local every 15 seconds. Shop Wi-Fi used 10.177.7.163. An iPhone hotspot moved Pi 2 to 172.20.10.8, and a Razr hotspot moved it to 192.168.118.37. When the follower sat still, the motor pack was dead. After it was replaced, the board read 12 V. The bench pair is not on SR-01, and the motion still jitters.",
     contribution:
@@ -1814,7 +1814,7 @@ const MAJOR_PROJECT_INPUTS: ProjectInput[] = [
     oneLine:
       "Power and logic boards for a climbing robot, so actuator current stays off the controller.",
     pageLead:
-      "I modified the power and logic boards for a rope-climbing robot, and brought the servo path up. One servo sat still until GPIO 6 went low.",
+      "I got one servo moving at 50 Hz by driving its enable pin low on a rope-climbing robot.",
     overview:
       "The power board hands the pack out through fuses and DC-DC modules. The logic board is the Teensy and the buses. On V2 I metered 12 V and 6 V. The grip-test failure has its own section.",
     contribution:
@@ -1915,7 +1915,7 @@ const MAJOR_PROJECT_INPUTS: ProjectInput[] = [
     status: "in-progress",
     experienceSlug: "grasp-laboratory",
     oneLine:
-      "The rotating nozzle has to reach a chosen angle, and the screen should show that angle. The encoder reading is what the screen is for, and it still doesn't.",
+      "The nozzle turns to a chosen angle, and the screen still doesn't show the encoder.",
     overview:
       "AddLab's Aerotech is a multimodal printer: one rotating toolhead places more than one material. Someone at the machine has to set how far the nozzle turns, and the screen has to show where the shaft actually went. A potentiometer on A0 is that command, from the wiper voltage. An AS5600 reads the shaft, and that reading is what the LCD is supposed to show. The screen still doesn't. The motor is a 5:1 geared NEMA 17 on an A4988, with 24 V on VMOT.",
     contribution:
@@ -2270,9 +2270,9 @@ const MAJOR_PROJECT_INPUTS: ProjectInput[] = [
     category: "hardware",
     status: "in-progress",
     oneLine:
-      "I measured a lab ECG on a breadboard, sent it over BLE, and laid out a PCB.",
+      "Breadboard ECG gain was 60.65 dB, then the waveform went out over BLE at 200 Hz.",
     pageLead:
-      "I measured a lab ECG on a breadboard, sent it over BLE, and laid out a PCB. The board is fabricated and not yet tested.",
+      "Breadboard ECG gain was 60.65 dB, then the waveform went out over BLE at 200 Hz. The PCB is fabricated and has not been powered.",
     overview:
       "The course supplied the three-stage circuit. I captured it in Altium, autorouted a through-hole board, and had it fabricated at Detkin. The scope and BLE numbers are the breadboard.",
     contribution:
@@ -2501,7 +2501,7 @@ export const PROJECTS: Project[] = [
     return {
       ...withOrg,
       pageLead:
-        "I built the hardware and the Pi worker for a client's shoe dispenser. A web command reaches the Pi, and four servos move the shoe.",
+        "I delivered a shoe dispenser whose web command drives four servos. The Pi picks up that command and moves the shoe.",
     };
   });
 
@@ -2581,13 +2581,13 @@ export const PROJECT_DIRECTORY: {
       "The hardware I'd open first.",
     featured: true,
     slugs: [
-      "leader-follower-robotic-arm",
       "logic-pcb",
-      "bionic-arm",
       "ecg-signal-conditioning",
+      "vend-a-shoe",
+      "bionic-arm",
+      "leader-follower-robotic-arm",
       "multimodal-3d-printer",
       "3d-imaging-uav",
-      "vend-a-shoe",
     ],
   },
   {
