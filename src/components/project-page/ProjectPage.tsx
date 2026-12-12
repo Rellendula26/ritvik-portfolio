@@ -280,6 +280,31 @@ export default function ProjectPage({
         </div>
       ) : null}
 
+      {project?.slug === "logic-pcb" ? (
+        <section className="mt-8 rounded-2xl border border-stone-200 bg-white px-6 py-6 md:px-8">
+          <h2 className="text-display text-2xl text-stone-950">What got the servo moving</h2>
+          <ol className="mt-4 grid gap-3 md:grid-cols-4">
+            {[
+              ["Sat still", "One servo on the logic board did not move."],
+              ["The chip answered", "A register write to the PWM controller read back. The multiplexer is at 0x70 and the controller at 0x40."],
+              ["Enable is separate", "The outputs stay off until GPIO 6 drives the enable pin low. That pin is not another stop on the I2C bus."],
+              ["It moved", "With the enable low and the frame at 50 Hz, one channel moved."],
+            ].map(([title, body], index) => (
+              <li key={title} className="rounded-xl border border-amber-200/80 bg-[#faf8f5] px-3 py-3">
+                <p className="text-xs font-semibold uppercase tracking-[0.14em] text-amber-900">
+                  {String(index + 1).padStart(2, "0")}
+                </p>
+                <p className="mt-2 text-sm font-semibold text-stone-950">{title}</p>
+                <p className="mt-1 text-sm leading-relaxed text-stone-700">{body}</p>
+              </li>
+            ))}
+          </ol>
+          <p className="mt-4 max-w-3xl text-sm leading-relaxed text-stone-600">
+            The logic board in the photo has the Teensy 4.1 installed and a DC-DC module along the top. The power board takes the pack through a yellow XT60, then blade fuses and converters marked for 12 V and 5 V outputs. I metered 12 V and 6 V on this pair.
+          </p>
+        </section>
+      ) : null}
+
       {content.overview || content.signalPath.length || content.powerPath.length ? (
         <Section id="overview" title="How it works">
           {content.overview ? (

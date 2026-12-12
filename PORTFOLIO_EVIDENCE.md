@@ -22,7 +22,7 @@ Claims on the public pages, and where they come from. If a number is not in a so
 | Claim | Kind | Source |
 | --- | --- | --- |
 | He modified the boards. He did not design the original schematic or the chassis | Ownership | `logic-pcb` case study |
-| Servo path: Teensy 4.1 → TCA9548A → PCA9685 at 50 Hz. GPIO 6 drives active-low OE | Bring-up | Case study signal and enable paths |
+| Servo path: Teensy 4.1 → TCA9548A at 0x70 → PCA9685 at 0x40, 50 Hz. GPIO 6 drives active-low OE. A register write read back. One channel moved | Bring-up | Case study, project highlights, and the logic-page bring-up block. Not a pulse-width measurement from the video |
 | Metered 12 V and 6 V on V2 | Measured | Case study. Not a current log |
 | Fuse markings are not mapped to branches | Open | Case study. Do not invent a fuse map |
 | ISO1540 is on the schematic. Si8600 was a part he looked at, not the installed part | Boundary | Hiring-manager audit |

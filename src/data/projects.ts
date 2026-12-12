@@ -2529,10 +2529,10 @@ export const FEATURED_PROJECTS = PROJECTS.filter((project) => project.featured).
 /** Homepage band. Real bench and board work, not the software featured list. */
 const HOMEPAGE_SELECTED_SLUGS = [
   "logic-pcb",
-  "leader-follower-robotic-arm",
+  "ecg-signal-conditioning",
   "vend-a-shoe",
   "bionic-arm",
-  "ecg-signal-conditioning",
+  "leader-follower-robotic-arm",
   "multimodal-3d-printer",
 ];
 
