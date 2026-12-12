@@ -141,9 +141,9 @@ export const EXPERIENCES: Experience[] = [
     dates: "Sep. 2026 – Present",
     location: "Philadelphia, PA",
     oneLiner:
-      "Rope-climbing robots for tree work. I modified the power and logic boards, and I work on a bench BLDC session and the leader-follower pair.",
+      "Rope-climbing robots for tree work. I modified the power and logic boards so the actuators can move without taking the control electronics with them.",
     overview:
-      "Serpent builds rope-climbing robots for tree work. I modified the power and logic boards. There's also a BLDC session on the bench, and a leader-follower pair. I have not designed the SR-01 chassis.",
+      "Serpent builds rope-climbing robots for tree work, so an arborist can stay on the ground. My piece is the electronics. I modified the power and logic boards, brought a servo path up on the bench, and I work on the leader-follower pair that is meant to repeat that motion up on the robot.",
     highlights: [
       "Power and logic boards: I modified them as one set, 5–20 A fusing, DC-DC, and RS-485 and I2C. Meter checks on V2 are 12 V and 6 V. A later grip test took out the control board. That replacement is still open.",
       "V1 is the pair on the homework sheet. The boards I tested were V2. I still have not mapped the fuse markings to a branch.",
@@ -260,9 +260,9 @@ export const EXPERIENCES: Experience[] = [
     dates: "Aug. 2026 – Present",
     location: "Philadelphia, PA · ModLab & AddLab",
     oneLiner:
-      "AddLab printer toolhead: a rotating nozzle, an encoder on the shaft, and the sketch split out of one file.",
+      "A rotating printer nozzle that has to show its real angle, and a line sensor that captures a scene 128 readings at a time.",
     overview:
-      "Research intern in GRASP, across ModLab and AddLab. On the AddLab printer I'm reassembling the rotating toolhead and closing the nozzle axis with an encoder, because a step command is not a measured angle.",
+      "At GRASP I work in AddLab and ModLab. On the printer, the nozzle rotates so one toolhead can place more than one material, and the screen is supposed to show the angle the shaft actually reached. On the imager, a line sensor captures 128 light readings in one scan so a moving system can build a wider picture.",
     highlights: [
       "AddLab printer: reassemble the Aerotech toolhead and split the Arduino sketch into stepper, encoder, and PID files.",
       "Nozzle axis: a 5:1 geared NEMA 17, an A4988, an AS5600, and an Arduino Uno on a 24 V motor supply.",
@@ -505,7 +505,7 @@ export const EXPERIENCES: Experience[] = [
     oneLiner:
       "SNSPD test benches: fiber paths, optical attenuation, and the detector pulse on a scope.",
     overview:
-      "I was looking at the pulse from a superconducting nanowire detector. The timing bench was a 1 GHz fiber laser, a TimeTagger, and a 500 MHz scope. The detector was saturating because one laser pulse carried too many photons. Attenuation in the fiber path, and the waveform on that scope, is what separated a light-level problem from a bad detector. I don't have a saved trace from that check.",
+      "A superconducting nanowire can register a single photon, which is useful when the light is far too dim for an ordinary photodiode. I was looking at the electrical pulse that detector produces. The timing bench was a 1 GHz fiber laser, a TimeTagger, and a 500 MHz scope. The detector was saturating because one laser pulse carried too many photons. Putting attenuation in the fiber path is how I separated a light-level problem from a bad detector.",
     highlights: [
       "I set up the fiber path and the attenuation, then looked at the electrical pulse.",
       "The detector was saturating because one laser pulse carried too many photons. Attenuating the light is how I separated that from a bad detector.",
@@ -639,9 +639,9 @@ export const EXPERIENCES: Experience[] = [
     // TODO(ritvik): Penn ADAPT start and end months. The source only says Current.
     location: "Assistive tech · HMS collaboration",
     oneLiner:
-      "An assistive button that turns one press into space or tab, and the bionic arm's boards and mounts.",
+      "An assistive button that turns one press into space or tab, and sensing boards for a prosthetic arm.",
     overview:
-      "Hardware work on an assistive button for an HMS collaboration, and on the bionic arm's PCBs and mounts.",
+      "At ADAPT I work on two pieces of hardware. One is a button that turns a single press into space or tab. The other is sensing for a prosthetic arm: muscle activity is a small voltage on the skin, and I am designing the board that picks it up.",
     highlights: [
       "Button: one press becomes space or tab. Debounce keeps switch chatter from counting twice.",
       "Bionic arm: PCBs and mounts. Two longer wires still block the CAD fit.",

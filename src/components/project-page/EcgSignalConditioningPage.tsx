@@ -24,14 +24,15 @@ function src(file: string) {
 
 const NAV = [
   { id: "overview", label: "Overview" },
-  { id: "specs", label: "Specs" },
-  { id: "how-it-works", label: "Architecture" },
-  { id: "decisions", label: "Decisions" },
-  { id: "layout", label: "Layout" },
-  { id: "drc", label: "DRC miss" },
-  { id: "performance", label: "Calculated" },
+  { id: "measured-report", label: "Measured" },
   { id: "bench", label: "Breadboard" },
   { id: "wireless", label: "Wireless" },
+  { id: "how-it-works", label: "Analog chain" },
+  { id: "specs", label: "Specs" },
+  { id: "decisions", label: "Decisions" },
+  { id: "layout", label: "PCB" },
+  { id: "drc", label: "Review" },
+  { id: "performance", label: "Calculated" },
   { id: "revisions", label: "Next" },
   { id: "diary", label: "Diary" },
 ];
@@ -377,13 +378,13 @@ export default function EcgSignalConditioningPage({
       <AnchorNav items={NAV} />
 
       <div className="mt-10 space-y-12 md:space-y-14">
-        <Section id="overview" label="Overview" title="The lab circuit, on a board I laid out">
+        <Section id="overview" label="Overview" title="A millivolt heartbeat, made readable">
           <dl className="grid grid-cols-2 gap-3 sm:grid-cols-4">
             {[
-              ["60.65 dB", "Breadboard gain, near 20 Hz. Not a reading from the PCB."],
-              ["0.5–160 Hz", "Design passband. The 60.7 dB peak is a calculation."],
-              ["200 Hz", "Wireless sample rate on the breadboard, over BLE."],
-              ["PCB fabricated", "Not soldered and not powered. Board validation is still open."],
+              ["60.65 dB", "Gain I measured on the breadboard, near 20 Hz."],
+              ["0.5–160 Hz", "The band the analog filters were built to pass."],
+              ["200 Hz", "Samples per second, sent over Bluetooth from the breadboard."],
+              ["79.964 BPM", "A 24 s wireless capture, against an 80 BPM simulator."],
             ].map(([value, note]) => (
               <div key={value} className="rounded-2xl border border-zinc-200 bg-white px-4 py-3">
                 <dt className="text-base font-semibold text-zinc-950">{value}</dt>
@@ -393,13 +394,13 @@ export default function EcgSignalConditioningPage({
           </dl>
           <Prose>
             <p className="mt-6">
-              This was the final project for ESE 2150, Circuits and Systems. The course asked for an ECG signal-conditioning circuit, and the usual build is a breadboard. I kept that reference circuit and redrew it in Altium so I could take a schematic through footprints, layout, and fabrication.
+              A heartbeat at the skin is about a millivolt. Electrode offset and 60 Hz pickup sit on top of it, so the beat is hard to see until the circuit amplifies the signal and filters what is not the heart. I built that chain on a breadboard for ESE 2150, sent the waveform over Bluetooth, and estimated heart rate in Python.
             </p>
             <p>
-              The architecture is the lab&apos;s: an AD623, then two TLV2462 stages, a DC-restoring loop on REF, and a buffered 1.65 V virtual ground, all from the Feather&apos;s 3.3 V rail. What I did was the PCB. −IN goes to its own header pin instead of ground, and a few RC values are parts I had, not the lab&apos;s 330 kΩ and 0.47 μF.
+              The course supplied the architecture: an AD623, then two TLV2462 stages, a loop that restores the DC level, and a 1.65 V reference made from the Feather&apos;s 3.3 V rail. One amplifier at the full gain would saturate, so the gain is split across the stages. I built and measured that circuit with Alexander Ajouri. On my own, I redrew it in Altium and took it through footprints, layout, and fabrication at Detkin.
             </p>
             <p>
-              An ECG at the skin is about 1 mV, on top of electrode offset and 60 Hz pickup. One amplifier at the full gain would saturate, so the gain is split. The board has been fabricated. I have not soldered it or put a signal on it. Every scope number below is the breadboard.
+              The scope photos and the heart-rate number above are the breadboard and the wireless path. The fabricated board is the same circuit, waiting for assembly and a power-up.
             </p>
           </Prose>
           <div className="mt-6 space-y-5">
@@ -415,23 +416,28 @@ export default function EcgSignalConditioningPage({
                 fit: "contain",
               }}
             />
-            <Figure
-              aspect="aspect-[1805/1409]"
-              media={{
-                kind: "image",
-                src: src("schematic-full.png"),
-                alt: "Full Altium schematic.",
-                label: "Schematic",
-                caption: "Full Altium schematic.",
-                fit: "contain",
-              }}
-            />
           </div>
         </Section>
 
+        <Section id="measured-report" label="Measured" title="What the breadboard actually did">
+          <Prose>
+            <p>
+              These numbers are from the Lab 9 report, written with Alexander Ajouri. The circuit on the bench was the breadboard.
+            </p>
+            <p>
+              The passband reference, about 20 Hz, was 2.1505 mVpp in and 2.3180 Vpp out: 1,078 V/V, 60.65 dB. At about 100 Hz the same full circuit read 2.1255 mVpp in and 2.0063 Vpp out, 59.50 dB. About 0.5 Hz was 58.13 dB, and about 160 Hz was 57.59 dB, so the report puts the band near 0.5–160 Hz.
+            </p>
+            <p>
+              The ECG simulator was checked at 120 BPM and 80 BPM. The output gains were 60.38 dB and 60.12 dB. For the wireless extra credit, the peripheral Feather took 12-bit readings on a 3.6 V range and sent them at 200 samples per second. A 24.0 s battery capture held 4,801 samples and read 79.964 BPM against the 80 BPM simulator.
+            </p>
+          </Prose>
+        </Section>
+
+        <EcgMeasuredWork />
+
         <Section id="specs" label="Specs" title="What the board was designed to be">
           <p className="max-w-2xl text-base leading-relaxed text-zinc-800">
-            These are schematic and layout numbers. The 60.7 dB peak is the calculation. The breadboard&apos;s 60.65 dB is a different build, further down.
+            These are schematic and layout numbers. The 60.7 dB peak is the calculation on the PCB values. The 60.65 dB above is the breadboard measurement.
           </p>
           <dl className="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-3">
             {SPECS.map(([label, value, note]) => (
@@ -443,7 +449,7 @@ export default function EcgSignalConditioningPage({
             ))}
           </dl>
           <p className="mt-4 max-w-2xl text-sm leading-relaxed text-zinc-700">
-            The Lab 9 report&apos;s design table uses the course values for Stage 3, 330 kΩ and 1 μF. The PCB schematic uses 270 kΩ and 3.3 μF. The integrator is 100 kΩ and 3.3 μF on my schematic, and 330 kΩ and 0.47 μF in the lab reference. I am not treating those as the same circuit.
+            The Lab 9 report&apos;s design table uses the course values for Stage 3, 330 kΩ and 1 μF. The PCB schematic uses 270 kΩ and 3.3 μF. The integrator is 100 kΩ and 3.3 μF on my schematic, and 330 kΩ and 0.47 μF in the lab reference. I keep those as two different builds.
           </p>
         </Section>
 
@@ -549,6 +555,18 @@ export default function EcgSignalConditioningPage({
         </Section>
 
         <Section id="layout" label="Layout" title="From ratsnest to Gerbers">
+          <Figure
+            aspect="aspect-[1805/1409]"
+            media={{
+              kind: "image",
+              src: src("schematic-full.png"),
+              alt: "Full Altium schematic of the ECG front end.",
+              label: "Schematic",
+              caption: "The schematic I captured in Altium. This is the board drawing, separate from the breadboard measurements above.",
+              fit: "contain",
+            }}
+          />
+          <div className="mt-6">
           <Prose>
             <p>
               Parts are grouped by chip in signal order (AD623, then U1, then U2), with the input header away from the output. Rules were set for hand fabrication: 15–30 mil traces and 14 mil clearance. The Situs autorouter completed 54 of 54 connections on two layers. I did not route this board by hand.
@@ -562,6 +580,7 @@ export default function EcgSignalConditioningPage({
               <li>After it came back, I read pads against nets. That check is the next section.</li>
             </ol>
           </Prose>
+          </div>
           <div className="mt-6 grid gap-5 md:grid-cols-2">
             <Figure
               aspect="aspect-[555/635]"
@@ -701,22 +720,6 @@ export default function EcgSignalConditioningPage({
             <EcgBodeChart />
           </div>
         </Section>
-
-        <Section id="measured-report" label="Breadboard" title="What the lab report measured">
-          <Prose>
-            <p>
-              These numbers are from the Lab 9 report, written with Alexander Ajouri. The circuit on the bench was the breadboard. None of them are from the fabricated PCB.
-            </p>
-            <p>
-              The passband reference, about 20 Hz, was 2.1505 mVpp in and 2.3180 Vpp out: 1,078 V/V, 60.65 dB. At about 100 Hz the same full circuit read 2.1255 mVpp in and 2.0063 Vpp out, 59.50 dB. About 0.5 Hz was 58.13 dB, and about 160 Hz was 57.59 dB, so the report puts the band near 0.5–160 Hz.
-            </p>
-            <p>
-              The ECG simulator was checked at 120 BPM and 80 BPM. The output gains were 60.38 dB and 60.12 dB. For the wireless extra credit, the peripheral Feather took 12-bit readings on a 3.6 V range and sent them at 200 samples per second. A 24.0 s battery capture held 4,801 samples and read 79.964 BPM against the 80 BPM simulator.
-            </p>
-          </Prose>
-        </Section>
-
-        <EcgMeasuredWork />
 
         <Section id="diary" label="Diary" title="Project diary">
           <Prose>

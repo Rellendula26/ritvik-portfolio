@@ -392,10 +392,10 @@ export default function EcgMeasuredWork() {
       <Section id="wireless" label="Wireless" title="From the breadboard to heart rate">
         <Prose>
           <p>
-            Two Feather nRF52840 boards. Feather 1 digitizes the breadboard output and sends it. Feather 2 is only a bridge to the laptop. The analog chain above is unchanged: simulator or electrodes, AD623, low-pass and gain, high-pass and the low-frequency correction, then A0. This path was not run on the fabricated PCB.
+            Two Feather nRF52840 boards carry the breadboard&apos;s output to the laptop. Feather 1 samples the analog chain. Feather 2 is only a bridge. The chain is the same one above: simulator or electrodes, the instrumentation amplifier, the low-pass and the high-pass, then the Feather&apos;s analog pin.
           </p>
           <p>
-            The analog design rolls off around 160 Hz. Feather 1 samples at 200 Hz, so anything above 100 Hz can fold into the record. I have not measured that fold. Heart rate only needs the spacing between beats, which is far slower than 100 Hz. A trace that has to match the analog waveform would want a lower cutoff or a faster sample clock.
+            The filters are meant to pass up to about 160 Hz, and Feather 1 samples at 200 Hz. Anything above 100 Hz can fold back into the sampled record. Heart rate only needs the time between beats, which is much slower, and that is what the 80 BPM simulator check was for. Matching the shape of the analog waveform would want a lower cutoff or a faster sample clock.
           </p>
         </Prose>
         <WirelessChain />

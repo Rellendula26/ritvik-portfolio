@@ -26,7 +26,7 @@ export const UAV_IMAGER_CASE_STUDY: EngineeringCaseStudy = {
   },
   systemOverview: {
     summary:
-      "The board is an HJ-N54L-SIP_EVB with an nRF54L15. It has no debugger of its own. An external J-Link on SWD programs it, and that probe also supplies 3.3 V today. Do not connect that Vcc clip and another supply at the same time. The source is the bluetooth branch, revision r3, built for nrf54l15dk/nrf54l15/cpuapp with nRF Connect SDK v3.4.1. The bench photo is still the breadboard and the J-Link, not a sensor spinning on its own supply.",
+      "A wide image does not have to start as a full camera. One row of photodiodes can collect a scene a line at a time, which is light enough to put on a small aircraft. The TSL1401 captures 128 of those light readings in one scan, and I am integrating that sensor on an nRF54L15. The board is an HJ-N54L-SIP_EVB. It has no debugger of its own, so an external J-Link programs it and also supplies 3.3 V today. The readout in the source is the next thing to run on this board.",
     subsystems: [
       {
         name: "TSL1401",

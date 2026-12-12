@@ -17,7 +17,7 @@ export const LEADER_FOLLOWER_CASE_STUDY: EngineeringCaseStudy = {
   },
   systemOverview: {
     summary:
-      "Pi 1 reads the leader. Pi 2 drives the follower. The network carries joint angles, not a video of the arm. Six Feetech STS3215 servos sit on the white arm, on a 12 V battery. Both Pis have to be up. A process that already holds the follower's serial port looks exactly like a follower that is ignoring new commands.",
+      "The operator stays on the ground with a small leader arm, and a second arm is meant to repeat that motion up on the robot. Joint angles travel over the network. A video of the arm does not. Pi 1 reads the leader. Pi 2 drives six STS3215 servos on the follower. The sender and receiver were already written. I changed how the sender finds Pi 2 when the network changes, and I traced a still follower back to a dead motor pack.",
     subsystems: [
       { name: "Leader sensing", role: "Smaller blue arm. Servo feedback is the pose." },
       { name: "Computing", role: "Two Raspberry Pis. Pi 1 sends angles. Pi 2 makes the follower commands." },
@@ -37,7 +37,7 @@ export const LEADER_FOLLOWER_CASE_STUDY: EngineeringCaseStudy = {
     powerPath: [
       { title: "Motor pack", detail: "Dead on the meter. Replaced. The board then read 12 V." },
       { title: "Each joint", detail: "I checked the motor connections one at a time for a drop. No per-joint number is written down." },
-      { title: "Servo report", detail: "The servos report 4.8 to 5.0 V. That is not a meter reading at the plug." },
+      { title: "Servo report", detail: "The servos report 4.8 to 5.0 V on their own bus. The pack reading I metered is the 12 V on the board." },
       { title: "Pi 2", detail: "Separate undervoltage on its 5 V supply. Not fixed. It needs 5.1 V at 3 A." },
       { title: "USB-C", detail: "Follower controller. The port address is set again after an unplug." },
     ],

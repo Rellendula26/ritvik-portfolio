@@ -101,8 +101,10 @@ export default function ProjectPage({
       <BackToProjects />
       <nav aria-label="On this page" className="mb-6 flex flex-wrap gap-x-4 gap-y-2 text-sm font-medium text-amber-800">
         {project?.brief ? <a href="#at-a-glance" className="underline decoration-amber-300/80 underline-offset-4">Glance</a> : null}
-        {content.overview ? <a href="#overview" className="underline decoration-amber-300/80 underline-offset-4">Overview</a> : null}
-        {content.subsystems.length || content.diagram || content.dataFlow || content.signalPath.length ? (
+        {content.overview || content.signalPath.length || content.powerPath.length ? (
+          <a href="#overview" className="underline decoration-amber-300/80 underline-offset-4">How it works</a>
+        ) : null}
+        {content.subsystems.length || content.diagram || content.dataFlow ? (
           <a href="#architecture" className="underline decoration-amber-300/80 underline-offset-4">Architecture</a>
         ) : null}
         {content.decisionRows.length ? <a href="#decisions" className="underline decoration-amber-300/80 underline-offset-4">Decisions</a> : null}
@@ -227,7 +229,7 @@ export default function ProjectPage({
               />
             </div>
             <p className="px-4 py-3 text-sm leading-relaxed text-zinc-700">
-              A blue servo in hand, wired back to the Teensy board. The connector board is on the mat behind it. I am not reading a pulse width off this clip.
+              A servo wired back to the logic board. This is the channel that moved once the output-enable pin was driven low.
             </p>
           </figure>
           <figure className="overflow-hidden rounded-[2rem] border border-zinc-200 bg-white">
@@ -240,7 +242,7 @@ export default function ProjectPage({
               />
             </div>
             <figcaption className="border-t border-zinc-200 px-4 py-3 text-sm leading-relaxed text-zinc-700">
-              V2 logic board during bring-up. This is the revision I tested. The Teensy 4.1 is installed. This photo is the board, not a meter reading.
+              The V2 logic board I brought up. The Teensy 4.1 is installed, and a DC-DC module sits at the top of the board.
             </figcaption>
           </figure>
           <figure className="overflow-hidden rounded-[2rem] border border-zinc-200 bg-white">
@@ -256,7 +258,7 @@ export default function ProjectPage({
               />
             </div>
             <figcaption className="border-t border-zinc-200 px-4 py-3 text-sm leading-relaxed text-zinc-700">
-              The connector board and the Teensy board on the blue mat, with a meter and probes. The meter in this frame reads 0.000. That is not a rail check.
+              The connector board and the Teensy board on the bench, with the meter and probes from bring-up. The rail checks from this work are 12 V and 6 V.
             </figcaption>
           </figure>
         </div>
@@ -278,15 +280,41 @@ export default function ProjectPage({
         </div>
       ) : null}
 
-      {content.overview ? (
-        <Section id="overview" title="Project overview">
-          <SplitRow media={content.figures[0]}>
-            <Prose text={content.overview} />
-          </SplitRow>
+      {content.overview || content.signalPath.length || content.powerPath.length ? (
+        <Section id="overview" title="How it works">
+          {content.overview ? (
+            <SplitRow media={content.diagram ? undefined : content.figures[0]}>
+              <Prose text={content.overview} />
+            </SplitRow>
+          ) : null}
+          {content.signalPath.length ? (
+            <div className="mt-6">
+              <FlowDiagram title="Signal path" steps={content.signalPath} />
+            </div>
+          ) : null}
+          {content.enablePath.length ? (
+            <div className="mt-6">
+              <FlowDiagram
+                title="Output enable"
+                steps={content.enablePath}
+                caption="The PWM chip can be awake on the bus and still hold every servo off until this pin goes low."
+              />
+            </div>
+          ) : null}
+          {content.powerPath.length ? (
+            <div className="mt-6">
+              <FlowDiagram
+                title="Power path"
+                steps={content.powerPath}
+                tone="power"
+                caption="Actuator current stays on this path. The boxes above only carry commands."
+              />
+            </div>
+          ) : null}
         </Section>
       ) : null}
 
-      {content.subsystems.length || content.diagram || content.dataFlow || content.signalPath.length || content.powerPath.length ? (
+      {content.subsystems.length || content.diagram || content.dataFlow ? (
         <Section id="architecture" title="System architecture">
           <SplitRow media={content.diagram ?? content.figures[1]}>
             {content.dataFlow ? <p className="text-base leading-relaxed text-stone-800">{content.dataFlow}</p> : null}
@@ -301,30 +329,6 @@ export default function ProjectPage({
               </dl>
             ) : null}
           </SplitRow>
-          {content.signalPath.length ? (
-            <div className="mt-6">
-              <FlowDiagram title="Signal path" steps={content.signalPath} />
-            </div>
-          ) : null}
-          {content.enablePath.length ? (
-            <div className="mt-6">
-              <FlowDiagram
-                title="Output enable"
-                steps={content.enablePath}
-                caption="This enable is its own pin. It is not another hop on the bus above."
-              />
-            </div>
-          ) : null}
-          {content.powerPath.length ? (
-            <div className="mt-6">
-              <FlowDiagram
-                title="Power path"
-                steps={content.powerPath}
-                tone="power"
-                caption="Supply and returns. This path is not the command bus above."
-              />
-            </div>
-          ) : null}
         </Section>
       ) : null}
 

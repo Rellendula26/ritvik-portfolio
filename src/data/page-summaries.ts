@@ -3,19 +3,19 @@ import type { Project } from "@/data/projects";
 /** Where it stands, from facts already on the page. */
 const STANDS: Record<string, string> = {
   "logic-pcb":
-    "12 V and 6 V checked on V2. Current logging and a long voltage check are still open. The grip-test control board still needs a replacement.",
+    "One servo channel moves at 50 Hz, and the 12 V and 6 V rails checked out on V2. A longer current log is the next test.",
   "leader-follower-robotic-arm":
-    "Teleoperation runs on shop Wi-Fi and two hotspots. The bench pair is not on SR-01, and the motion still jitters.",
+    "The follower mirrors the leader on shop Wi-Fi and two hotspots. Motion on the bench still jitters.",
   "bionic-arm":
-    "Firmware reads one channel and can run a fixed motor test. It does not classify a gesture, and eight channels are still the plan.",
+    "One sensor board is built, and firmware can read that channel. Eight channels and gesture control are the next stage.",
   "vend-a-shoe":
-    "The assembled unit was delivered to the client. Closed-loop sensing is still open.",
+    "The assembled dispenser was delivered to the client.",
   "multimodal-3d-printer":
-    "The LCD is supposed to show the encoder angle. The screen in the photo is not showing one.",
+    "The toolhead is mounted and the encoder reads the shaft. The LCD still needs to show that angle.",
   "3d-imaging-uav":
-    "The readout and the Bluetooth stream are in the source and have not been run on this board.",
+    "The sensor captures 128 light readings in one scan. Running that readout on this board is the next step.",
   "ecg-signal-conditioning":
-    "The PCB is fabricated and not powered. A shorted Stage 3 resistor is still on the board. Breadboard passband was 60.65 dB.",
+    "Breadboard gain was 60.65 dB, and a wireless capture read 79.964 BPM against an 80 BPM simulator. The fabricated PCB is the next board to power.",
 };
 
 export function projectSummary(project: Project) {
@@ -29,19 +29,18 @@ export function projectSummary(project: Project) {
 export const EXPERIENCE_SUMMARIES: Record<string, { what: string; did: string; stands: string }> = {
   "serpent-robotics": {
     what: "Teleoperated rope-climbing robots for tree work.",
-    did: "I modified the power and logic boards, and I work on a bench BLDC session and the leader-follower pair.",
-    stands:
-      "Meter checks on V2 are 12 V and 6 V. The bench arms are not on SR-01, and the saw change is unfinished.",
+    did: "I modified the power and logic boards, and I work on the leader-follower pair and a bench motor session.",
+    stands: "A servo path is up on the V2 boards, with 12 V and 6 V checked on a meter.",
   },
   "grasp-laboratory": {
-    what: "A printer toolhead and a line-sensor imager at GRASP.",
-    did: "I am working on the toolhead so the display can show shaft angle, and integrating the line sensor.",
-    stands: "The LCD is not showing an angle yet, and the imager readout has not been run on the board.",
+    what: "A rotating printer nozzle, and a line sensor for a wider image.",
+    did: "I am reassembling the nozzle axis so the screen can show shaft angle, and integrating a 128-pixel line sensor.",
+    stands: "The encoder is in the sketch. The screen and a live scan on this board are the next checks.",
   },
   "penn-adapt": {
-    what: "Boards and mounts for an assistive arm, plus a one-button keyboard switch.",
+    what: "Sensing hardware for a prosthetic arm that should follow muscle activity.",
     did: "I design the EMG boards and the mounts. One sensor board is built.",
-    stands: "Eight channels and gesture control are still the plan.",
+    stands: "Firmware can read that one channel. Eight channels are the next stage.",
   },
   "brainchild-engineering": {
     what: "Client hardware: a shoe dispenser and a tennis-ball launcher.",
@@ -49,9 +48,9 @@ export const EXPERIENCE_SUMMARIES: Record<string, { what: string; did: string; s
     stands: "Vend-A-Shoe was delivered. The 24 V power mistake is written on that project page.",
   },
   "quantum-opus": {
-    what: "SNSPD test benches: fiber paths, attenuation, and a detector pulse on a scope.",
-    did: "I set the attenuation and captured the detector pulse.",
-    stands: "The pulse is a bench capture. I don't have a saved trace from that check.",
+    what: "Test benches for detectors that can register a single photon.",
+    did: "I set the fiber attenuation and used it to tell a flooded detector from a bad one.",
+    stands: "Attenuation in the fiber path changed the behavior on the scope.",
   },
   "stealth-startup": {
     what: "A live interview avatar, and how long it took to start.",

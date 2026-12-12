@@ -11,7 +11,7 @@ Claims on the public pages, and where they come from. If a number is not in a so
 | Calculated peak 60.7 dB | Calculated, PCB values, ideal op-amps | Project diary. Not the breadboard number |
 | Passband about 0.5–160 Hz | Design / calculation | Stage 2 fc ≈ 159 Hz, Stage 3 high-pass. Not a swept measurement of the PCB |
 | Wireless path: simulator → breadboard front end → Feather 1 at 200 Hz → BLE → Feather 2 → Python | Implemented on the breadboard | `EcgMeasuredWork.tsx`, Lab 9 Part C |
-| 4,801 samples, 24.0 s, 200.0 Hz, 80.0 BPM against an 80 BPM simulator | Measured, wireless files | Same component. A different file read 105.8 BPM and another 119.8 BPM |
+| 4,801 samples, 24.0 s, 200.0 Hz, 79.964 BPM against an 80 BPM simulator | Measured, Lab 9 report | Page overview and the lab-report section. A later re-run of a battery file prints 80.0 BPM. Other files read 105.8 and 119.8 BPM |
 | PCB fabricated, not soldered, not powered | Status | Diary and page. No board photo of the fabricated PCB in the repo |
 | Stage 3 resistor short, rework not done | His post-fab account | Not in the Nov 24 diary export. Flagged for him to confirm |
 | Board about 79 × 89 mm | Unverified | Stated on the page. Not found in the PDFs |

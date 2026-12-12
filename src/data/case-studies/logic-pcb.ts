@@ -20,7 +20,7 @@ export const LOGIC_PCB_CASE_STUDY: EngineeringCaseStudy = {
   },
   systemOverview: {
     summary:
-      "Two boards from the SR-01 set. Servo commands on the logic board go from a Teensy 4.1, through a TCA9548A, to a PCA9685, and out as 50 Hz PWM. Output enable is not another I2C hop. It is Teensy GPIO 6 into the PCA9685 OE pin, and OE is active low. RS-485 is still on the same board. The power board is the fused distribution: terminal blocks, blade fuses, a yellow XT60, and modular DC-DC converters. The fuse and regulator sheets are that board. I still have not mapped the fuse markings to branches.",
+      "A rope-climbing robot has to move actuators that pull real current. If that current shares a board with the microcontroller, a stall can take the control electronics down with the motor. The power board feeds the actuators through fuses and DC-DC converters. The logic board only sends commands. I modified both boards and brought the servo path up: a Teensy 4.1, through a TCA9548A, to a PCA9685, out as 50 Hz PWM. The outputs stay off until Teensy GPIO 6 drives the PCA9685 enable pin low. One servo moved once that pin was driven.",
     subsystems: [
       {
         name: "Power board",
@@ -63,14 +63,13 @@ export const LOGIC_PCB_CASE_STUDY: EngineeringCaseStudy = {
       "Output enable on GPIO 6",
     ],
     powerPath: [
-      { title: "Input", detail: "A yellow XT60 is on the power board. I am not reading a pack voltage off that connector." },
-      { title: "Fuses", detail: "The power board photo shows blade fuses marked 15 and 5. I haven't assigned either one to a rail." },
+      { title: "Pack input", detail: "The power board takes the battery in through a yellow XT60." },
+      { title: "Fuses", detail: "Blade fuses sit in front of the actuator branches. The ones in the photos are marked 15 and 5." },
       {
         title: "DC-DC",
-        detail:
-          "The power board carries ATAZ UMD40 modules marked for 12 V and 5 V outputs. The logic board has its own module. I have not assigned each converter to a load.",
+        detail: "ATAZ UMD40 modules on this board are marked for 12 V and 5 V outputs. The logic board has its own converter.",
       },
-      { title: "Rails", detail: "12 V and 6 V, checked with a multimeter. Logic inputs are marked 12 V, 5 V, and ground." },
+      { title: "Rails I checked", detail: "12 V and 6 V, with a multimeter, before I trusted an actuator channel." },
     ],
     diagram: {
       kind: "image",
