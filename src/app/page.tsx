@@ -48,7 +48,7 @@ export default function Home() {
                   <p className="text-xs font-semibold uppercase tracking-[0.16em] text-amber-800">Serpent Robotics</p>
                   <h3 className="text-display mt-2 text-2xl text-stone-950">Power and logic boards</h3>
                   <p className="mt-3 text-base leading-relaxed text-stone-700">
-                    I modified the boards for a rope-climbing robot and brought a servo path up on the bench.
+                    Motors that climb a rope pull real current, so power and control sit on two boards. I modified both and brought a servo path up.
                   </p>
                 </div>
               </Link>
@@ -69,7 +69,7 @@ export default function Home() {
                     <p className="text-xs font-semibold uppercase tracking-[0.16em] text-amber-800">GRASP</p>
                     <h3 className="text-display mt-1 text-xl text-stone-950">Printer nozzle and line sensor</h3>
                     <p className="mt-2 text-sm leading-relaxed text-stone-700">
-                      I&apos;m working on the printer nozzle so the screen can show shaft angle, and on a 128-pixel line sensor.
+                      A rotating nozzle has to reach a chosen angle, and a line sensor has to turn 128 light readings into a wider image.
                     </p>
                   </div>
                 </Link>
@@ -89,7 +89,7 @@ export default function Home() {
                     <p className="text-xs font-semibold uppercase tracking-[0.16em] text-amber-800">Penn ADAPT</p>
                     <h3 className="text-display mt-1 text-xl text-stone-950">EMG sensor board</h3>
                     <p className="mt-2 text-sm leading-relaxed text-stone-700">
-                      I&apos;m designing the sensing hardware for a bionic arm. The first sensor board is built.
+                      Muscle activity is a small voltage on the skin. I&apos;m designing the board that picks it up for a prosthetic arm.
                     </p>
                   </div>
                 </Link>

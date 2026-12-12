@@ -20,7 +20,7 @@ export const MULTIMODAL_PRINTER_CASE_STUDY: EngineeringCaseStudy = {
   },
   systemOverview: {
     summary:
-      "The gantry is an Aerotech. One frame of the column reads PRO115SL. A blue housing marked 5, 3, and 1 sits over a white tube carousel, with a gray motor above it in a printed bracket. The nozzle motor in this axis is a 5:1 geared NEMA 17. I have not matched that name to the blue housing or the gray motor in the photo. The drawing below is the modification: a potentiometer sets how far to spin, and the magnetic encoder is what the LCD is supposed to display. The role calls the machine a 4-axis, 6-material printer. These photos show the rotating carousel, not the other axes, and not six loaded tubes.",
+      "The printer uses a rotating nozzle so one toolhead can place more than one material. Counting the steps the motor was told to take is not the same as knowing the angle the shaft reached, so an encoder is there to put that angle on the screen. I have been reassembling that axis and splitting the Arduino sketch that drives it. A potentiometer sets how far to turn. An A4988 drives a 5:1 geared NEMA 17 from 24 V. An AS5600 reads the shaft, and that reading is what the LCD is supposed to show.",
     subsystems: [
       { name: "Gantry", role: "Aerotech PRO115SL. The toolhead hangs on this column." },
       { name: "Command", role: "Potentiometer on A0. The wiper voltage is how far to spin." },

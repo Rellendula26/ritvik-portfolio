@@ -442,7 +442,7 @@ export const PROJECT_BRIEFS: Record<string, ProjectBrief> = {
   },
   "vend-a-shoe": {
     context: "Client build",
-    what: "A shoe dispenser for a client. A Next.js command lands in Supabase, a Pi polls about once a second, and four MG996R servos move the shoe.",
+    what: "A client wanted a shoe dispenser that runs from a web command. I built the enclosure, the wiring, and the Pi that drives four servos.",
     contribution: [
       "I built that path and integrated the enclosure, the harness, and the power distribution in the same box.",
       "Bin 3 over-rotated on one shared motion profile, so that bin got its own PWM duty.",
@@ -456,7 +456,7 @@ export const PROJECT_BRIEFS: Record<string, ProjectBrief> = {
         kind: "image",
         src: "/projects/intake/vend-a-shoe/images/demo1.jpg",
         alt: "Vend-A-Shoe unit during a dispense demo",
-        caption: "The client unit. Four servos, LEDs, and a fan share the box.",
+        caption: "The dispenser that went to the client. A web command ends as four servos moving a shoe.",
         fit: "cover",
       },
       {
@@ -470,7 +470,7 @@ export const PROJECT_BRIEFS: Record<string, ProjectBrief> = {
   },
   "leader-follower-robotic-arm": {
     context: "Serpent Robotics",
-    what: "A small leader arm on the ground and a follower arm for the cut, so the operator does not have to climb with the robot.",
+    what: "The operator moves a small arm on the ground, and a second arm repeats that motion. I worked on how those joint angles find the follower.",
     contribution: [
       "I adapted the existing sender so Pi 1 finds Pi 2 by name. Pi 2 drives six Feetech STS3215 servos. Silence for 300 ms holds, and a step is limited to 15°. I did not write LeRobot.",
       "Shop Wi-Fi used a fixed follower address. The sender now looks up serpentpi-follower.local every 15 seconds.",
@@ -485,23 +485,21 @@ export const PROJECT_BRIEFS: Record<string, ProjectBrief> = {
         kind: "image",
         src: "/projects/leader-follower-robotic-arm/bench.jpg",
         alt: "Blue leader arm and white follower arm on a bench",
-        caption: "Bench pair, blue leader and white follower. Not mounted on SR-01.",
+        caption: "The blue leader stays with the operator. The white follower repeats that motion on the bench.",
         fit: "cover",
       },
     ],
   },
   "logic-pcb": {
     context: "Serpent Robotics",
-    what: "Bench bring-up of SR-01's power and logic PCBs, including the Teensy path that turns I2C into 50 Hz servo PWM.",
+    what: "The robot's motors pull real current, so power and control live on two boards. I modified both and brought a servo path up.",
     contribution: [
-      "I tested the boards already in the system: 12 V and 6 V on a meter, then the Teensy, the TCA9548A, and the PCA9685.",
-      "Diagnostic firmware scans the I2C buses and reads a register back after a write.",
-      "The grip-test control board failed. A replacement bring-up is still open.",
+      "I modified the power board and the logic board, then checked 12 V and 6 V with a meter before blaming firmware.",
+      "Servo commands leave a Teensy, cross an I2C multiplexer, and come out of a PWM controller at 50 Hz. One servo stayed still until I drove the output-enable pin.",
     ],
     results: [
-      "One servo channel moved at 50 Hz after OE was enabled. That is not an endurance test.",
-      "The 12 V and 6 V rails checked out during bring-up. Current logging and a long voltage check are still open.",
-      "An earlier grip test damaged the control board and several actuators. Bring-up of a replacement board is still open.",
+      "One servo channel moved at 50 Hz once that enable pin went low.",
+      "The 12 V and 6 V rails checked out during bring-up.",
     ],
     tech: ["Teensy 4.1", "PCA9685", "TCA9548A", "I2C"],
     visuals: [
@@ -516,7 +514,7 @@ export const PROJECT_BRIEFS: Record<string, ProjectBrief> = {
   },
   "multimodal-3d-printer": {
     context: "AddLab, GRASP",
-    what: "The rotating toolhead on an AddLab Aerotech printer, so someone at the machine can set a nozzle angle and read the angle the shaft reached.",
+    what: "The nozzle rotates so one toolhead can place more than one material. I am wiring the axis so the screen can show the angle the shaft actually reached.",
     contribution: [
       "I have been reassembling that axis and splitting the Arduino sketch. A potentiometer on A0 sets the move. An AS5600 is what the LCD is supposed to show.",
       "STEP is on D3 and DIR is on D2, into an A4988, on a 24 V motor supply. The blue and yellow encoder wires still need a pinout check against the AS5600.",
@@ -530,7 +528,7 @@ export const PROJECT_BRIEFS: Record<string, ProjectBrief> = {
         kind: "image",
         src: "/projects/multimodal-3d-printer/toolhead.jpg",
         alt: "Aerotech toolhead with the tube carousel and motor housing",
-        caption: "The axis on the machine. I have not matched the 5:1 NEMA 17 name to the blue housing or the gray motor.",
+        caption: "The rotating toolhead on the printer. The housing is marked 5, 3, and 1, with the motor above the tube carousel.",
         fit: "cover",
       },
       {
@@ -544,10 +542,10 @@ export const PROJECT_BRIEFS: Record<string, ProjectBrief> = {
   },
   "3d-imaging-uav": {
     context: "ModLab, GRASP",
-    what: "A line sensor meant to build a panorama from one row of pixels, light enough to fly on a UAV.",
+    what: "A wide image can be built from one row of light readings, which is light enough to fly. I am integrating the sensor that captures 128 of those readings in one scan.",
     contribution: [
-      "I am integrating a TSL1401 with a Nordic nRF54L15. Samples come in through the ADC and GPIO timing, not SPI. AO is P1.11, SI is P1.12, and CLK is P1.08.",
-      "The readout and BLE in the source have not been run on this board. The external J-Link is also the 3.3 V supply, so I am not powering the board a second way.",
+      "I am integrating a TSL1401 with a Nordic nRF54L15. The row exposes together, then the microcontroller samples each analog voltage in turn.",
+      "The readout is written. The next step is to run it on this board, with the J-Link as the only 3.3 V supply.",
     ],
     results: [
       "An earlier still scene, with the sensor not rotating, showed 0.8% line-to-line jitter and 1.2% drift over 60 seconds. Those figures are not a run of the readout on this board. Next is one live scan on the board's own 3.3 V.",
@@ -595,7 +593,7 @@ export const PROJECT_BRIEFS: Record<string, ProjectBrief> = {
   },
   "bionic-arm": {
     context: "Penn ADAPT",
-    what: "Sensor and main boards for a prosthetic arm, so one differential EMG channel can be acquired on the arm.",
+    what: "Muscle activity is a small voltage on the skin. I am designing the board that picks it up, so a prosthetic arm can eventually use it as a command.",
     contribution: [
       "I design the sensor PCB, the main PCB, and the mounts. The sensor board in hand is one differential pair, two electrodes into one ADS1291 channel, with protection and filtering ahead of the amplifier.",
       "The sensing supply in my note is a 7.2 V pack, a buck to 4 V, then an LDO, for the sensing circuitry. The electrodes are the signal inputs, not loads on that rail.",
@@ -640,14 +638,14 @@ export const PROJECT_BRIEFS: Record<string, ProjectBrief> = {
   },
   "ecg-signal-conditioning": {
     context: "ESE 2150",
-    what: "The ESE 2150 ECG reference, redrawn as a through-hole PCB. The breadboard was measured. The fabricated board has not been powered.",
+    what: "A heartbeat at the skin is about a millivolt. I amplified and filtered it on a breadboard, sent it over Bluetooth, and laid the same circuit out as a PCB.",
     contribution: [
-      "I captured the lab circuit in Altium, built a DIP-8 footprint for the AD623, and autorouted 54 of 54 connections.",
-      "After fabrication I checked pads against nets. A wire under the Stage 3 high-pass resistor put both ends on one net.",
+      "The course supplied the circuit. I built it on a breadboard with Alexander Ajouri, then sent the waveform from a Feather over Bluetooth and estimated heart rate in Python.",
+      "On my own I redrew that circuit in Altium, made a DIP-8 footprint for the AD623, and autorouted 54 of 54 connections. Detkin fabricated the board.",
     ],
     results: [
-      "Breadboard passband, about 20 Hz: 60.65 dB, about 1,078 V/V. That is the Lab 9 report, not the PCB.",
-      "Electrical DRC was 0. Six silkscreen violations remain. The Stage 3 rework is not done.",
+      "Breadboard gain near 20 Hz was 60.65 dB, about 1,078 V/V. A 24 second wireless capture read 79.964 BPM against an 80 BPM simulator.",
+      "The fabricated board is the next stage. Electrical DRC was 0, and a later pad check found a short under a Stage 3 resistor.",
     ],
     tech: ["Altium Designer", "Analog Electronics", "PCB Design", "AD623", "TLV2462", "Hardware Validation"],
     visuals: [

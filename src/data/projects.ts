@@ -1915,7 +1915,7 @@ const MAJOR_PROJECT_INPUTS: ProjectInput[] = [
     status: "in-progress",
     experienceSlug: "grasp-laboratory",
     oneLine:
-      "A rotating nozzle for GRASP's multimodal printer: the screen has to show the angle the shaft reached.",
+      "The rotating nozzle has to reach a chosen angle, and the screen should show that angle. The encoder reading is what the screen is for, and it still doesn't.",
     overview:
       "AddLab's Aerotech is a multimodal printer: one rotating toolhead places more than one material. Someone at the machine has to set how far the nozzle turns, and the screen has to show where the shaft actually went. A potentiometer on A0 is that command, from the wiper voltage. An AS5600 reads the shaft, and that reading is what the LCD is supposed to show. The screen still doesn't. The motor is a 5:1 geared NEMA 17 on an A4988, with 24 V on VMOT.",
     contribution:
@@ -2024,7 +2024,7 @@ const MAJOR_PROJECT_INPUTS: ProjectInput[] = [
     writeUp: "published",
     experienceSlug: "grasp-laboratory",
     oneLine:
-      "A line sensor for a panorama: one scan is 128 brightness values, and the live plot is still the plan.",
+      "The line sensor captures 128 light readings in one scan. Building a wider image from those scans is still the plan.",
     overview:
       "A GRASP prototype for a panorama built from one line of pixels. The TSL1401 exposes 128 photodiodes together, then the nRF54L15 samples each analog voltage. The hardware readout and the Bluetooth stream are in the source and have not been run on this board. A later flash never took, and the spinner on the bench does not have the sensor on it.",
     contribution:
@@ -2270,9 +2270,9 @@ const MAJOR_PROJECT_INPUTS: ProjectInput[] = [
     category: "hardware",
     status: "in-progress",
     oneLine:
-      "I turned the ESE 2150 ECG reference into a fabricated two-layer PCB. The breadboard measured 60.65 dB. I have not powered the board.",
+      "I measured a lab ECG on a breadboard, sent it over BLE, and laid out a PCB.",
     pageLead:
-      "I turned the ESE 2150 ECG reference into a fabricated two-layer PCB. The breadboard measured 60.65 dB. I have not powered the board.",
+      "I measured a lab ECG on a breadboard, sent it over BLE, and laid out a PCB. The board is fabricated and not yet tested.",
     overview:
       "The course supplied the three-stage circuit. I captured it in Altium, autorouted a through-hole board, and had it fabricated at Detkin. The scope and BLE numbers are the breadboard.",
     contribution:
@@ -2492,11 +2492,18 @@ export const PROJECTS: Project[] = [
   ...INTAKE_PROJECTS,
 ]
   .filter(isProjectVisible)
-  .map((project) =>
-    project.experienceSlug || !EXPERIENCE_SLUG_BY_PROJECT[project.slug]
-      ? project
-      : { ...project, experienceSlug: EXPERIENCE_SLUG_BY_PROJECT[project.slug] }
-  );
+  .map((project) => {
+    const withOrg =
+      project.experienceSlug || !EXPERIENCE_SLUG_BY_PROJECT[project.slug]
+        ? project
+        : { ...project, experienceSlug: EXPERIENCE_SLUG_BY_PROJECT[project.slug] };
+    if (withOrg.slug !== "vend-a-shoe") return withOrg;
+    return {
+      ...withOrg,
+      pageLead:
+        "I built the hardware and the Pi worker for a client's shoe dispenser. A web command reaches the Pi, and four servos move the shoe.",
+    };
+  });
 
 /** Homepage featured order: lead with strongest robotics/systems work. */
 const FEATURED_SLUG_ORDER = [

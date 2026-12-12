@@ -3,7 +3,7 @@ import type { EngineeringCaseStudy } from "@/data/engineering-case-study";
 export const BIONIC_ARM_CASE_STUDY: EngineeringCaseStudy = {
   slug: "bionic-arm",
   motivation: {
-    why: "Penn ADAPT is building a small actuated arm with an EMG armband. I design the PCBs and the mounts. This is not the assistive button.",
+    why: "A prosthetic arm is more useful if it can follow a muscle the person still has. Surface EMG is that signal, a small voltage on the skin, and I am designing the board that picks it up.",
     interest:
       "Eight electrode modules have to share one bus and still reject the noise that shows up on both pads of a pair.",
     learning:
@@ -19,7 +19,7 @@ export const BIONIC_ARM_CASE_STUDY: EngineeringCaseStudy = {
   },
   systemOverview: {
     summary:
-      "I have one sensor PCB. The plan is eight small rigid modules around the forearm, each a differential electrode pair, tied with 20-pin flex. A sensor main board sits between those modules and the main board. The main board is an STM32 with a labeled 12 V actuator rail, a 6 V servo rail, and 3.3 V electronics. The team tested that board and started the first fixture.",
+      "Muscle activity shows up as a small voltage between two electrodes on the skin. Noise that lands on both electrodes has to be rejected before that difference is worth digitizing, or the arm would be chasing interference. I designed the sensor board for that job. One board is built: two electrodes into one ADS1291. The plan around it is eight of those modules, an STM32 main board, two servos, and a linear actuator. The team tested the main board and started the first fixture.",
     subsystems: [
       { name: "Sensor module", role: "ADS1291 on the differential pair. Eight chips, one SPI bus, a chip select each, shared START." },
       { name: "Sensor main", role: "One ADS1291, bias network, two 20-pin flex connectors." },

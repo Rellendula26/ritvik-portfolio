@@ -26,7 +26,7 @@ export const VEND_A_SHOE_CASE_STUDY: EngineeringCaseStudy = {
   },
   systemOverview: {
     summary:
-      "A Next.js dashboard drops bin dispense commands into Supabase. A Raspberry Pi worker claims each row, drives MG996R servos off a soldered protoboard that also feeds eight LEDs and a cooling fan, then writes completed or failed. The harness was the product as much as the queue was; enclosure, power, and dozens of connections were in the loop from the start.",
+      "A client wanted a machine that dispenses a shoe when someone asks from a web page. The page drops a command in a queue, a Raspberry Pi picks it up about once a second, and four servos move the shoe. I built the enclosure, the harness, and that Pi worker, including the protoboard that also feeds eight LEDs and a fan. The dashboard was already there. The browser never drives a pin itself.",
     subsystems: [
       {
         name: "Enclosure & mounts",

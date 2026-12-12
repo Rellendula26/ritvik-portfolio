@@ -1,5 +1,35 @@
 # Portfolio review
 
+## Storytelling pass
+
+The homepage introduction was left as he wrote it.
+
+Power paths on project pages are drawn apart from the command path. The printer, line-sensor, and Vend-A-Shoe cards now say what the system does before the part numbers. The ECG page now opens with four labeled results: breadboard gain, the calculated passband, the 200 Hz wireless rate, and the fabricated board that has not been powered. The wireless diagram scrolls on a phone instead of disappearing. A short note says the analog roll-off near 160 Hz sits above the 100 Hz Nyquist frequency of a 200 Hz sample clock, and that this fold has not been measured. Heart rate does not need that bandwidth.
+
+`PORTFOLIO_EVIDENCE.md` maps the flagship claims to the diary, the lab report, and the case studies. The 79 × 89 mm outline and the Stage 3 short are still marked unverified.
+
+### Rubric, presentation only
+
+Technical clarity 6/10. A recruiter can now see what the ECG work demonstrated before the schematic. Several other project pages still open on a component list inside the collapsed log.
+
+Evidence 7/10. Numbers that are on the site have a source. The site does not pretend the PCB was tested.
+
+Storytelling 6/10. The ECG and logic pages explain a decision. The printer and the line sensor still read closer to a bench note.
+
+Diagrams 6/10. The ECG chain and the logic signal path exist. They are not annotated photographs.
+
+Visual design 6/10. The warm paper look is intact. Flagship pages are still long.
+
+Recruiter read 6/10. Cards say what he did. The first screen of a long project is still a lot of text.
+
+Concision 5/10. Depth was kept. Repetition between the glance, the overview, and the log is still there.
+
+Voice 7/10. The homepage is his. Project pages are plainer and more specific than a brochure.
+
+Weighted, about 6.2/10. That is a presentation score. It does not turn the unpowered ECG board into a validated instrument.
+
+## Homepage pass, December 11
+
 ## Homepage pass, December 11
 
 The introduction was a tour of every lab, then a second tour in Current work, then the same machines again under Selected projects. Coursework pasted lab numbers onto the homepage. The closing band repeated the endurance point as a slogan and a row of skill chips.

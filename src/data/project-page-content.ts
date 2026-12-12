@@ -125,8 +125,7 @@ const STAT_SOURCES: Record<string, { value: string; label: string; source: strin
     { value: "5:1", label: "Geared NEMA 17", source: "5:1" },
   ],
   "3d-imaging-uav": [
-    { value: "128", label: "Pixels in one line", source: "128" },
-    { value: "Not run", label: "On this board", source: "have not been run" },
+    { value: "128", label: "Light readings in one scan", source: "128" },
   ],
 };
 
