@@ -71,7 +71,7 @@ const CHAIN = [
 function WirelessChain() {
   return (
     <div className="mt-6">
-      <div className="hidden overflow-hidden rounded-[1.75rem] border border-zinc-200 bg-[#f7f1e8] text-zinc-950 shadow-[0_12px_32px_rgba(0,0,0,0.06)] md:block">
+      <div className="overflow-x-auto rounded-[1.75rem] border border-zinc-200 bg-[#f7f1e8] text-zinc-950 shadow-[0_12px_32px_rgba(0,0,0,0.06)]">
         <p className="border-b border-zinc-200 bg-gradient-to-r from-orange-50 via-white to-amber-50 px-4 py-3 text-xs font-medium text-zinc-500">
           Signal chain
         </p>
@@ -79,7 +79,7 @@ function WirelessChain() {
           viewBox="0 0 1200 300"
           role="img"
           aria-labelledby="ecg-wireless-title ecg-wireless-desc"
-          className="h-auto w-full"
+          className="h-auto min-w-[720px] w-full"
           fill="none"
           stroke="currentColor"
         >
@@ -392,7 +392,10 @@ export default function EcgMeasuredWork() {
       <Section id="wireless" label="Wireless" title="From the breadboard to heart rate">
         <Prose>
           <p>
-            Two Feather nRF52840 boards. Feather 1 digitizes the breadboard output and sends it. Feather 2 is only a bridge to the laptop. The analog chain above is unchanged: simulator or electrodes, AD623, low-pass and gain, high-pass and the low-frequency correction, then A0.
+            Two Feather nRF52840 boards. Feather 1 digitizes the breadboard output and sends it. Feather 2 is only a bridge to the laptop. The analog chain above is unchanged: simulator or electrodes, AD623, low-pass and gain, high-pass and the low-frequency correction, then A0. This path was not run on the fabricated PCB.
+          </p>
+          <p>
+            The analog design rolls off around 160 Hz. Feather 1 samples at 200 Hz, so anything above 100 Hz can fold into the record. I have not measured that fold. Heart rate only needs the spacing between beats, which is far slower than 100 Hz. A trace that has to match the analog waveform would want a lower cutoff or a faster sample clock.
           </p>
         </Prose>
         <WirelessChain />

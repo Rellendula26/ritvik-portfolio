@@ -34,6 +34,8 @@ Calculated, simulated, measured, and planned numbers stay in different sentences
 
 It shows up in the choice of project and in the specific aside, not in a paragraph about character. Endurance sports, dance, and gifts can sit on the life pages as themselves. Do not convert a hobby into a lesson about leadership.
 
+The homepage introduction is finalized in his words. Do not rewrite it when improving project pages.
+
 ## Homepage
 
 The introduction is a person, not a résumé. About 100 to 140 words. Name two or three pieces of work inside a sentence. Do not list Serpent, BrainChild, GRASP, ADAPT, and Quantum Opus in a row.

@@ -378,8 +378,21 @@ export default function EcgSignalConditioningPage({
 
       <div className="mt-10 space-y-12 md:space-y-14">
         <Section id="overview" label="Overview" title="The lab circuit, on a board I laid out">
+          <dl className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+            {[
+              ["60.65 dB", "Breadboard gain, near 20 Hz. Not a reading from the PCB."],
+              ["0.5–160 Hz", "Design passband. The 60.7 dB peak is a calculation."],
+              ["200 Hz", "Wireless sample rate on the breadboard, over BLE."],
+              ["PCB fabricated", "Not soldered and not powered. Board validation is still open."],
+            ].map(([value, note]) => (
+              <div key={value} className="rounded-2xl border border-zinc-200 bg-white px-4 py-3">
+                <dt className="text-base font-semibold text-zinc-950">{value}</dt>
+                <dd className="mt-1 text-sm leading-relaxed text-zinc-600">{note}</dd>
+              </div>
+            ))}
+          </dl>
           <Prose>
-            <p>
+            <p className="mt-6">
               This was the final project for ESE 2150, Circuits and Systems. The course asked for an ECG signal-conditioning circuit, and the usual build is a breadboard. I kept that reference circuit and redrew it in Altium so I could take a schematic through footprints, layout, and fabrication.
             </p>
             <p>

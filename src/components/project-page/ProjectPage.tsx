@@ -317,7 +317,12 @@ export default function ProjectPage({
           ) : null}
           {content.powerPath.length ? (
             <div className="mt-6">
-              <FlowDiagram title="Power path" steps={content.powerPath} />
+              <FlowDiagram
+                title="Power path"
+                steps={content.powerPath}
+                tone="power"
+                caption="Supply and returns. This path is not the command bus above."
+              />
             </div>
           ) : null}
         </Section>
