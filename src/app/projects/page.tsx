@@ -111,7 +111,7 @@ export default function ProjectsPage() {
   const [filter, setFilter] = useState<"all" | ProjectCategory>("all");
 
   const sections = useMemo(() => {
-    const shades = ["featured", "supporting", "header", "archive"] as const;
+    const shades = ["featured", "supporting", "supporting", "archive", "archive"] as const;
     return PROJECT_DIRECTORY.map((section, index) => ({
       ...section,
       projects: applyFilter(projectsInDirectory(section.slugs), filter),

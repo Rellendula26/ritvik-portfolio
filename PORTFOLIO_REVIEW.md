@@ -1,5 +1,35 @@
 # Portfolio review
 
+## Acceptance review, December 12
+
+Production at https://ritvikellendula.dev/ was already the pushed card pass (`76459b2`), not an older site. The eight complaints were visible there and in the local tree. This pass changed the local tree only. It is not deployed.
+
+What was wrong on the live site, and what changed locally:
+
+- Cards described the machine, or stopped at 20 words in the middle of a sentence. The card now keeps the whole first sentence. Flagship first sentences name what I did: 50 Hz enable, delivered dispenser, 60.65 dB measured on the breadboard, ESP32 launcher, dead pack then 12 V, first EMG board.
+- Homepage experience bullets led with the unmapped fuses, the dead pack, and the melted launcher wire. Those bullets are now the work that landed. The melted-wire account stays on the BrainChild results section and the launcher page. The fuse map stays on the logic page.
+- Homepage selected order and the directory order differed by the line sensor, and Vend-A-Shoe sat beside unfinished research. Both lists are now logic, Vend-A-Shoe, ECG, tennis-ball launcher, leader-follower, bionic arm. The printer and the line sensor are a separate "Still on the bench" band.
+- "The hardware I'd open first" is now "Delivered and demonstrated hardware." "128 light readings" on the homepage is now "128-pixel line sensor."
+
+Checked on the local homepage: the introduction is unchanged, selected projects render before "What I'm building," the experience bullets do not show the fuse map or the melted wire, and at 390 px `clientWidth` and `scrollWidth` are both 390. Typecheck passed. No production build and no deploy in this pass.
+
+Master-prompt status, against the live site before this pass and the local tree after it:
+
+| Item | Status | Evidence |
+|---|---|---|
+| Homepage introduction | Completed | Live and local text still matches the written intro. |
+| Oscilloscope, life pages, authentic photos | Completed | Still on the homepage. No generated hardware photos. |
+| Claim ledger and evidence backlog | Completed | `PORTFOLIO_EVIDENCE.md` and `PORTFOLIO_EVIDENCE_BACKLOG.md`. |
+| Reference benchmarking | Completed | `PORTFOLIO_BENCHMARK.md`. Kaitlin Calimbahin's fetch had no body text, so nothing was taken from her layout. |
+| Card states a contribution and a real result | Partial, advanced this pass | Logic, Vend-A-Shoe, ECG, launcher, leader, and bionic cards now do. Secondary cards were only fixed where a sentence was cut off. |
+| Quantitative results on the recruiter layer | Partial | 50 Hz, 60.65 dB, 12 V, and 6 V are on the homepage. 79.964 BPM stays on the ECG page. |
+| Homepage limitations vs. the engineering log | Partial, advanced this pass | Fuse map and melted wire left the homepage bullets. Both remain in the project or experience log. |
+| Homepage and directory order | Completed this pass | Same six: logic, Vend-A-Shoe, ECG, launcher, leader, bionic. Printer and line sensor are "Still on the bench." |
+| Three reading depths | Partial | Cards are short. Project pages still open into the full log. The logs still repeat the opening. |
+| New measurements, annotated boards, powered ECG, EMG trace | Blocked | No new bench evidence. Not invented. |
+| Full viewport, Lighthouse, and production build gates | Not completed | Desktop homepage and 390 px overflow were checked. 768, 1024, and a production build were not. |
+| Deploy | Not completed | Local only. Live site is still `76459b2`. |
+
 ## Card pass, December 12
 
 Flagship cards now lead with one verified outcome. The logic card is the 50 Hz move after the enable pin. The ECG card is 60.65 dB on the breadboard, then 200 Hz over BLE. Vend-A-Shoe says the unit was delivered. The directory order matches the homepage.

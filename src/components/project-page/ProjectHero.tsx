@@ -73,7 +73,7 @@ export default function ProjectHero({ project }: { project: Project }) {
             : "",
         ].join(" ")}
       >
-        <div className="min-w-0">
+          <div className="order-2 min-w-0 lg:order-1">
           <div className="flex flex-wrap gap-2">
             <ProjectBadge>{CATEGORY_LABELS[project.category]}</ProjectBadge>
             <ProjectBadge tone="dark">{project.buildStage}</ProjectBadge>
@@ -86,14 +86,9 @@ export default function ProjectHero({ project }: { project: Project }) {
             {project.title}
           </h1>
 
-          <p className="mt-4 max-w-2xl font-medium leading-snug tracking-tight text-zinc-800 md:text-xl">
+          <p className="mt-4 max-w-2xl text-base leading-relaxed text-zinc-800 md:text-lg">
             {lead}
           </p>
-          {project.overview && project.overview !== lead ? (
-            <p className="mt-3 max-w-2xl text-base leading-relaxed text-zinc-700 md:text-[17px] md:leading-7">
-              {project.overview}
-            </p>
-          ) : null}
 
           {project.keyHighlights.length > 0 && (
             <div className="mt-5 max-w-2xl">
@@ -117,14 +112,13 @@ export default function ProjectHero({ project }: { project: Project }) {
             </div>
           )}
 
-          <dl className="mt-5 grid grid-cols-2 gap-2 sm:grid-cols-4">
+          <dl className="mt-5 grid grid-cols-2 gap-2 sm:grid-cols-3">
             {(
               [
                 { label: "Date", value: project.date },
                 project.course
                   ? { label: "Course", value: project.course }
                   : { label: "Focus", value: project.signal },
-                { label: "Build stage", value: project.buildStage },
                 project.disciplines && project.disciplines.length > 0
                   ? {
                       label: "Disciplines",
@@ -202,16 +196,10 @@ export default function ProjectHero({ project }: { project: Project }) {
               </a>
             )}
           </div>
-
-          <div className="mt-7 flex flex-wrap gap-2">
-            {project.tags.map((tag) => (
-              <ProjectBadge key={tag}>{tag}</ProjectBadge>
-            ))}
-          </div>
         </div>
 
         {showMedia ? (
-        <div className="min-w-0 lg:sticky lg:top-28 lg:self-start">
+        <div className="order-1 min-w-0 lg:sticky lg:top-28 lg:order-2 lg:self-start">
           <div className="overflow-hidden rounded-[2rem] border border-zinc-200 bg-[#070707] shadow-[0_18px_45px_rgba(0,0,0,0.08)]">
             <div className="border-b border-zinc-200 bg-gradient-to-r from-orange-50 via-white to-amber-50 px-4 py-3 text-xs font-medium text-zinc-500">
               {frames && frames.length > 1 ? "V2" : (hero?.label ?? "Project preview")}

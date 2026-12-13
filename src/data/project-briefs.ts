@@ -498,7 +498,7 @@ export const PROJECT_BRIEFS: Record<string, ProjectBrief> = {
       "Servo commands leave a Teensy, cross an I2C multiplexer, and come out of a PWM controller at 50 Hz. One servo stayed still until I drove the output-enable pin.",
     ],
     results: [
-      "One servo channel moved at 50 Hz once that enable pin went low.",
+      "One servo channel moved once the enable pin went low. The PWM frame was already 50 Hz.",
       "The 12 V and 6 V rails checked out during bring-up.",
     ],
     tech: ["Teensy 4.1", "PCA9685", "TCA9548A", "I2C"],

@@ -145,10 +145,10 @@ export const EXPERIENCES: Experience[] = [
     overview:
       "Serpent builds rope-climbing robots for tree work, so an arborist can stay on the ground. My piece is the electronics. I modified the power and logic boards, brought a servo path up on the bench, and I work on the leader-follower pair that is meant to repeat that motion up on the robot.",
     highlights: [
-      "Power and logic boards: I modified them as one set, 5–20 A fusing, DC-DC, and RS-485 and I2C. Meter checks on V2 are 12 V and 6 V. A later grip test took out the control board. That replacement is still open.",
-      "V1 is the pair on the homework sheet. The boards I tested were V2. I still have not mapped the fuse markings to a branch.",
-      "Leader-follower: I moved the existing sender off a fixed IP onto a name lookup, and I traced a still follower to a dead motor pack. The bench pair is a blue leader and a white follower, not mounted on SR-01.",
-      "BLDC bring-up on the bench: a RobStride, a Pi printing position and velocity, a supply at 24.00 V, a scope, and a motor in an aluminum frame. The saw change on the robot is still unfinished.",
+      "I modified the power and logic boards as one set and metered 12 V and 6 V on V2.",
+      "One servo channel moved once I drove its output-enable pin low. The PWM frame was already 50 Hz.",
+      "I moved the follower's sender off a fixed address and onto a name lookup.",
+      "Bench BLDC bring-up at 24.00 V: a RobStride, with a Pi printing position and velocity.",
     ],
     focus: ["SR-01", "SR-02", "Power and logic PCBs", "PCA9685", "BLDC bring-up", "Leader-follower"],
     externalHref: "https://serpentrobotics.com/",
@@ -264,9 +264,9 @@ export const EXPERIENCES: Experience[] = [
     overview:
       "At GRASP I work in AddLab and ModLab. On the printer, the nozzle rotates so one toolhead can place more than one material, and the screen is supposed to show the angle the shaft actually reached. On the imager, a line sensor captures 128 light readings in one scan so a moving system can build a wider picture.",
     highlights: [
-      "AddLab printer: reassemble the Aerotech toolhead and split the Arduino sketch into stepper, encoder, and PID files.",
-      "Nozzle axis: a 5:1 geared NEMA 17, an A4988, an AS5600, and an Arduino Uno on a 24 V motor supply.",
-      "ModLab imager: a TSL1401 line sensor on an nRF54L15. One scan is 128 values. The hardware readout and the Bluetooth stream are in the source and have not been run on this board. A later flash never took.",
+      "I reassembled the rotating nozzle and split the sketch into stepper, encoder, and PID files.",
+      "That axis is a 5:1 geared NEMA 17 on an A4988, with an AS5600 and 24 V on the motor.",
+      "I'm integrating a 128-pixel TSL1401 line sensor on an nRF54L15.",
     ],
     focus: ["AddLab", "Nozzle rotation", "AS5600", "UAV imaging"],
     externalHref: "https://www.grasp.upenn.edu/",
@@ -354,9 +354,9 @@ export const EXPERIENCES: Experience[] = [
     overview:
       "At BrainChild I built hardware clients used. One piece is Vend-A-Shoe. The other is a tennis-ball launcher.",
     highlights: [
-      "Vend-A-Shoe: a web command queue, a Raspberry Pi worker, and servo actuation in a packaged client unit.",
-      "Built a tennis-ball launcher prototype on ESP32 with dual RS-775 flywheels, NEMA 17 feed, and PWM-switched MOSFET drive.",
-      "On the launcher, a PWM test oversped a motor. The fuse did not open, a solder joint came off, and a wire melted.",
+      "I delivered Vend-A-Shoe: the enclosure, the harness, and a Pi worker driving four servos.",
+      "I moved a tennis-ball launcher onto an ESP32, with two flywheels and a stepper feed.",
+      "The launcher demo runs from the bench, on a fused 12 V pack.",
     ],
     focus: [
       "Electromechanical",
@@ -480,7 +480,7 @@ export const EXPERIENCES: Experience[] = [
           "ESP32 control, dual RS-775 flywheels, a NEMA 17 feed, and MOSFETs switched by PWM so speed is a duty cycle.",
         ],
         outcome: [
-          "Prototype, finished with the internship. The project page is the ",
+          "Prototype, finished with the internship. A later PWM test oversped a motor. The fuse did not open, a solder joint came off, and a wire melted. I did not measure the current. The project page is the ",
           { projectSlug: "tennis-ball-shooter" },
           ".",
         ],
@@ -644,7 +644,7 @@ export const EXPERIENCES: Experience[] = [
       "At ADAPT I work on two pieces of hardware. One is a button that turns a single press into space or tab. The other is sensing for a prosthetic arm: muscle activity is a small voltage on the skin, and I am designing the board that picks it up.",
     highlights: [
       "Button: one press becomes space or tab. Debounce keeps switch chatter from counting twice.",
-      "Bionic arm: PCBs and mounts. Two longer wires still block the CAD fit.",
+      "I built the first EMG sensor board: a differential pair into one ADS1291.",
     ],
     focus: [
       "Assistive hardware",

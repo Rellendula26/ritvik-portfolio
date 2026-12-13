@@ -2,7 +2,6 @@ import ProjectMediaImage from "@/components/project-page/ProjectMediaImage";
 import EcgBodeChart from "@/components/project-page/EcgBodeChart";
 import EcgMeasuredWork from "@/components/project-page/EcgMeasuredWork";
 import CaseStudyMediaFrame from "@/components/project-page/case-study/CaseStudyMediaFrame";
-import ProjectBrief from "@/components/project-page/ProjectBrief";
 import ProjectNeighbors from "@/components/project-page/ProjectNeighbors";
 import ProjectHero from "@/components/project-page/ProjectHero";
 import PageSummary from "@/components/project-page/PageSummary";
@@ -777,7 +776,6 @@ export default function EcgSignalConditioningPage({
           </p>
         </Section>
 
-        {embedded ? null : <ProjectBrief project={project} showTitle={false} className="mt-2" />}
         {embedded ? null : <ProjectNeighbors slug={project.slug} />}
       </div>
     </>
