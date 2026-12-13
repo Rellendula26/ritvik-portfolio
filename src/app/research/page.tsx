@@ -9,12 +9,12 @@ export const metadata: Metadata = {
 
 const RESEARCH: MediaCardItem[] = [
   {
-    id: "grasp-printer",
+    id: "01",
     type: "affiliated",
     eyebrow: "GRASP · AddLab",
     title: "Multimodal 3D Printer",
     blurb:
-      "I'm working on motion control for a rotating nozzle: a geared NEMA 17, an A4988, and an AS5600. The sketch is split into stepper, encoder, and PID files. The screen still does not show the shaft angle.",
+      "I'm working on motion control for AddLab's rotating nozzle: a geared NEMA 17, an A4988, and an AS5600. The screen still does not show the shaft angle.",
     href: "/projects/multimodal-3d-printer",
     tags: ["AddLab", "AS5600", "A4988", "Stepper"],
     media: {
@@ -24,7 +24,7 @@ const RESEARCH: MediaCardItem[] = [
     },
   },
   {
-    id: "grasp-imager",
+    id: "02",
     type: "affiliated",
     eyebrow: "GRASP · ModLab",
     title: "360° UAV Imaging",

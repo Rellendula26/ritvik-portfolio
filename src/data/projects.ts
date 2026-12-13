@@ -1921,7 +1921,7 @@ const MAJOR_PROJECT_INPUTS: ProjectInput[] = [
     oneLine:
       "Motion control for a rotating nozzle that is supposed to place more than one material.",
     pageLead:
-      "I'm working on the motion control for a multimodal printer in AddLab: a geared stepper and a magnetic encoder on the rotating nozzle. The sketch is split into stepper, encoder, and PID files. The screen still does not show the shaft angle.",
+      "I'm working on motion control for AddLab's rotating nozzle: a geared stepper and a magnetic encoder. The sketch is split into stepper, encoder, and PID files. The screen still does not show the shaft angle.",
     overview:
       "AddLab's Aerotech is a multimodal printer: one rotating toolhead places more than one material. Someone at the machine has to set how far the nozzle turns, and the screen has to show where the shaft actually went. A potentiometer on A0 is that command, from the wiper voltage. An AS5600 reads the shaft, and that reading is what the LCD is supposed to show. The screen still doesn't. The motor is a 5:1 geared NEMA 17 on an A4988, with 24 V on VMOT.",
     contribution:
@@ -2032,7 +2032,7 @@ const MAJOR_PROJECT_INPUTS: ProjectInput[] = [
     oneLine:
       "A 128-pixel line sensor for a UAV imaging platform, one scan at a time.",
     pageLead:
-      "I'm integrating a 128-pixel TSL1401 on an nRF54L15 for a ModLab imaging platform, so one scan can become a row of an image. The readout is written and has not been run on this board.",
+      "I'm integrating a 128-pixel TSL1401 on an nRF54L15 so one scan can become a row of an image. On the ModLab bench, that readout is written and has not been run on this board.",
     overview:
       "A GRASP prototype for a panorama built from one line of pixels. The TSL1401 exposes 128 photodiodes together, then the nRF54L15 samples each analog voltage. The hardware readout and the Bluetooth stream are in the source and have not been run on this board. A later flash never took, and the spinner on the bench does not have the sensor on it.",
     contribution:
@@ -2082,6 +2082,7 @@ const MAJOR_PROJECT_INPUTS: ProjectInput[] = [
         caption:
           "TSL1401 bring-up. J-Link on the left, nRF board above the breadboard. Not the rotating mount.",
         fit: "contain",
+        portrait: true,
         mediaType: "image",
         featured: true,
         priority: 20,
