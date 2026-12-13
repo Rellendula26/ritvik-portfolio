@@ -4,10 +4,40 @@ import MediaCardGrid, { type MediaCardItem } from "@/components/MediaCardGrid";
 export const metadata: Metadata = {
   title: "Research · Ritvik Ellendula",
   description:
-    "An EEG image project, a redlining review, a muscular dystrophy gene-expression project, and a paper on remote-work wages.",
+    "GRASP work on a multimodal printer nozzle and a 128-pixel line sensor, plus earlier writing on EEG, redlining, muscular dystrophy, and remote-work wages.",
 };
 
 const RESEARCH: MediaCardItem[] = [
+  {
+    id: "grasp-printer",
+    type: "affiliated",
+    eyebrow: "GRASP · AddLab",
+    title: "Multimodal 3D Printer",
+    blurb:
+      "I'm working on motion control for a rotating nozzle: a geared NEMA 17, an A4988, and an AS5600. The sketch is split into stepper, encoder, and PID files. The screen still does not show the shaft angle.",
+    href: "/projects/multimodal-3d-printer",
+    tags: ["AddLab", "AS5600", "A4988", "Stepper"],
+    media: {
+      kind: "image",
+      src: "/projects/multimodal-3d-printer/toolhead.jpg",
+      alt: "Rotating toolhead on the AddLab Aerotech printer",
+    },
+  },
+  {
+    id: "grasp-imager",
+    type: "affiliated",
+    eyebrow: "GRASP · ModLab",
+    title: "360° UAV Imaging",
+    blurb:
+      "I'm integrating a 128-pixel TSL1401 on an nRF54L15 so one scan can become a row of an image. The readout is written and has not been run on this board.",
+    href: "/projects/3d-imaging-uav",
+    tags: ["ModLab", "TSL1401", "nRF54L15"],
+    media: {
+      kind: "image",
+      src: "/projects/3d-imaging-uav/setup.jpg",
+      alt: "nRF board and J-Link on the ModLab bench for the line sensor",
+    },
+  },
   {
     id: "001",
     type: "affiliated",
@@ -60,7 +90,7 @@ export default function ResearchPage() {
       <main className="mx-auto w-full max-w-6xl px-8 py-14">
         <MediaCardGrid
           title="Research"
-          subtitle="An EEG image project, a redlining review, a muscular dystrophy gene-expression project, and a paper on remote-work wages."
+          subtitle="Nozzle motion in AddLab and a line sensor in ModLab, both through GRASP, plus earlier writing."
           items={RESEARCH}
           columns={2}
           filters={[

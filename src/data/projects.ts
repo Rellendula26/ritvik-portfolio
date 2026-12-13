@@ -1710,7 +1710,7 @@ const MAJOR_PROJECT_INPUTS: ProjectInput[] = [
     oneLine:
       "A follower arm repeats a leader that stays on the ground.",
     pageLead:
-      "A follower arm is meant to repeat a leader that stays with the operator, so a cut can be made from the ground. I changed how the sender finds the follower, and I traced one still arm to a dead motor pack.",
+      "I changed the sender on a leader-follower arm so it finds the follower by name, and I traced a still arm to a dead motor pack. The follower is meant to repeat a leader that stays on the ground.",
     overview:
       "The leader stays with the operator. The follower is supposed to make the cut from the robot. Two Pis carry joint angles to six servos. I didn't write that bridge. I took the sender off a fixed IP, so it looks up serpentpi-follower.local every 15 seconds. Shop Wi-Fi used 10.177.7.163. An iPhone hotspot moved Pi 2 to 172.20.10.8, and a Razr hotspot moved it to 192.168.118.37. When the follower sat still, the motor pack was dead. After it was replaced, the board read 12 V. The bench pair is not on SR-01, and the motion still jitters.",
     contribution:
@@ -1919,9 +1919,9 @@ const MAJOR_PROJECT_INPUTS: ProjectInput[] = [
     status: "in-progress",
     experienceSlug: "grasp-laboratory",
     oneLine:
-      "A rotating nozzle that is supposed to show its shaft angle on the screen.",
+      "Motion control for a rotating nozzle that is supposed to place more than one material.",
     pageLead:
-      "I am bringing up the rotating nozzle on a multimodal printer, so one toolhead can place more than one material and the screen can show the shaft angle. The control sketch is split into stepper, encoder, and PID files. The screen still does not show the angle.",
+      "I'm working on the motion control for a multimodal printer in AddLab: a geared stepper and a magnetic encoder on the rotating nozzle. The sketch is split into stepper, encoder, and PID files. The screen still does not show the shaft angle.",
     overview:
       "AddLab's Aerotech is a multimodal printer: one rotating toolhead places more than one material. Someone at the machine has to set how far the nozzle turns, and the screen has to show where the shaft actually went. A potentiometer on A0 is that command, from the wiper voltage. An AS5600 reads the shaft, and that reading is what the LCD is supposed to show. The screen still doesn't. The motor is a 5:1 geared NEMA 17 on an A4988, with 24 V on VMOT.",
     contribution:
@@ -2030,9 +2030,9 @@ const MAJOR_PROJECT_INPUTS: ProjectInput[] = [
     writeUp: "published",
     experienceSlug: "grasp-laboratory",
     oneLine:
-      "A 128-pixel line sensor, meant to build a wider image one scan at a time.",
+      "A 128-pixel line sensor for a UAV imaging platform, one scan at a time.",
     pageLead:
-      "I am integrating a 128-pixel line sensor on an nRF54L15 so one scan can become a row of an image. The readout is in the source and has not been run on this board.",
+      "I'm integrating a 128-pixel TSL1401 on an nRF54L15 for a ModLab imaging platform, so one scan can become a row of an image. The readout is written and has not been run on this board.",
     overview:
       "A GRASP prototype for a panorama built from one line of pixels. The TSL1401 exposes 128 photodiodes together, then the nRF54L15 samples each analog voltage. The hardware readout and the Bluetooth stream are in the source and have not been run on this board. A later flash never took, and the spinner on the bench does not have the sensor on it.",
     contribution:
@@ -2509,7 +2509,7 @@ export const PROJECTS: Project[] = [
     return {
       ...withOrg,
       pageLead:
-        "I delivered a shoe dispenser for a client. A web command reaches a Raspberry Pi, and the Pi drives four servos that move the shoe. I built the enclosure, the harness, and the worker.",
+        "I built the enclosure, the harness, and the Pi worker for a client's shoe dispenser. A web command reaches that Pi, and four servos move the shoe.",
     };
   });
 
@@ -2537,12 +2537,19 @@ export const FEATURED_PROJECTS = PROJECTS.filter((project) => project.featured).
 /** Homepage band. Real bench and board work, not the software featured list. */
 const HOMEPAGE_SELECTED_SLUGS = [
   "logic-pcb",
-  "vend-a-shoe",
-  "ecg-signal-conditioning",
-  "tennis-ball-shooter",
-  "leader-follower-robotic-arm",
   "bionic-arm",
+  "ecg-signal-conditioning",
+  "leader-follower-robotic-arm",
+  "vend-a-shoe",
+  "tennis-ball-shooter",
 ];
+
+const HOMEPAGE_RESEARCH_SLUGS = ["multimodal-3d-printer", "3d-imaging-uav"];
+
+export const HOMEPAGE_RESEARCH_PROJECTS = HOMEPAGE_RESEARCH_SLUGS.flatMap((slug) => {
+  const project = PROJECTS.find((item) => item.slug === slug);
+  return project ? [project] : [];
+});
 
 export const HOMEPAGE_SELECTED_PROJECTS = HOMEPAGE_SELECTED_SLUGS.flatMap((slug) => {
   const project = PROJECTS.find((item) => item.slug === slug);
@@ -2585,20 +2592,21 @@ export const PROJECT_DIRECTORY: {
 }[] = [
   {
     title: "Selected engineering projects",
-    subtitle: "Delivered and demonstrated hardware.",
+    subtitle: "Electronics, sensing, and robots I can walk through.",
     featured: true,
     slugs: [
       "logic-pcb",
-      "vend-a-shoe",
-      "ecg-signal-conditioning",
-      "tennis-ball-shooter",
-      "leader-follower-robotic-arm",
       "bionic-arm",
+      "ecg-signal-conditioning",
+      "leader-follower-robotic-arm",
+      "vend-a-shoe",
+      "tennis-ball-shooter",
     ],
   },
   {
-    title: "Still on the bench",
-    subtitle: "Nozzle control and line-sensor acquisition. Both are still open.",
+    title: "Research at Penn",
+    subtitle: "Nozzle motion in AddLab, and a line sensor in ModLab. Both are GRASP.",
+    featured: true,
     slugs: ["multimodal-3d-printer", "3d-imaging-uav"],
   },
   {

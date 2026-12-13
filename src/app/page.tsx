@@ -8,6 +8,7 @@ import { Reveal } from "@/components/motion/Reveal";
 import { COURSES, courseHref } from "@/data/coursework";
 import { FEATURED_EXPERIENCES } from "@/data/experiences";
 import {
+  HOMEPAGE_RESEARCH_PROJECTS,
   HOMEPAGE_SELECTED_PROJECTS,
 } from "@/data/projects";
 
@@ -31,7 +32,7 @@ export default function Home() {
                   Selected projects
                 </h2>
                 <p className="mt-2 max-w-xl text-base text-stone-600">
-                  Delivered and demonstrated hardware.
+                  Electronics, sensing, and robots I can walk through.
                 </p>
               </div>
               <Link
@@ -55,55 +56,29 @@ export default function Home() {
       <section className="border-t border-stone-200/50 bg-[#faf6f0]">
         <div className="mx-auto max-w-6xl px-6 py-16 md:px-8">
           <Reveal>
-            <h2 className="text-display text-3xl text-stone-950 md:text-4xl">
-              What I&apos;m building
-            </h2>
-            <p className="mt-2 max-w-xl text-base text-stone-600">
-              The work that is still on the bench.
-            </p>
-            <div className="mt-8 grid gap-4 md:grid-cols-2">
+            <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+              <div>
+                <h2 className="text-display text-3xl text-stone-950 md:text-4xl">
+                  Research at Penn
+                </h2>
+                <p className="mt-2 max-w-xl text-base text-stone-600">
+                  Nozzle motion in AddLab, and a line sensor in ModLab. Both are GRASP.
+                </p>
+              </div>
               <Link
-                href="/projects/multimodal-3d-printer"
-                className="group grid grid-cols-[7.5rem_minmax(0,1fr)] overflow-hidden rounded-2xl border border-stone-200/80 bg-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-700 sm:grid-cols-[9rem_minmax(0,1fr)]"
+                href="/research"
+                className="btn-lift inline-flex items-center gap-1 text-sm font-medium text-amber-800 hover:text-amber-900"
               >
-                <div className="bg-[#f6f1ea]">
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img
-                    src="/projects/multimodal-3d-printer/toolhead.jpg"
-                    alt="Rotating toolhead on the GRASP multimodal printer"
-                    className="h-full w-full object-cover"
-                  />
-                </div>
-                <div className="p-4">
-                  <p className="text-xs font-semibold uppercase tracking-[0.16em] text-amber-800">GRASP</p>
-                  <h3 className="text-display mt-1 text-xl text-stone-950">Printer nozzle</h3>
-                  <p className="mt-2 text-sm leading-relaxed text-stone-700">
-                    I split the nozzle control into stepper, encoder, and PID files. The screen still doesn&apos;t show the angle.
-                  </p>
-                </div>
-              </Link>
-              <Link
-                href="/projects/3d-imaging-uav"
-                className="group grid grid-cols-[7.5rem_minmax(0,1fr)] overflow-hidden rounded-2xl border border-stone-200/80 bg-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-700 sm:grid-cols-[9rem_minmax(0,1fr)]"
-              >
-                <div className="bg-[#f6f1ea]">
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img
-                    src="/projects/3d-imaging-uav/setup.jpg"
-                    alt="nRF board and J-Link on the bench for the line sensor"
-                    className="h-full w-full object-contain"
-                  />
-                </div>
-                <div className="p-4">
-                  <p className="text-xs font-semibold uppercase tracking-[0.16em] text-amber-800">GRASP</p>
-                  <h3 className="text-display mt-1 text-xl text-stone-950">Line sensor</h3>
-                  <p className="mt-2 text-sm leading-relaxed text-stone-700">
-                    I&apos;m integrating a 128-pixel line sensor. The readout has not been run on this board.
-                  </p>
-                </div>
+                All research
+                <ArrowRight className="btn-arrow h-4 w-4" />
               </Link>
             </div>
           </Reveal>
+          <div className="mt-10 grid gap-6 md:grid-cols-2">
+            {HOMEPAGE_RESEARCH_PROJECTS.map((project, i) => (
+              <ProjectCard key={project.slug} project={project} featured index={i} />
+            ))}
+          </div>
         </div>
       </section>
 

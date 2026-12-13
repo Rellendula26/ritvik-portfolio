@@ -260,7 +260,7 @@ export const EXPERIENCES: Experience[] = [
     dates: "Aug. 2026 – Present",
     location: "Philadelphia, PA · ModLab & AddLab",
     oneLiner:
-      "A rotating printer nozzle that has to show its real angle, and a line sensor that captures a scene 128 readings at a time.",
+      "Nozzle motion control in AddLab, and a 128-pixel line sensor in ModLab.",
     overview:
       "At GRASP I work in AddLab and ModLab. On the printer, the nozzle rotates so one toolhead can place more than one material, and the screen is supposed to show the angle the shaft actually reached. On the imager, a line sensor captures 128 light readings in one scan so a moving system can build a wider picture.",
     highlights: [
