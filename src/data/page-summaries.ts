@@ -3,7 +3,7 @@ import type { Project } from "@/data/projects";
 /** Where it stands, from facts already on the page. */
 const STANDS: Record<string, string> = {
   "logic-pcb":
-    "One servo channel moves at 50 Hz, and the 12 V and 6 V rails checked out on V2. A longer current log is the next test.",
+    "One servo channel moved on the bench, and the 12 V and 6 V rails checked out on V2. That is not a test of the whole actuator system.",
   "leader-follower-robotic-arm":
     "The follower mirrors the leader on shop Wi-Fi and two hotspots. Motion on the bench still jitters.",
   "bionic-arm":
@@ -13,7 +13,7 @@ const STANDS: Record<string, string> = {
   "multimodal-3d-printer":
     "The toolhead is mounted and the encoder reads the shaft. The LCD still needs to show that angle.",
   "3d-imaging-uav":
-    "The sensor captures 128 light readings in one scan. Running that readout on this board is the next step.",
+    "The sensor is a 128-pixel line. The readout has not been run on this board.",
   "ecg-signal-conditioning":
     "Breadboard gain was 60.65 dB, and a wireless capture read 79.964 BPM against an 80 BPM simulator. The fabricated PCB is the next board to power.",
 };

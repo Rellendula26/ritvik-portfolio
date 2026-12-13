@@ -598,6 +598,8 @@ const BASE_PROJECTS: Project[] = [
     status: "shipped",
     oneLine:
       "A tennis-ball launcher: two flywheels throw the ball, and a stepper feeds the next one.",
+    pageLead:
+      "I moved a tennis-ball launcher onto an ESP32 so two flywheels and a stepper feed could run from one controller for a client demo.",
     overview:
       "I moved sequencing off an Arduino Mega onto an ESP32 for a BrainChild demo. MOSFET modules switch the flywheels. A NEMA 17 on an A4988 indexes the balls. A fused 12 V pack feeds the motors, and a buck makes about 5 V for the ESP32 board's VIN. The chip itself runs at 3.3 V. The bench demo runs from the Replit app. A later PWM test left a flywheel much faster than commanded, the fuse did not open, pack-side joints detached, and a wire's insulation melted. I did not measure the current.",
     techStack: [
@@ -877,7 +879,7 @@ const BASE_PROJECTS: Project[] = [
     category: "hardware",
     status: "shipped",
     oneLine:
-      "A study of a three-phase drive: rectify the AC, store it on a DC link, then invert it into the motor.",
+      "I studied a three-phase drive from the AC rectifier, through the DC link, to the inverter.",
     overview:
       "Independent engineering analysis for Penn Hyperloop's recruitment process; this is not Hyperloop vehicle hardware. Maps 480 V three-phase AC through a diode rectifier, DC link, and PWM inverter so motor frequency/voltage control is understandable as a chain of energy conversions, with PWM carrier kept distinct from fundamental output frequency.",
     techStack: [
@@ -944,7 +946,7 @@ const BASE_PROJECTS: Project[] = [
     category: "fullstack",
     status: "shipped",
     oneLine:
-      "Built a deployed personal media archive that separates perceived film quality from personal impact, captures short post-watch reflections, and organizes them into a searchable theme-based knowledge base.",
+      "I built a film archive that keeps a score separate from why the movie stayed with me.",
     overview:
       "I kept remembering that a movie was an 8/10 and forgetting why it stayed with me. Existing trackers are excellent at logging titles and scores; they lose scenes, questions, and takeaways. I designed Afterthought as a Next.js App Router product with dual-axis ratings (Overall vs Personal Impact), a hard 2–3 minute capture constraint centered on one prompt (“What stuck with you?”), browser voice notes with transcription and AI organization, TMDB-backed media identity, and a persistence boundary that runs on a seeded Zustand demo store or Supabase auth/Postgres/storage. The hard problem was not adding fields. A multi-section journal felt like homework, so I forced capture and organization apart: the user writes the thought; AI may suggest themes afterward, never overwrite the original.",
     techStack: [
@@ -1278,7 +1280,7 @@ const BASE_PROJECTS: Project[] = [
     oneLine:
       "A dance coach. Upload a clip, compare it to a reference, and get a cue.",
     pageLead:
-      "A dance coach that compares a clip to a reference and names a cue I would fix on the next run.",
+      "I compare a dance clip with a reference and name the cue I would fix next.",
     overview:
       "I dance, so I care when feedback is useless. Bhangra Coach uploads a clip, runs MediaPipe landmarks, aligns against a reference when tempos differ, then surfaces deltas in a Next.js UI with FastAPI and Supabase behind it. Raw joint error is not coaching. Alignment and wording are the product right now, and both still need work.",
     techStack: ["Next.js", "FastAPI", "MediaPipe", "Supabase", "Computer Vision"],
@@ -1706,7 +1708,9 @@ const MAJOR_PROJECT_INPUTS: ProjectInput[] = [
     status: "in-progress",
     experienceSlug: "serpent-robotics",
     oneLine:
-      "A follower repeats a leader that stays on the ground, and a dead pack had left it still.",
+      "A follower arm repeats a leader that stays on the ground.",
+    pageLead:
+      "A follower arm is meant to repeat a leader that stays with the operator, so a cut can be made from the ground. I changed how the sender finds the follower, and I traced one still arm to a dead motor pack.",
     overview:
       "The leader stays with the operator. The follower is supposed to make the cut from the robot. Two Pis carry joint angles to six servos. I didn't write that bridge. I took the sender off a fixed IP, so it looks up serpentpi-follower.local every 15 seconds. Shop Wi-Fi used 10.177.7.163. An iPhone hotspot moved Pi 2 to 172.20.10.8, and a Razr hotspot moved it to 192.168.118.37. When the follower sat still, the motor pack was dead. After it was replaced, the board read 12 V. The bench pair is not on SR-01, and the motion still jitters.",
     contribution:
@@ -1805,7 +1809,7 @@ const MAJOR_PROJECT_INPUTS: ProjectInput[] = [
   },
   {
     id: "P21",
-    title: "Logic and Power PCB",
+    title: "Power and Control Electronics for a Rope-Climbing Robot",
     slug: "logic-pcb",
     featured: false,
     category: "hardware",
@@ -1814,7 +1818,7 @@ const MAJOR_PROJECT_INPUTS: ProjectInput[] = [
     oneLine:
       "Power and logic boards for a climbing robot, so actuator current stays off the controller.",
     pageLead:
-      "I got one servo moving at 50 Hz by driving its enable pin low on a rope-climbing robot.",
+      "I modified the power and logic boards for a rope-climbing robot and brought the servo command path up on the bench. One channel moved. The rest of the actuator system has not been demonstrated.",
     overview:
       "The power board hands the pack out through fuses and DC-DC modules. The logic board is the Teensy and the buses. On V2 I metered 12 V and 6 V. The grip-test failure has its own section.",
     contribution:
@@ -1835,11 +1839,11 @@ const MAJOR_PROJECT_INPUTS: ProjectInput[] = [
     ],
     images: [],
     date: "Sep. 2026 – Present",
-    buildStage: "Bench Validated",
+    buildStage: "Bench bring-up",
     keyHighlights: [
-      "One servo moved on the V2 logic board. A long run and a current log are still open.",
-      "Teensy 4.1, TCA9548A at 0x70, PCA9685 at 0x40. Register writes read back, and the servo frame is set to 50 Hz.",
-      "Modified the boards as one set: 5–20 A fused paths, modular DC-DC, and RS-485 and I2C. Meter checks on V2 are 12 V and 6 V.",
+      "I modified the power board and the logic board. Meter checks on this pair are 12 V and 6 V.",
+      "Commands go from a Teensy 4.1 through a TCA9548A to a PCA9685. One servo channel moved.",
+      "Register writes read back while the horn stayed still, until GPIO 6 drove the output-enable pin low.",
     ],
     architecture: [
       "Servo commands: Teensy 4.1, then the TCA9548A, then the PCA9685, then the servo. Output enable is Teensy GPIO 6 into PCA9685 OE, not another I2C hop.",
@@ -1915,7 +1919,9 @@ const MAJOR_PROJECT_INPUTS: ProjectInput[] = [
     status: "in-progress",
     experienceSlug: "grasp-laboratory",
     oneLine:
-      "The nozzle turns to a chosen angle, and the screen still doesn't show the encoder.",
+      "A rotating nozzle that is supposed to show its shaft angle on the screen.",
+    pageLead:
+      "I am bringing up the rotating nozzle on a multimodal printer, so one toolhead can place more than one material and the screen can show the shaft angle. The control sketch is split into stepper, encoder, and PID files. The screen still does not show the angle.",
     overview:
       "AddLab's Aerotech is a multimodal printer: one rotating toolhead places more than one material. Someone at the machine has to set how far the nozzle turns, and the screen has to show where the shaft actually went. A potentiometer on A0 is that command, from the wiper voltage. An AS5600 reads the shaft, and that reading is what the LCD is supposed to show. The screen still doesn't. The motor is a 5:1 geared NEMA 17 on an A4988, with 24 V on VMOT.",
     contribution:
@@ -1931,9 +1937,9 @@ const MAJOR_PROJECT_INPUTS: ProjectInput[] = [
     date: "August 2026 – Present",
     buildStage: "In Development",
     keyHighlights: [
-      "The axis needs a measured angle on the display, not a step count.",
-      "The motor is a 5:1 geared NEMA 17. STEP is D3 and DIR is D2 on an A4988, with 24 V on the motor supply.",
-      "The breadboard LCD lights up and still isn't showing degrees. The carousel clip moves, and it doesn't record an angle.",
+      "I split the sketch so the encoder reading, not the step count, is what the screen should show.",
+      "The motor is a 5:1 geared NEMA 17 on an A4988, with 24 V on the supply and an AS5600 on the shaft.",
+      "The carousel moves. The LCD still does not show the shaft angle.",
     ],
     architecture: [
       "The newer drawing is an Arduino Uno, a potentiometer on A0, a mode button and a go button, an LCD, an A4988, and a magnetic encoder. The wiper voltage is how far to drive the motor. The encoder reading is what the LCD is supposed to show. STEP is D3, DIR is D2, the blue encoder wire is A4 (SDA), and the yellow wire is A5 (SCL). The drawing puts 220 Ω on the backlight and 1.5 kΩ on the contrast pin. The wire colors still need a check against the encoder pinout.",
@@ -2024,7 +2030,9 @@ const MAJOR_PROJECT_INPUTS: ProjectInput[] = [
     writeUp: "published",
     experienceSlug: "grasp-laboratory",
     oneLine:
-      "The line sensor captures 128 light readings in one scan. Building a wider image from those scans is still the plan.",
+      "A 128-pixel line sensor, meant to build a wider image one scan at a time.",
+    pageLead:
+      "I am integrating a 128-pixel line sensor on an nRF54L15 so one scan can become a row of an image. The readout is in the source and has not been run on this board.",
     overview:
       "A GRASP prototype for a panorama built from one line of pixels. The TSL1401 exposes 128 photodiodes together, then the nRF54L15 samples each analog voltage. The hardware readout and the Bluetooth stream are in the source and have not been run on this board. A later flash never took, and the spinner on the bench does not have the sensor on it.",
     contribution:
@@ -2162,7 +2170,7 @@ const MAJOR_PROJECT_INPUTS: ProjectInput[] = [
     oneLine:
       "EMG boards for a Penn ADAPT arm. One sensor board is built; eight channels are the plan.",
     pageLead:
-      "I'm designing EMG sensing hardware for a bionic arm, and I've built the first sensor board. Eight channels and gesture classification are still the plan.",
+      "I am designing the EMG front end for a prosthetic arm, and I have built the first sensor board. One channel takes the difference between two electrodes and an ADS1291 digitizes it. Eight channels and gesture control are still the plan.",
     overview:
       "Surface EMG is a small difference between two electrodes. Noise that lands on both pads would hide that difference if the amplifier measured either pad alone, so each module takes the difference first and an ADS1291 digitizes it. That rejection does not remove noise that differs between the pads. One sensor board is built. The architecture is eight modules on a 20-pin flex, an STM32 main board, two servos, and a linear actuator. Firmware reads raw EMG from one channel and can run a fixed motor test. It does not classify a gesture.",
     contribution:
@@ -2270,9 +2278,9 @@ const MAJOR_PROJECT_INPUTS: ProjectInput[] = [
     category: "hardware",
     status: "in-progress",
     oneLine:
-      "Breadboard ECG gain was 60.65 dB, then the waveform went out over BLE at 200 Hz.",
+      "A three-stage analog front end that makes a millivolt heartbeat readable.",
     pageLead:
-      "Breadboard ECG gain was 60.65 dB, then the waveform went out over BLE at 200 Hz. The PCB is fabricated and has not been powered.",
+      "I built a three-stage analog front end for ECG acquisition from the circuit supplied in ESE 2150, measured 60.65 dB of gain on the breadboard, and sent the waveform over Bluetooth before redrawing the circuit as a PCB.",
     overview:
       "The course supplied the three-stage circuit. I captured it in Altium, autorouted a through-hole board, and had it fabricated at Detkin. The scope and BLE numbers are the breadboard.",
     contribution:
@@ -2304,11 +2312,11 @@ const MAJOR_PROJECT_INPUTS: ProjectInput[] = [
     thumbnail: "/projects/ecg-signal-conditioning/pcb-routed-card.png",
     images: [],
     date: "Nov–Dec 2026",
-    buildStage: "PCB fabricated",
+    buildStage: "Fabricated, not powered",
     keyHighlights: [
-      "Breadboard passband, about 20 Hz: 60.65 dB, about 1,078 V/V. That number is not from the PCB.",
-      "Autorouted 54/54. Electrical DRC is 0. Six silkscreen violations remain. The board is fabricated and not powered.",
-      "A wire under the Stage 3 high-pass resistor tied both ends to one net. I have not reworked it.",
+      "Breadboard gain near 20 Hz was 60.65 dB, about 1,078 V/V. That measurement is not from the PCB.",
+      "A Feather sampled the breadboard output at 200 Hz and sent the waveform over BLE.",
+      "I captured the schematic in Altium, laid out a through-hole board, and had it fabricated. It has not been powered.",
     ],
     architecture: [
       "AD623 difference stage, a 160 Hz low-pass with gain, then a high-pass that corrects the integrator.",
@@ -2501,7 +2509,7 @@ export const PROJECTS: Project[] = [
     return {
       ...withOrg,
       pageLead:
-        "I delivered a shoe dispenser whose web command drives four servos. The Pi picks up that command and moves the shoe.",
+        "I delivered a shoe dispenser for a client. A web command reaches a Raspberry Pi, and the Pi drives four servos that move the shoe. I built the enclosure, the harness, and the worker.",
     };
   });
 
@@ -2529,11 +2537,11 @@ export const FEATURED_PROJECTS = PROJECTS.filter((project) => project.featured).
 /** Homepage band. Real bench and board work, not the software featured list. */
 const HOMEPAGE_SELECTED_SLUGS = [
   "logic-pcb",
-  "ecg-signal-conditioning",
   "vend-a-shoe",
-  "bionic-arm",
+  "ecg-signal-conditioning",
+  "tennis-ball-shooter",
   "leader-follower-robotic-arm",
-  "multimodal-3d-printer",
+  "bionic-arm",
 ];
 
 export const HOMEPAGE_SELECTED_PROJECTS = HOMEPAGE_SELECTED_SLUGS.flatMap((slug) => {
@@ -2577,25 +2585,26 @@ export const PROJECT_DIRECTORY: {
 }[] = [
   {
     title: "Selected engineering projects",
-    subtitle:
-      "The hardware I'd open first.",
+    subtitle: "Delivered and demonstrated hardware.",
     featured: true,
     slugs: [
       "logic-pcb",
-      "ecg-signal-conditioning",
       "vend-a-shoe",
-      "bionic-arm",
+      "ecg-signal-conditioning",
+      "tennis-ball-shooter",
       "leader-follower-robotic-arm",
-      "multimodal-3d-printer",
-      "3d-imaging-uav",
+      "bionic-arm",
     ],
   },
   {
+    title: "Still on the bench",
+    subtitle: "Nozzle control and line-sensor acquisition. Both are still open.",
+    slugs: ["multimodal-3d-printer", "3d-imaging-uav"],
+  },
+  {
     title: "Other hardware and systems builds",
-    subtitle:
-      "A launcher, an analog saber, power-electronics problems, and smaller boards.",
+    subtitle: "An analog saber, power-electronics studies, and smaller boards.",
     slugs: [
-      "tennis-ball-shooter",
       "saber",
       "per-power-electronics",
       "hyperloop-vfd",

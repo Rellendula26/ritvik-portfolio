@@ -22,83 +22,6 @@ export default function Home() {
       />
       <HomeHero />
 
-      <section className="border-t border-stone-200/50 bg-[#faf6f0]">
-        <div className="mx-auto max-w-6xl px-6 py-16 md:px-8">
-          <Reveal>
-            <h2 className="text-display text-3xl text-stone-950 md:text-4xl">
-              What I&apos;m building
-            </h2>
-            <p className="mt-2 max-w-xl text-base text-stone-600">
-              The work that is still on the bench.
-            </p>
-            <div className="mt-8 grid gap-4 lg:grid-cols-5">
-              <Link
-                href="/projects/logic-pcb"
-                className="group grid overflow-hidden rounded-2xl border border-stone-200/80 bg-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-700 lg:col-span-3 lg:grid-cols-[1.15fr_0.85fr]"
-              >
-                <div className="bg-[#f6f1ea]">
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img
-                    src="/projects/logic-pcb/logic-populated.jpg"
-                    alt="V2 logic board on a blue mat, with a Teensy 4.1 installed"
-                    className="aspect-[4/3] h-full w-full object-contain transition duration-500 group-hover:scale-[1.02]"
-                  />
-                </div>
-                <div className="flex flex-col justify-center p-6">
-                  <p className="text-xs font-semibold uppercase tracking-[0.16em] text-amber-800">Serpent Robotics</p>
-                  <h3 className="text-display mt-2 text-2xl text-stone-950">Power and logic boards</h3>
-                  <p className="mt-3 text-base leading-relaxed text-stone-700">
-                    Motors that climb a rope pull real current, so power and control sit on two boards. I modified both and brought a servo path up.
-                  </p>
-                </div>
-              </Link>
-              <div className="grid gap-4 lg:col-span-2">
-                <Link
-                  href="/experiences/grasp-laboratory"
-                  className="group grid grid-cols-[7.5rem_minmax(0,1fr)] overflow-hidden rounded-2xl border border-stone-200/80 bg-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-700 sm:grid-cols-[9rem_minmax(0,1fr)]"
-                >
-                  <div className="bg-[#f6f1ea]">
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img
-                      src="/projects/multimodal-3d-printer/toolhead.jpg"
-                      alt="Rotating toolhead on the GRASP multimodal printer"
-                      className="h-full w-full object-cover"
-                    />
-                  </div>
-                  <div className="p-4">
-                    <p className="text-xs font-semibold uppercase tracking-[0.16em] text-amber-800">GRASP</p>
-                    <h3 className="text-display mt-1 text-xl text-stone-950">Printer nozzle and line sensor</h3>
-                    <p className="mt-2 text-sm leading-relaxed text-stone-700">
-                      A rotating nozzle has to reach a chosen angle, and a line sensor has to turn 128 light readings into a wider image.
-                    </p>
-                  </div>
-                </Link>
-                <Link
-                  href="/projects/bionic-arm"
-                  className="group grid grid-cols-[7.5rem_minmax(0,1fr)] overflow-hidden rounded-2xl border border-stone-200/80 bg-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-700 sm:grid-cols-[9rem_minmax(0,1fr)]"
-                >
-                  <div className="bg-[#f6f1ea]">
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img
-                      src="/projects/bionic-arm/sensor-normal.jpg"
-                      alt="ADAPT sensor board for one EMG channel"
-                      className="h-full w-full object-contain"
-                    />
-                  </div>
-                  <div className="p-4">
-                    <p className="text-xs font-semibold uppercase tracking-[0.16em] text-amber-800">Penn ADAPT</p>
-                    <h3 className="text-display mt-1 text-xl text-stone-950">EMG sensor board</h3>
-                    <p className="mt-2 text-sm leading-relaxed text-stone-700">
-                      Muscle activity is a small voltage on the skin. I&apos;m designing the board that picks it up for a prosthetic arm.
-                    </p>
-                  </div>
-                </Link>
-              </div>
-            </div>
-          </Reveal>
-        </div>
-      </section>
-
       <section className="border-t border-stone-200/50 bg-[#f0e8dc]">
         <div className="mx-auto max-w-6xl px-6 py-20 md:px-8">
           <Reveal>
@@ -108,7 +31,7 @@ export default function Home() {
                   Selected projects
                 </h2>
                 <p className="mt-2 max-w-xl text-base text-stone-600">
-                  The hardware I&apos;d open first.
+                  Delivered and demonstrated hardware.
                 </p>
               </div>
               <Link
@@ -126,6 +49,61 @@ export default function Home() {
               <ProjectCard key={project.slug} project={project} featured index={i} />
             ))}
           </div>
+        </div>
+      </section>
+
+      <section className="border-t border-stone-200/50 bg-[#faf6f0]">
+        <div className="mx-auto max-w-6xl px-6 py-16 md:px-8">
+          <Reveal>
+            <h2 className="text-display text-3xl text-stone-950 md:text-4xl">
+              What I&apos;m building
+            </h2>
+            <p className="mt-2 max-w-xl text-base text-stone-600">
+              The work that is still on the bench.
+            </p>
+            <div className="mt-8 grid gap-4 md:grid-cols-2">
+              <Link
+                href="/projects/multimodal-3d-printer"
+                className="group grid grid-cols-[7.5rem_minmax(0,1fr)] overflow-hidden rounded-2xl border border-stone-200/80 bg-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-700 sm:grid-cols-[9rem_minmax(0,1fr)]"
+              >
+                <div className="bg-[#f6f1ea]">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src="/projects/multimodal-3d-printer/toolhead.jpg"
+                    alt="Rotating toolhead on the GRASP multimodal printer"
+                    className="h-full w-full object-cover"
+                  />
+                </div>
+                <div className="p-4">
+                  <p className="text-xs font-semibold uppercase tracking-[0.16em] text-amber-800">GRASP</p>
+                  <h3 className="text-display mt-1 text-xl text-stone-950">Printer nozzle</h3>
+                  <p className="mt-2 text-sm leading-relaxed text-stone-700">
+                    I split the nozzle control into stepper, encoder, and PID files. The screen still doesn&apos;t show the angle.
+                  </p>
+                </div>
+              </Link>
+              <Link
+                href="/projects/3d-imaging-uav"
+                className="group grid grid-cols-[7.5rem_minmax(0,1fr)] overflow-hidden rounded-2xl border border-stone-200/80 bg-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-700 sm:grid-cols-[9rem_minmax(0,1fr)]"
+              >
+                <div className="bg-[#f6f1ea]">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src="/projects/3d-imaging-uav/setup.jpg"
+                    alt="nRF board and J-Link on the bench for the line sensor"
+                    className="h-full w-full object-contain"
+                  />
+                </div>
+                <div className="p-4">
+                  <p className="text-xs font-semibold uppercase tracking-[0.16em] text-amber-800">GRASP</p>
+                  <h3 className="text-display mt-1 text-xl text-stone-950">Line sensor</h3>
+                  <p className="mt-2 text-sm leading-relaxed text-stone-700">
+                    I&apos;m integrating a 128-pixel line sensor. The readout has not been run on this board.
+                  </p>
+                </div>
+              </Link>
+            </div>
+          </Reveal>
         </div>
       </section>
 

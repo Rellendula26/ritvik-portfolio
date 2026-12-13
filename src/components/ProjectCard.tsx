@@ -68,12 +68,7 @@ export default function ProjectCard({
     ? getExperience(project.experienceSlug)?.org
     : undefined;
   const status = recruiterStatus(project.buildStage) ?? project.buildStage;
-  const description = (() => {
-    const source = project.pageLead || project.oneLine;
-    const first = sentences(source)[0] ?? source;
-    const words = first.split(/\s+/).filter(Boolean);
-    return words.slice(0, 20).join(" ");
-  })();
+  const description = sentences(project.pageLead || project.oneLine)[0] ?? project.oneLine;
   const pickedMedia = pickProjectPrimaryMedia(project);
   const stillSrc =
     pickedMedia?.kind === "video"

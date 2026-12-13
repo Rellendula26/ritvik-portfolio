@@ -30,6 +30,10 @@ Not run this session: production build, 768 and 1024, or Lighthouse. Nothing was
 
 Further public copy would repeat the same results or invent a measurement. The backlog is the remaining work: powered ECG board, fuse map, EMG trace, printer angle on the screen, live 128-pixel scan, annotated board photo with marks he confirms.
 
+## Acceptance pass, later December 12
+
+Production was already `76459b2`. The complaints were in that deploy. Local changes after it are uncommitted: contribution-first cards, no mid-sentence card cut, homepage experience bullets without the fuse map or melted wire, and one order on the homepage and the directory (logic, Vend-A-Shoe, ECG, launcher, leader, bionic). Printer and line sensor are "Still on the bench." Not deployed.
+
 ## Next concrete action
 
 When new evidence exists, add it to the matching project page and to `PORTFOLIO_EVIDENCE.md`. Do not rewrite the homepage introduction.
