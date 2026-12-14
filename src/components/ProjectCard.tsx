@@ -232,7 +232,7 @@ export default function ProjectCard({
 
           <p
             className={[
-              "mt-1 line-clamp-2 text-sm font-medium leading-relaxed",
+              "mt-1 line-clamp-3 text-sm font-medium leading-relaxed",
               isFeatured ? "text-amber-200/80" : "text-amber-800/90",
             ].join(" ")}
           >

@@ -24,7 +24,7 @@ const PIECES = [
   {
     id: "power",
     title: "Power board",
-    body: "V2 power board for SR-01. I metered 12 V and 6 V. Branch current is not logged.",
+    body: "V2 power board for SR-01. I metered 12 V and 6 V.",
     href: "/projects/logic-pcb",
     box: { left: "4%", top: "52%", width: "30%", height: "34%" },
     tip: "group/power absolute rounded-xl bg-amber-400/0 transition-colors hover:bg-amber-400/10",
@@ -44,7 +44,7 @@ const PIECES = [
   {
     id: "arm",
     title: "Leader arm",
-    body: "Leader joint angles cross two Raspberry Pis and drive six servos. This drawing only covers a short reach; on the bench, the real motion still jitters.",
+    body: "Leader joint angles cross two Raspberry Pis and drive six servos.",
     href: "/projects/leader-follower-robotic-arm",
     box: { left: "72%", top: "14%", width: "24%", height: "48%" },
     tip: "group/arm absolute rounded-xl bg-amber-400/0 transition-colors hover:bg-amber-400/10",
@@ -54,7 +54,7 @@ const PIECES = [
   {
     id: "emg",
     title: "EMG sensor",
-    body: "Penn ADAPT. One EMG sensor board is built. Eight channels are still the plan.",
+    body: "Penn ADAPT. One EMG sensor board is built.",
     href: "/projects/bionic-arm",
     box: { left: "70%", top: "58%", width: "16%", height: "26%" },
     tip: "group/emg absolute rounded-xl bg-amber-400/0 transition-colors hover:bg-amber-400/10",

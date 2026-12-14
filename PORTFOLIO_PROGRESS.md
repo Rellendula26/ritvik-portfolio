@@ -1,6 +1,12 @@
 # Portfolio progress
 
-Branch `editorial-overhaul`. Rollback before this session's card pass: `ec1cc68` (pushed). This session does not push.
+Overnight pass, December 13. Details are in `OVERNIGHT_PORTFOLIO_REVIEW.md`. Local only. Do not push unless asked.
+
+The printer (AddLab) and the line sensor (ModLab) are a "Research at Penn" section on the homepage, the second band in the projects directory, and the first two cards on `/research`. They are not under "Still on the bench." The homepage introduction was not rewritten.
+
+## Earlier notes
+
+Branch `editorial-overhaul`. Rollback before the card pass that led to `5221360`: `ec1cc68` (pushed).
 
 ## Already on the branch
 

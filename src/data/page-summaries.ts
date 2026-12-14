@@ -11,9 +11,9 @@ const STANDS: Record<string, string> = {
   "vend-a-shoe":
     "The assembled dispenser was delivered to the client.",
   "multimodal-3d-printer":
-    "The toolhead is mounted and the encoder reads the shaft. The LCD still needs to show that angle.",
+    "The toolhead is on the Aerotech in AddLab. The LCD still does not show the shaft angle.",
   "3d-imaging-uav":
-    "The sensor is a 128-pixel line. The readout has not been run on this board.",
+    "The TSL1401 and nRF54L15 are on the ModLab bench. The readout has not been run on this board.",
   "ecg-signal-conditioning":
     "Breadboard gain was 60.65 dB, and a wireless capture read 79.964 BPM against an 80 BPM simulator. The fabricated PCB is the next board to power.",
 };
